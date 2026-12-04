@@ -1,0 +1,66 @@
+[
+  {
+    "title": "13. Roman to Integer",
+    "url": "https://leetcode.com/problems/roman-to-integer/submissions/2208909516/",
+    "row": "Yesterday\n13. Roman to Integer\nEasy\nAccepted\n1",
+    "code": "class Solution {\n    public int romanToInt(String s) {\n        int total = 0;\n        int previous = 0;\n        for (int i = s.length() - 1; i >= 0; i--) {\n            int value = switch (s.charAt(i)) {\n                case 'I' -> 1;\n                case 'V' -> 5;\n                case 'X' -> 10;\n                case 'L' -> 50;\n                case 'C' -> 100;\n                case 'D' -> 500;\n                case 'M' -> 1000;\n                default -> throw new IllegalArgumentException(\"Invalid Roman numeral\");\n            };\n            total += value < previous ? -value : value;\n            previous = value;\n        }\n        return total;\n    }\n}",
+    "verdict": "3999 / 3999 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:27"
+  },
+  {
+    "title": "11. Container With Most Water",
+    "url": "https://leetcode.com/problems/container-with-most-water/submissions/2208909345/",
+    "row": "Yesterday\n11. Container With Most Water\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int maxArea(int[] height) {\n        int left = 0;\n        int right = height.length - 1;\n        int best = 0;\n        while (left < right) {\n            int area = (right - left) * Math.min(height[left], height[right]);\n            best = Math.max(best, area);\n            if (height[left] <= height[right]) {\n                left++;\n            } else {\n                right--;\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "65 / 65 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:27"
+  },
+  {
+    "title": "10. Regular Expression Matching",
+    "url": "https://leetcode.com/problems/regular-expression-matching/submissions/2208909239/",
+    "row": "Yesterday\n10. Regular Expression Matching\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isMatch(String s, String p) {\n        boolean[][] match = new boolean[s.length() + 1][p.length() + 1];\n        match[0][0] = true;\n\n        for (int i = 0; i <= s.length(); i++) {\n            for (int j = 1; j <= p.length(); j++) {\n                char token = p.charAt(j - 1);\n                if (token == '*') {\n                    char repeated = p.charAt(j - 2);\n                    match[i][j] = match[i][j - 2]\n                            || (i > 0 && matches(s.charAt(i - 1), repeated) && match[i - 1][j]);\n                } else {\n                    match[i][j] = i > 0 && matches(s.charAt(i - 1), token) && match[i - 1][j - 1];\n                }\n            }\n        }\n        return match[s.length()][p.length()];\n    }\n\n    private boolean matches(char character, char token) {\n        return token == '.' || token == character;\n    }\n}",
+    "verdict": "354 / 354 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:26"
+  },
+  {
+    "title": "9. Palindrome Number",
+    "url": "https://leetcode.com/problems/palindrome-number/submissions/2208909105/",
+    "row": "Yesterday\n9. Palindrome Number\nEasy\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isPalindrome(int x) {\n        if (x < 0 || (x != 0 && x % 10 == 0)) {\n            return false;\n        }\n        int reversedHalf = 0;\n        while (x > reversedHalf) {\n            reversedHalf = reversedHalf * 10 + x % 10;\n            x /= 10;\n        }\n        return x == reversedHalf || x == reversedHalf / 10;\n    }\n}",
+    "verdict": "11515 / 11515 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:26"
+  },
+  {
+    "title": "7. Reverse Integer",
+    "url": "https://leetcode.com/problems/reverse-integer/submissions/2208908983/",
+    "row": "Yesterday\n7. Reverse Integer\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int reverse(int x) {\n        int reversed = 0;\n        while (x != 0) {\n            int digit = x % 10;\n            x /= 10;\n            if (reversed > Integer.MAX_VALUE / 10\n                    || (reversed == Integer.MAX_VALUE / 10 && digit > Integer.MAX_VALUE % 10)\n                    || reversed < Integer.MIN_VALUE / 10\n                    || (reversed == Integer.MIN_VALUE / 10 && digit < Integer.MIN_VALUE % 10)) {\n                return 0;\n            }\n            reversed = reversed * 10 + digit;\n        }\n        return reversed;\n    }\n}",
+    "verdict": "1046 / 1046 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:25"
+  },
+  {
+    "title": "6. Zigzag Conversion",
+    "url": "https://leetcode.com/problems/zigzag-conversion/submissions/2208908835/",
+    "row": "Yesterday\n6. Zigzag Conversion\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public String convert(String s, int numRows) {\n        if (numRows == 1 || numRows >= s.length()) {\n            return s;\n        }\n        StringBuilder[] rows = new StringBuilder[numRows];\n        for (int i = 0; i < numRows; i++) {\n            rows[i] = new StringBuilder();\n        }\n\n        int row = 0;\n        int direction = 1;\n        for (int i = 0; i < s.length(); i++) {\n            rows[row].append(s.charAt(i));\n            if (row == 0) {\n                direction = 1;\n            } else if (row == numRows - 1) {\n                direction = -1;\n            }\n            row += direction;\n        }\n\n        StringBuilder result = new StringBuilder(s.length());\n        for (StringBuilder line : rows) {\n            result.append(line);\n        }\n        return result.toString();\n    }\n}",
+    "verdict": "1158 / 1158 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:25"
+  },
+  {
+    "title": "5. Longest Palindromic Substring",
+    "url": "https://leetcode.com/problems/longest-palindromic-substring/submissions/2208908668/",
+    "row": "Yesterday\n5. Longest Palindromic Substring\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public String longestPalindrome(String s) {\n        int bestStart = 0;\n        int bestLength = 1;\n        for (int center = 0; center < s.length(); center++) {\n            int odd = expand(s, center, center);\n            int even = expand(s, center, center + 1);\n            int length = Math.max(odd, even);\n            if (length > bestLength) {\n                bestStart = center - (length - 1) / 2;\n                bestLength = length;\n            }\n        }\n        return s.substring(bestStart, bestStart + bestLength);\n    }\n\n    private int expand(String s, int left, int right) {\n        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {\n            left--;\n            right++;\n        }\n        return right - left - 1;\n    }\n}",
+    "verdict": "145 / 145 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:24"
+  },
+  {
+    "title": "4. Median of Two Sorted Arrays",
+    "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/submissions/2208908481/",
+    "row": "Yesterday\n4. Median of Two Sorted Arrays\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public double findMedianSortedArrays(int[] nums1, int[] nums2) {\n        if (nums1.length > nums2.length) {\n            return findMedianSortedArrays(nums2, nums1);\n        }\n        int total = nums1.length + nums2.length;\n        int leftSize = (total + 1) / 2;\n        int low = 0;\n        int high = nums1.length;\n        while (low <= high) {\n            int i = low + (high - low) / 2;\n            int j = leftSize - i;\n            int left1 = i == 0 ? Integer.MIN_VALUE : nums1[i - 1];\n            int right1 = i == nums1.length ? Integer.MAX_VALUE : nums1[i];\n            int left2 = j == 0 ? Integer.MIN_VALUE : nums2[j - 1];\n            int right2 = j == nums2.length ? Integer.MAX_VALUE : nums2[j];\n            if (left1 > right2) {\n                high = i - 1;\n            } else if (left2 > right1) {\n                low = i + 1;\n            } else {\n                int leftMax = Math.max(left1, left2);\n                if (total % 2 == 1) {\n                    return leftMax;\n                }\n                return (leftMax + (long) Math.min(right1, right2)) / 2.0;\n            }\n        }\n        throw new IllegalArgumentException(\"Arrays must be sorted\");\n    }\n}",
+    "verdict": "2099 / 2099 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:24"
+  }
+]

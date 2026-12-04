@@ -1,0 +1,6 @@
+package io.github.xplore.leetcode.p0632;
+
+import java.util.*;
+import java.math.*;
+
+import java.util.*; class Solution { public int[] smallestRange(List<List<Integer>> nums) { int k = nums.size(); int[][] a = new int[k][]; for (int i = 0; i < k; i++) { List<Integer> l = nums.get(i); a[i] = new int[l.size()]; int j = 0; for (int x : l) a[i][j++] = x; } int[] idx = new int[k]; int[] h = new int[k]; int max = Integer.MIN_VALUE; for (int i = 0; i < k; i++) { h[i] = i; max = Math.max(max, a[i][0]); } for (int s = k / 2 - 1; s >= 0; s--) sift(h, a, idx, s, k); int lo = 0, hi = Integer.MAX_VALUE; long best = Long.MAX_VALUE; while (true) { int top = h[0]; int cur = a[top][idx[top]]; if ((long) max - cur < best) { best = (long) max - cur; lo = cur; hi = max; } idx[top]++; if (idx[top] == a[top].length) break; int v = a[top][idx[top]]; if (v > max) max = v; sift(h, a, idx, 0, k); } return new int[]{lo, hi}; } private void sift(int[] h, int[][] a, int[] idx, int i, int n) { int x = h[i]; int xv = a[x][idx[x]]; while (true) { int l = 2 * i + 1; if (l >= n) break; if (l + 1 < n && a[h[l + 1]][idx[h[l + 1]]] < a[h[l]][idx[h[l]]]) l++; if (a[h[l]][idx[h[l]]] >= xv) break; h[i] = h[l]; i = l; } h[i] = x; } }

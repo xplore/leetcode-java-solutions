@@ -1,0 +1,66 @@
+[
+  {
+    "title": "432. All O`one Data Structure",
+    "url": "https://leetcode.com/problems/all-oone-data-structure/submissions/2208939329/",
+    "row": "Yesterday\n432. All O`one Data Structure\nHard\nAccepted\n1",
+    "code": "import java.util.*; class AllOne { HashMap<String,Integer> map=new HashMap<>(); String[] nm=new String[8]; int[] cn=new int[8],bk=new int[8],kp=new int[8],kn=new int[8]; int ki=0; int[] bc=new int[8],bp=new int[8],bn=new int[8],bh=new int[8]; int bi=2,fr=0; public AllOne(){bn[0]=1;bp[1]=0;bc[1]=Integer.MAX_VALUE;} int newB(int after,int c){ int b; if(fr!=0){b=fr;fr=bn[b];} else{ if(bi==bc.length){int z=bi*2;bc=Arrays.copyOf(bc,z);bp=Arrays.copyOf(bp,z);bn=Arrays.copyOf(bn,z);bh=Arrays.copyOf(bh,z);} b=bi++; } bc[b]=c;bh[b]=0; int n=bn[after]; bn[after]=b;bp[b]=after;bn[b]=n;bp[n]=b; return b; } void addK(int b,int id){ kn[id]=bh[b];kp[id]=0; if(bh[b]!=0)kp[bh[b]]=id; bh[b]=id;bk[id]=b; } void remK(int id){ int b=bk[id]; if(kp[id]!=0)kn[kp[id]]=kn[id];else bh[b]=kn[id]; if(kn[id]!=0)kp[kn[id]]=kp[id]; if(bh[b]==0){bn[bp[b]]=bn[b];bp[bn[b]]=bp[b];bn[b]=fr;fr=b;} } public void inc(String key){ Integer v=map.get(key); int id; if(v==null){ if(ki+2>=nm.length){int z=nm.length*2;nm=Arrays.copyOf(nm,z);cn=Arrays.copyOf(cn,z);bk=Arrays.copyOf(bk,z);kp=Arrays.copyOf(kp,z);kn=Arrays.copyOf(kn,z);} id=++ki;nm[id]=key;map.put(key,id); }else id=v; int c=cn[id]; int b=c==0?0:bk[id]; int x=bn[b]; if(bc[x]!=c+1)x=newB(b,c+1); if(c>0)remK(id); addK(x,id); cn[id]=c+1; } public void dec(String key){ int id=map.get(key); int c=cn[id]; if(c==1){remK(id);cn[id]=0;return;} int x=bp[bk[id]]; if(bc[x]!=c-1)x=newB(x,c-1); remK(id); addK(x,id); cn[id]=c-1; } public String getMaxKey(){ int b=bp[1]; return b==0?\"\":nm[bh[b]]; } public String getMinKey(){ int b=bn[0]; return b==1?\"\":nm[bh[b]]; } }",
+    "verdict": "25 / 25 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:29"
+  },
+  {
+    "title": "64. Minimum Path Sum",
+    "url": "https://leetcode.com/problems/minimum-path-sum/submissions/2208939313/",
+    "row": "Yesterday\n64. Minimum Path Sum\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int minPathSum(int[][] grid) {\n        for (int row = 0; row < grid.length; row++) {\n            for (int column = 0; column < grid[0].length; column++) {\n                if (row == 0 && column == 0) continue;\n                int above = row == 0 ? Integer.MAX_VALUE : grid[row - 1][column];\n                int left = column == 0 ? Integer.MAX_VALUE : grid[row][column - 1];\n                grid[row][column] += Math.min(above, left);\n            }\n        }\n        return grid[grid.length - 1][grid[0].length - 1];\n    }\n}",
+    "verdict": "66 / 66 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:29"
+  },
+  {
+    "title": "63. Unique Paths II",
+    "url": "https://leetcode.com/problems/unique-paths-ii/submissions/2208939102/",
+    "row": "Yesterday\n63. Unique Paths II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int uniquePathsWithObstacles(int[][] obstacleGrid) {\n        int[] paths = new int[obstacleGrid[0].length];\n        paths[0] = 1;\n        for (int[] row : obstacleGrid) {\n            for (int column = 0; column < paths.length; column++) {\n                if (row[column] == 1) paths[column] = 0;\n                else if (column > 0) paths[column] += paths[column - 1];\n            }\n        }\n        return paths[paths.length - 1];\n    }\n}",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:28"
+  },
+  {
+    "title": "458. Poor Pigs",
+    "url": "https://leetcode.com/problems/poor-pigs/submissions/2208939056/",
+    "row": "Yesterday\n458. Poor Pigs\nHard\nAccepted\n1",
+    "code": "class Solution { public int poorPigs(int buckets,int minutesToDie,int minutesToTest){ long t=minutesToTest/minutesToDie+1,p=1; int r=0; while(p<buckets){p*=t;r++;} return r; } }",
+    "verdict": "26 / 26 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:28"
+  },
+  {
+    "title": "62. Unique Paths",
+    "url": "https://leetcode.com/problems/unique-paths/submissions/2208939007/",
+    "row": "Yesterday\n62. Unique Paths\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        int choose = Math.min(m - 1, n - 1);\n        int steps = m + n - 2;\n        long paths = 1;\n        for (int i = 1; i <= choose; i++) paths = paths * (steps - choose + i) / i;\n        return (int) paths;\n    }\n}",
+    "verdict": "70 / 70 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:28"
+  },
+  {
+    "title": "61. Rotate List",
+    "url": "https://leetcode.com/problems/rotate-list/submissions/2208938903/",
+    "row": "Yesterday\n61. Rotate List\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode rotateRight(ListNode head, int k) {\n        if (head == null || head.next == null) return head;\n        int length = 1;\n        ListNode tail = head;\n        while (tail.next != null) {\n            tail = tail.next;\n            length++;\n        }\n        k %= length;\n        if (k == 0) return head;\n        tail.next = head;\n        for (int steps = 0; steps < length - k; steps++) tail = tail.next;\n        ListNode result = tail.next;\n        tail.next = null;\n        return result;\n    }\n}",
+    "verdict": "232 / 232 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:27"
+  },
+  {
+    "title": "59. Spiral Matrix II",
+    "url": "https://leetcode.com/problems/spiral-matrix-ii/submissions/2208938803/",
+    "row": "Yesterday\n59. Spiral Matrix II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int[][] generateMatrix(int n) {\n        int[][] result = new int[n][n];\n        int top = 0, bottom = n - 1, left = 0, right = n - 1, value = 1;\n        while (top <= bottom && left <= right) {\n            for (int c = left; c <= right; c++) result[top][c] = value++;\n            top++;\n            for (int r = top; r <= bottom; r++) result[r][right] = value++;\n            right--;\n            if (top <= bottom) {\n                for (int c = right; c >= left; c--) result[bottom][c] = value++;\n                bottom--;\n            }\n            if (left <= right) {\n                for (int r = bottom; r >= top; r--) result[r][left] = value++;\n                left++;\n            }\n        }\n        return result;\n    }\n}",
+    "verdict": "20 / 20 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:27"
+  },
+  {
+    "title": "57. Insert Interval",
+    "url": "https://leetcode.com/problems/insert-interval/submissions/2208938674/",
+    "row": "Yesterday\n57. Insert Interval\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public int[][] insert(int[][] intervals, int[] newInterval) {\n        List<int[]> result = new ArrayList<>();\n        int index = 0;\n        while (index < intervals.length && intervals[index][1] < newInterval[0]) result.add(intervals[index++]);\n        int start = newInterval[0], end = newInterval[1];\n        while (index < intervals.length && intervals[index][0] <= end) {\n            start = Math.min(start, intervals[index][0]);\n            end = Math.max(end, intervals[index][1]);\n            index++;\n        }\n        result.add(new int[]{start, end});\n        while (index < intervals.length) result.add(intervals[index++]);\n        return result.toArray(new int[result.size()][]);\n    }\n}",
+    "verdict": "158 / 158 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:26"
+  }
+]

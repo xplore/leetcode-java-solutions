@@ -1,0 +1,66 @@
+[
+  {
+    "title": "279. Perfect Squares",
+    "url": "https://leetcode.com/problems/perfect-squares/submissions/2208949528/",
+    "row": "Yesterday\n279. Perfect Squares\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int numSquares(int n) {\n        if (square(n)) return 1;\n        int reduced = n;\n        while (reduced % 4 == 0) reduced /= 4;\n        if (reduced % 8 == 7) return 4;\n        for (int first = 1; first * first <= n; first++) {\n            if (square(n - first * first)) return 2;\n        }\n        return 3;\n    }\n    private boolean square(int value) {\n        int root = (int) Math.sqrt(value);\n        return root * root == value;\n    }\n}",
+    "verdict": "589 / 589 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:25"
+  },
+  {
+    "title": "275. H-Index II",
+    "url": "https://leetcode.com/problems/h-index-ii/submissions/2208949450/",
+    "row": "Yesterday\n275. H-Index II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int hIndex(int[] citations) {\n        int low = 0, high = citations.length;\n        while (low < high) {\n            int middle = low + (high - low) / 2;\n            if (citations[middle] >= citations.length - middle) high = middle;\n            else low = middle + 1;\n        }\n        return citations.length - low;\n    }\n}",
+    "verdict": "83 / 83 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:25"
+  },
+  {
+    "title": "274. H-Index",
+    "url": "https://leetcode.com/problems/h-index/submissions/2208949329/",
+    "row": "Yesterday\n274. H-Index\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int hIndex(int[] citations) {\n        int n = citations.length;\n        int[] counts = new int[n + 1];\n        for (int value : citations) counts[Math.min(value, n)]++;\n        int papers = 0;\n        for (int h = n; h >= 0; h--) {\n            papers += counts[h];\n            if (papers >= h) return h;\n        }\n        return 0;\n    }\n}",
+    "verdict": "83 / 83 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:24"
+  },
+  {
+    "title": "264. Ugly Number II",
+    "url": "https://leetcode.com/problems/ugly-number-ii/submissions/2208949098/",
+    "row": "Yesterday\n264. Ugly Number II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int nthUglyNumber(int n) {\n        int[] values = new int[n];\n        values[0] = 1;\n        int two = 0, three = 0, five = 0;\n        for (int i = 1; i < n; i++) {\n            long a = 2L * values[two], b = 3L * values[three], c = 5L * values[five];\n            long next = Math.min(a, Math.min(b, c));\n            values[i] = (int) next;\n            if (next == a) two++;\n            if (next == b) three++;\n            if (next == c) five++;\n        }\n        return values[n - 1];\n    }\n}",
+    "verdict": "596 / 596 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:23"
+  },
+  {
+    "title": "587. Erect the Fence",
+    "url": "https://leetcode.com/problems/erect-the-fence/submissions/2208949063/",
+    "row": "Yesterday\n587. Erect the Fence\nHard\nAccepted\n1",
+    "code": "import java.util.*;class Solution{public int[][] outerTrees(int[][] t){int n=t.length;if(n<=3)return t;Arrays.sort(t,(a,b)->a[0]!=b[0]?a[0]-b[0]:a[1]-b[1]);int[] st=new int[n];boolean[] in=new boolean[n];int cnt=0;for(int pass=0;pass<2;pass++){int k=0;for(int q=0;q<n;q++){int i=pass==0?q:n-1-q;while(k>=2){int[] o=t[st[k-2]],a=t[st[k-1]],b=t[i];if((a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])<0)k--;else break;}st[k++]=i;}for(int j=0;j<k;j++){if(!in[st[j]]){in[st[j]]=true;cnt++;}}}int[][] r=new int[cnt][];int p=0;for(int i=0;i<n;i++)if(in[i])r[p++]=t[i];return r;}}",
+    "verdict": "88 / 88 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:23"
+  },
+  {
+    "title": "260. Single Number III",
+    "url": "https://leetcode.com/problems/single-number-iii/submissions/2208949021/",
+    "row": "Yesterday\n260. Single Number III\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int[] singleNumber(int[] nums) {\n        int difference = 0;\n        for (int value : nums) difference ^= value;\n        int bit = difference & -difference;\n        int first = 0;\n        for (int value : nums) if ((value & bit) != 0) first ^= value;\n        return new int[]{first, difference ^ first};\n    }\n}",
+    "verdict": "35 / 35 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:22"
+  },
+  {
+    "title": "241. Different Ways to Add Parentheses",
+    "url": "https://leetcode.com/problems/different-ways-to-add-parentheses/submissions/2208948919/",
+    "row": "Yesterday\n241. Different Ways to Add Parentheses\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> diffWaysToCompute(String expression) {\n        return compute(expression, 0, expression.length(), new HashMap<>());\n    }\n    private List<Integer> compute(String expression, int start, int end, Map<Integer, List<Integer>> memo) {\n        int key = start * (expression.length() + 1) + end;\n        if (memo.containsKey(key)) return memo.get(key);\n        List<Integer> result = new ArrayList<>();\n        for (int i = start; i < end; i++) {\n            char operator = expression.charAt(i);\n            if (operator >= '0' && operator <= '9') continue;\n            List<Integer> left = compute(expression, start, i, memo);\n            List<Integer> right = compute(expression, i + 1, end, memo);\n            for (int a : left) {\n                for (int b : right) {\n                    result.add(switch (operator) {\n                        case '+' -> a + b;\n                        case '-' -> a - b;\n                        default -> a * b;\n                    });\n                }\n            }\n        }\n        if (result.isEmpty()) {\n            int value = 0;\n            for (int i = start; i < end; i++) value = value * 10 + expression.charAt(i) - '0';\n            result.add(value);\n        }\n        memo.put(key, result);\n        return result;\n    }\n}",
+    "verdict": "25 / 25 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:22"
+  },
+  {
+    "title": "240. Search a 2D Matrix II",
+    "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/submissions/2208948822/",
+    "row": "Yesterday\n240. Search a 2D Matrix II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        int row = 0, column = matrix[0].length - 1;\n        while (row < matrix.length && column >= 0) {\n            int value = matrix[row][column];\n            if (value == target) return true;\n            if (value > target) column--;\n            else row++;\n        }\n        return false;\n    }\n}",
+    "verdict": "130 / 130 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:21"
+  }
+]

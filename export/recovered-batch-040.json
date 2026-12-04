@@ -1,0 +1,66 @@
+[
+  {
+    "title": "363. Max Sum of Rectangle No Larger Than K",
+    "url": "https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/submissions/2208925155/",
+    "row": "Yesterday\n363. Max Sum of Rectangle No Larger Than K\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public int maxSumSubmatrix(int[][] matrix, int k) {\n        int rows = matrix.length, columns = matrix[0].length;\n        boolean byRows = rows <= columns;\n        int small = Math.min(rows, columns), large = Math.max(rows, columns);\n        int best = Integer.MIN_VALUE;\n        for (int start = 0; start < small; start++) {\n            int[] sums = new int[large];\n            for (int end = start; end < small; end++) {\n                for (int i = 0; i < large; i++) sums[i] += byRows ? matrix[end][i] : matrix[i][end];\n                TreeSet<Integer> prefixes = new TreeSet<>();\n                prefixes.add(0);\n                int sum = 0;\n                for (int value : sums) {\n                    sum += value;\n                    Integer previous = prefixes.ceiling(sum - k);\n                    if (previous != null) best = Math.max(best, sum - previous);\n                    if (best == k) return k;\n                    prefixes.add(sum);\n                }\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "36 / 36 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:24"
+  },
+  {
+    "title": "407. Trapping Rain Water II",
+    "url": "https://leetcode.com/problems/trapping-rain-water-ii/submissions/2208925000/",
+    "row": "Yesterday\n407. Trapping Rain Water II\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public int trapRainWater(int[][] heightMap) {\n        int rows = heightMap.length, columns = heightMap[0].length;\n        if (rows < 3 || columns < 3) return 0;\n        boolean[] visited = new boolean[rows * columns];\n        PriorityQueue<int[]> boundary = new PriorityQueue<>(Comparator.comparingInt(cell -> cell[0]));\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < columns; c++) {\n                if (r == 0 || r == rows - 1 || c == 0 || c == columns - 1) {\n                    int index = r * columns + c;\n                    boundary.add(new int[]{heightMap[r][c], index});\n                    visited[index] = true;\n                }\n            }\n        }\n        int water = 0;\n        int[] directions = {-1, 0, 1, 0, -1};\n        while (!boundary.isEmpty()) {\n            int[] cell = boundary.remove();\n            int r = cell[1] / columns, c = cell[1] % columns;\n            for (int d = 0; d < 4; d++) {\n                int nr = r + directions[d], nc = c + directions[d + 1];\n                if (nr < 0 || nr >= rows || nc < 0 || nc >= columns || visited[nr * columns + nc]) continue;\n                visited[nr * columns + nc] = true;\n                water += Math.max(0, cell[0] - heightMap[nr][nc]);\n                boundary.add(new int[]{Math.max(cell[0], heightMap[nr][nc]), nr * columns + nc});\n            }\n        }\n        return water;\n    }\n}",
+    "verdict": "42 / 42 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:23"
+  },
+  {
+    "title": "391. Perfect Rectangle",
+    "url": "https://leetcode.com/problems/perfect-rectangle/submissions/2208924848/",
+    "row": "Yesterday\n391. Perfect Rectangle\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public boolean isRectangleCover(int[][] rectangles) {\n        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;\n        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;\n        long area = 0;\n        Set<Long> corners = new HashSet<>();\n        for (int[] r : rectangles) {\n            minX = Math.min(minX, r[0]);\n            minY = Math.min(minY, r[1]);\n            maxX = Math.max(maxX, r[2]);\n            maxY = Math.max(maxY, r[3]);\n            area += ((long) r[2] - r[0]) * ((long) r[3] - r[1]);\n            toggle(corners, r[0], r[1]);\n            toggle(corners, r[0], r[3]);\n            toggle(corners, r[2], r[1]);\n            toggle(corners, r[2], r[3]);\n        }\n        return area == ((long) maxX - minX) * ((long) maxY - minY)\n                && corners.size() == 4\n                && corners.contains(key(minX, minY)) && corners.contains(key(minX, maxY))\n                && corners.contains(key(maxX, minY)) && corners.contains(key(maxX, maxY));\n    }\n    private long key(int x, int y) {\n        return ((long) x << 32) | (y & 0xffffffffL);\n    }\n    private void toggle(Set<Long> corners, int x, int y) {\n        long point = key(x, y);\n        if (!corners.add(point)) corners.remove(point);\n    }\n}",
+    "verdict": "52 / 52 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:23"
+  },
+  {
+    "title": "403. Frog Jump",
+    "url": "https://leetcode.com/problems/frog-jump/submissions/2208924688/",
+    "row": "Yesterday\n403. Frog Jump\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public boolean canCross(int[] stones) {\n        Map<Integer, Integer> indexByPosition = new HashMap<>();\n        for (int i = 0; i < stones.length; i++) {\n            if (i > 0 && stones[i] - stones[i - 1] > i) return false;\n            indexByPosition.put(stones[i], i);\n        }\n        BitSet[] reachable = new BitSet[stones.length];\n        for (int i = 0; i < stones.length; i++) reachable[i] = new BitSet();\n        reachable[0].set(0);\n        for (int i = 0; i < stones.length; i++) {\n            for (int previous = reachable[i].nextSetBit(0); previous >= 0;\n                 previous = reachable[i].nextSetBit(previous + 1)) {\n                for (int jump = Math.max(1, previous - 1); jump <= previous + 1; jump++) {\n                    long position = (long) stones[i] + jump;\n                    if (position > Integer.MAX_VALUE) continue;\n                    Integer next = indexByPosition.get((int) position);\n                    if (next == null) continue;\n                    if (next == stones.length - 1) return true;\n                    reachable[next].set(jump);\n                }\n            }\n        }\n        return stones.length == 1;\n    }\n}",
+    "verdict": "57 / 57 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:22"
+  },
+  {
+    "title": "352. Data Stream as Disjoint Intervals",
+    "url": "https://leetcode.com/problems/data-stream-as-disjoint-intervals/submissions/2208924558/",
+    "row": "Yesterday\n352. Data Stream as Disjoint Intervals\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass SummaryRanges {\n    private final TreeMap<Integer, int[]> intervals = new TreeMap<>();\n    public SummaryRanges() {}\n    public void addNum(int value) {\n        Map.Entry<Integer, int[]> lower = intervals.floorEntry(value);\n        if (lower != null && lower.getValue()[1] >= value) return;\n        Map.Entry<Integer, int[]> upper = intervals.ceilingEntry(value);\n        boolean joinsLeft = lower != null && lower.getValue()[1] + 1 == value;\n        boolean joinsRight = upper != null && upper.getKey() == value + 1;\n        if (joinsLeft && joinsRight) {\n            lower.getValue()[1] = upper.getValue()[1];\n            intervals.remove(upper.getKey());\n        } else if (joinsLeft) {\n            lower.getValue()[1] = value;\n        } else if (joinsRight) {\n            int end = upper.getValue()[1];\n            intervals.remove(upper.getKey());\n            intervals.put(value, new int[]{value, end});\n        } else {\n            intervals.put(value, new int[]{value, value});\n        }\n    }\n    public int[][] getIntervals() {\n        int[][] result = new int[intervals.size()][2];\n        int index = 0;\n        for (int[] interval : intervals.values()) {\n            result[index][0] = interval[0];\n            result[index++][1] = interval[1];\n        }\n        return result;\n    }\n}",
+    "verdict": "9 / 9 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:22"
+  },
+  {
+    "title": "332. Reconstruct Itinerary",
+    "url": "https://leetcode.com/problems/reconstruct-itinerary/submissions/2208924421/",
+    "row": "Yesterday\n332. Reconstruct Itinerary\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<String> findItinerary(List<List<String>> tickets) {\n        Map<String, PriorityQueue<String>> routes = new HashMap<>();\n        for (List<String> ticket : tickets) {\n            routes.computeIfAbsent(ticket.get(0), key -> new PriorityQueue<>()).add(ticket.get(1));\n        }\n        ArrayDeque<String> stack = new ArrayDeque<>();\n        List<String> result = new ArrayList<>(tickets.size() + 1);\n        stack.push(\"JFK\");\n        while (!stack.isEmpty()) {\n            PriorityQueue<String> destinations = routes.get(stack.peek());\n            if (destinations == null || destinations.isEmpty()) result.add(stack.pop());\n            else stack.push(destinations.remove());\n        }\n        Collections.reverse(result);\n        return result;\n    }\n}",
+    "verdict": "82 / 82 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:21"
+  },
+  {
+    "title": "329. Longest Increasing Path in a Matrix",
+    "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/submissions/2208924293/",
+    "row": "Yesterday\n329. Longest Increasing Path in a Matrix\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int longestIncreasingPath(int[][] matrix) {\n        int rows = matrix.length, columns = matrix[0].length;\n        byte[] degree = new byte[rows * columns];\n        int[] queue = new int[rows * columns];\n        int[] directions = {-1, 0, 1, 0, -1};\n        int head = 0, tail = 0;\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < columns; c++) {\n                int cell = r * columns + c;\n                for (int d = 0; d < 4; d++) {\n                    int nr = r + directions[d], nc = c + directions[d + 1];\n                    if (nr >= 0 && nr < rows && nc >= 0 && nc < columns\n                            && matrix[nr][nc] > matrix[r][c]) degree[cell]++;\n                }\n                if (degree[cell] == 0) queue[tail++] = cell;\n            }\n        }\n        int length = 0;\n        while (head < tail) {\n            int levelEnd = tail;\n            length++;\n            while (head < levelEnd) {\n                int cell = queue[head++], r = cell / columns, c = cell % columns;\n                for (int d = 0; d < 4; d++) {\n                    int nr = r + directions[d], nc = c + directions[d + 1];\n                    if (nr >= 0 && nr < rows && nc >= 0 && nc < columns\n                            && matrix[nr][nc] < matrix[r][c] && --degree[nr * columns + nc] == 0) {\n                        queue[tail++] = nr * columns + nc;\n                    }\n                }\n            }\n        }\n        return length;\n    }\n}",
+    "verdict": "139 / 139 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:20"
+  },
+  {
+    "title": "327. Count of Range Sum",
+    "url": "https://leetcode.com/problems/count-of-range-sum/submissions/2208924144/",
+    "row": "Yesterday\n327. Count of Range Sum\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int countRangeSum(int[] nums, int lower, int upper) {\n        long[] prefix = new long[nums.length + 1];\n        for (int i = 0; i < nums.length; i++) prefix[i + 1] = prefix[i] + nums[i];\n        return count(prefix, new long[prefix.length], 0, prefix.length, lower, upper);\n    }\n    private int count(long[] prefix, long[] buffer, int start, int end, int lower, int upper) {\n        if (end - start <= 1) return 0;\n        int middle = (start + end) / 2;\n        int total = count(prefix, buffer, start, middle, lower, upper)\n                + count(prefix, buffer, middle, end, lower, upper);\n        int low = middle, high = middle;\n        for (int i = start; i < middle; i++) {\n            while (low < end && prefix[low] - prefix[i] < lower) low++;\n            while (high < end && prefix[high] - prefix[i] <= upper) high++;\n            total += high - low;\n        }\n        int left = start, right = middle, write = start;\n        while (left < middle && right < end) {\n            buffer[write++] = prefix[left] <= prefix[right] ? prefix[left++] : prefix[right++];\n        }\n        while (left < middle) buffer[write++] = prefix[left++];\n        while (right < end) buffer[write++] = prefix[right++];\n        System.arraycopy(buffer, start, prefix, start, end - start);\n        return total;\n    }\n}",
+    "verdict": "68 / 68 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:20"
+  }
+]

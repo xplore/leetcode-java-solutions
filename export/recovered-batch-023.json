@@ -1,0 +1,66 @@
+[
+  {
+    "title": "210. Course Schedule II",
+    "url": "https://leetcode.com/problems/course-schedule-ii/submissions/2208947157/",
+    "row": "Yesterday\n210. Course Schedule II\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public int[] findOrder(int numCourses, int[][] prerequisites) {\n        int[] head = new int[numCourses], indegree = new int[numCourses];\n        Arrays.fill(head, -1);\n        int[] next = new int[prerequisites.length], destination = new int[prerequisites.length];\n        for (int i = 0; i < prerequisites.length; i++) {\n            int course = prerequisites[i][0], prerequisite = prerequisites[i][1];\n            destination[i] = course;\n            next[i] = head[prerequisite];\n            head[prerequisite] = i;\n            indegree[course]++;\n        }\n        int[] order = new int[numCourses];\n        int read = 0, write = 0;\n        for (int i = 0; i < numCourses; i++) if (indegree[i] == 0) order[write++] = i;\n        while (read < write) {\n            int course = order[read++];\n            for (int edge = head[course]; edge != -1; edge = next[edge]) {\n                if (--indegree[destination[edge]] == 0) order[write++] = destination[edge];\n            }\n        }\n        return write == numCourses ? order : new int[0];\n    }\n}",
+    "verdict": "48 / 48 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:12"
+  },
+  {
+    "title": "209. Minimum Size Subarray Sum",
+    "url": "https://leetcode.com/problems/minimum-size-subarray-sum/submissions/2208947055/",
+    "row": "Yesterday\n209. Minimum Size Subarray Sum\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int minSubArrayLen(int target, int[] nums) {\n        int left = 0, sum = 0, best = nums.length + 1;\n        for (int right = 0; right < nums.length; right++) {\n            sum += nums[right];\n            while (sum >= target) {\n                best = Math.min(best, right - left + 1);\n                sum -= nums[left++];\n            }\n        }\n        return best > nums.length ? 0 : best;\n    }\n}",
+    "verdict": "23 / 23 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:11"
+  },
+  {
+    "title": "208. Implement Trie (Prefix Tree)",
+    "url": "https://leetcode.com/problems/implement-trie-prefix-tree/submissions/2208946972/",
+    "row": "Yesterday\n208. Implement Trie (Prefix Tree)\nMed.\nAccepted\n1",
+    "code": "class Trie {\n    private static class Node {\n        Node[] children = new Node[26];\n        boolean word;\n    }\n    private final Node root = new Node();\n    public Trie() {}\n    public void insert(String word) {\n        Node node = root;\n        for (int i = 0; i < word.length(); i++) {\n            int index = word.charAt(i) - 'a';\n            if (node.children[index] == null) node.children[index] = new Node();\n            node = node.children[index];\n        }\n        node.word = true;\n    }\n    public boolean search(String word) {\n        Node node = find(word);\n        return node != null && node.word;\n    }\n    public boolean startsWith(String prefix) {\n        return find(prefix) != null;\n    }\n    private Node find(String text) {\n        Node node = root;\n        for (int i = 0; i < text.length(); i++) {\n            node = node.children[text.charAt(i) - 'a'];\n            if (node == null) return null;\n        }\n        return node;\n    }\n}",
+    "verdict": "17 / 17 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:11"
+  },
+  {
+    "title": "207. Course Schedule",
+    "url": "https://leetcode.com/problems/course-schedule/submissions/2208946853/",
+    "row": "Yesterday\n207. Course Schedule\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        int[] head = new int[numCourses], indegree = new int[numCourses];\n        Arrays.fill(head, -1);\n        int[] next = new int[prerequisites.length], destination = new int[prerequisites.length];\n        for (int i = 0; i < prerequisites.length; i++) {\n            int course = prerequisites[i][0], prerequisite = prerequisites[i][1];\n            destination[i] = course;\n            next[i] = head[prerequisite];\n            head[prerequisite] = i;\n            indegree[course]++;\n        }\n        int[] queue = new int[numCourses];\n        int read = 0, write = 0;\n        for (int i = 0; i < numCourses; i++) if (indegree[i] == 0) queue[write++] = i;\n        while (read < write) {\n            int course = queue[read++];\n            for (int edge = head[course]; edge != -1; edge = next[edge]) {\n                if (--indegree[destination[edge]] == 0) queue[write++] = destination[edge];\n            }\n        }\n        return write == numCourses;\n    }\n}",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:10"
+  },
+  {
+    "title": "204. Count Primes",
+    "url": "https://leetcode.com/problems/count-primes/submissions/2208946750/",
+    "row": "Yesterday\n204. Count Primes\nMed.\nAccepted\n1",
+    "code": "import java.util.BitSet;\nclass Solution {\n    public int countPrimes(int n) {\n        if (n <= 2) return 0;\n        BitSet composite = new BitSet(n / 2);\n        for (int prime = 3; (long) prime * prime < n; prime += 2) {\n            if (composite.get(prime / 2)) continue;\n            for (int multiple = prime * prime; multiple < n; multiple += 2 * prime) {\n                composite.set(multiple / 2);\n            }\n        }\n        int count = 1;\n        for (int value = 3; value < n; value += 2) if (!composite.get(value / 2)) count++;\n        return count;\n    }\n}",
+    "verdict": "182 / 182 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:09"
+  },
+  {
+    "title": "201. Bitwise AND of Numbers Range",
+    "url": "https://leetcode.com/problems/bitwise-and-of-numbers-range/submissions/2208946671/",
+    "row": "Yesterday\n201. Bitwise AND of Numbers Range\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int rangeBitwiseAnd(int left, int right) {\n        while (right > left) right &= right - 1;\n        return right;\n    }\n}",
+    "verdict": "8272 / 8272 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:09"
+  },
+  {
+    "title": "200. Number of Islands",
+    "url": "https://leetcode.com/problems/number-of-islands/submissions/2208946553/",
+    "row": "Yesterday\n200. Number of Islands\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int numIslands(char[][] grid) {\n        int rows = grid.length, columns = grid[0].length, islands = 0;\n        int[] queue = new int[rows * columns];\n        int[] directions = {-1, 0, 1, 0, -1};\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < columns; c++) {\n                if (grid[r][c] != '1') continue;\n                islands++;\n                int head = 0, tail = 0;\n                queue[tail++] = r * columns + c;\n                grid[r][c] = '0';\n                while (head < tail) {\n                    int cell = queue[head++], row = cell / columns, column = cell % columns;\n                    for (int d = 0; d < 4; d++) {\n                        int nr = row + directions[d], nc = column + directions[d + 1];\n                        if (nr >= 0 && nr < rows && nc >= 0 && nc < columns && grid[nr][nc] == '1') {\n                            grid[nr][nc] = '0';\n                            queue[tail++] = nr * columns + nc;\n                        }\n                    }\n                }\n            }\n        }\n        return islands;\n    }\n}",
+    "verdict": "49 / 49 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:08"
+  },
+  {
+    "title": "199. Binary Tree Right Side View",
+    "url": "https://leetcode.com/problems/binary-tree-right-side-view/submissions/2208946471/",
+    "row": "Yesterday\n199. Binary Tree Right Side View\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> rightSideView(TreeNode root) {\n        List<Integer> result = new ArrayList<>();\n        visit(root, 0, result);\n        return result;\n    }\n    private void visit(TreeNode node, int depth, List<Integer> result) {\n        if (node == null) return;\n        if (depth == result.size()) result.add(node.val);\n        visit(node.right, depth + 1, result);\n        visit(node.left, depth + 1, result);\n    }\n}",
+    "verdict": "217 / 217 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:08"
+  }
+]

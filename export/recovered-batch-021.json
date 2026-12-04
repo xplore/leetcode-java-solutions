@@ -1,0 +1,66 @@
+[
+  {
+    "title": "238. Product of Array Except Self",
+    "url": "https://leetcode.com/problems/product-of-array-except-self/submissions/2208948618/",
+    "row": "Yesterday\n238. Product of Array Except Self\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int[] result = new int[nums.length];\n        int prefix = 1;\n        for (int i = 0; i < nums.length; i++) {\n            result[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = nums.length - 1; i >= 0; i--) {\n            result[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return result;\n    }\n}",
+    "verdict": "25 / 25 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:20"
+  },
+  {
+    "title": "237. Delete Node in a Linked List",
+    "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/submissions/2208948525/",
+    "row": "Yesterday\n237. Delete Node in a Linked List\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void deleteNode(ListNode node) {\n        node.val = node.next.val;\n        node.next = node.next.next;\n    }\n}",
+    "verdict": "41 / 41 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:20"
+  },
+  {
+    "title": "236. Lowest Common Ancestor of a Binary Tree",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/submissions/2208948414/",
+    "row": "Yesterday\n236. Lowest Common Ancestor of a Binary Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        if (root == null || root == p || root == q) return root;\n        TreeNode left = lowestCommonAncestor(root.left, p, q);\n        TreeNode right = lowestCommonAncestor(root.right, p, q);\n        if (left != null && right != null) return root;\n        return left == null ? right : left;\n    }\n}",
+    "verdict": "33 / 33 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:19"
+  },
+  {
+    "title": "564. Find the Closest Palindrome",
+    "url": "https://leetcode.com/problems/find-the-closest-palindrome/submissions/2208948339/",
+    "row": "Yesterday\n564. Find the Closest Palindrome\nHard\nAccepted\n1",
+    "code": "class Solution{long mk(long p,int L){String s=Long.toString(p);StringBuilder sb=new StringBuilder(s);int e=(L%2==1)?s.length()-1:s.length();for(int i=e-1;i>=0;i--)sb.append(s.charAt(i));return sb.length()>18?-1:Long.parseLong(sb.toString());}public String nearestPalindromic(String n){int L=n.length();long v=Long.parseLong(n);long a=1;for(int i=0;i<L;i++)a*=10;long b=a/10;long[] cs=new long[5];cs[0]=a+1;cs[1]=b-1;long pre=Long.parseLong(n.substring(0,(L+1)/2));for(int d=-1;d<=1;d++)cs[2+d+1]=mk(pre+d,L);long best=-1,bd=Long.MAX_VALUE;for(long x:cs){if(x==v||x<0)continue;long d=x>v?x-v:v-x;if(d<bd||(d==bd&&x<best)){bd=d;best=x;}}return Long.toString(best);}}",
+    "verdict": "232 / 232 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:19"
+  },
+  {
+    "title": "235. Lowest Common Ancestor of a Binary Search Tree",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/submissions/2208948288/",
+    "row": "Yesterday\n235. Lowest Common Ancestor of a Binary Search Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        int lower = Math.min(p.val, q.val), upper = Math.max(p.val, q.val);\n        while (root != null) {\n            if (root.val < lower) root = root.right;\n            else if (root.val > upper) root = root.left;\n            else return root;\n        }\n        return null;\n    }\n}",
+    "verdict": "31 / 31 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:18"
+  },
+  {
+    "title": "230. Kth Smallest Element in a BST",
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/submissions/2208948203/",
+    "row": "Yesterday\n230. Kth Smallest Element in a BST\nMed.\nAccepted\n1",
+    "code": "import java.util.ArrayDeque;\nclass Solution {\n    public int kthSmallest(TreeNode root, int k) {\n        ArrayDeque<TreeNode> stack = new ArrayDeque<>();\n        TreeNode current = root;\n        while (current != null || !stack.isEmpty()) {\n            while (current != null) {\n                stack.push(current);\n                current = current.left;\n            }\n            current = stack.pop();\n            if (--k == 0) return current.val;\n            current = current.right;\n        }\n        throw new IllegalArgumentException();\n    }\n}",
+    "verdict": "94 / 94 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:18"
+  },
+  {
+    "title": "229. Majority Element II",
+    "url": "https://leetcode.com/problems/majority-element-ii/submissions/2208948104/",
+    "row": "Yesterday\n229. Majority Element II\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> majorityElement(int[] nums) {\n        int first = 0, second = 1, firstCount = 0, secondCount = 0;\n        for (int value : nums) {\n            if (value == first) firstCount++;\n            else if (value == second) secondCount++;\n            else if (firstCount == 0) { first = value; firstCount = 1; }\n            else if (secondCount == 0) { second = value; secondCount = 1; }\n            else { firstCount--; secondCount--; }\n        }\n        firstCount = 0;\n        secondCount = 0;\n        for (int value : nums) {\n            if (value == first) firstCount++;\n            else if (value == second) secondCount++;\n        }\n        List<Integer> result = new ArrayList<>(2);\n        if (firstCount > nums.length / 3) result.add(first);\n        if (secondCount > nums.length / 3) result.add(second);\n        return result;\n    }\n}",
+    "verdict": "102 / 102 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:17"
+  },
+  {
+    "title": "227. Basic Calculator II",
+    "url": "https://leetcode.com/problems/basic-calculator-ii/submissions/2208948017/",
+    "row": "Yesterday\n227. Basic Calculator II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int calculate(String s) {\n        int total = 0, last = 0, number = 0;\n        char operation = '+';\n        for (int i = 0; i <= s.length(); i++) {\n            char c = i == s.length() ? '+' : s.charAt(i);\n            if (c >= '0' && c <= '9') {\n                number = number * 10 + c - '0';\n            } else if (c != ' ') {\n                switch (operation) {\n                    case '+' -> { total += last; last = number; }\n                    case '-' -> { total += last; last = -number; }\n                    case '*' -> last *= number;\n                    case '/' -> last /= number;\n                }\n                operation = c;\n                number = 0;\n            }\n        }\n        return total + last;\n    }\n}",
+    "verdict": "111 / 111 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:17"
+  }
+]

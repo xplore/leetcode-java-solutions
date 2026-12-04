@@ -1,0 +1,66 @@
+[
+  {
+    "title": "44. Wildcard Matching",
+    "url": "https://leetcode.com/problems/wildcard-matching/submissions/2208916856/",
+    "row": "Yesterday\n44. Wildcard Matching\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isMatch(String s, String p) {\n        int text = 0, pattern = 0, star = -1, retry = 0;\n        while (text < s.length()) {\n            if (pattern < p.length() && (p.charAt(pattern) == '?' || p.charAt(pattern) == s.charAt(text))) {\n                text++;\n                pattern++;\n            } else if (pattern < p.length() && p.charAt(pattern) == '*') {\n                star = pattern++;\n                retry = text;\n            } else if (star >= 0) {\n                pattern = star + 1;\n                text = ++retry;\n            } else {\n                return false;\n            }\n        }\n        while (pattern < p.length() && p.charAt(pattern) == '*') pattern++;\n        return pattern == p.length();\n    }\n}",
+    "verdict": "1812 / 1812 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:52"
+  },
+  {
+    "title": "42. Trapping Rain Water",
+    "url": "https://leetcode.com/problems/trapping-rain-water/submissions/2208916708/",
+    "row": "Yesterday\n42. Trapping Rain Water\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int trap(int[] height) {\n        int left = 0, right = height.length - 1;\n        int leftMax = 0, rightMax = 0, water = 0;\n        while (left <= right) {\n            if (leftMax <= rightMax) {\n                leftMax = Math.max(leftMax, height[left]);\n                water += leftMax - height[left++];\n            } else {\n                rightMax = Math.max(rightMax, height[right]);\n                water += rightMax - height[right--];\n            }\n        }\n        return water;\n    }\n}",
+    "verdict": "326 / 326 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:51"
+  },
+  {
+    "title": "41. First Missing Positive",
+    "url": "https://leetcode.com/problems/first-missing-positive/submissions/2208916571/",
+    "row": "Yesterday\n41. First Missing Positive\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int firstMissingPositive(int[] nums) {\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            while (nums[i] > 0 && nums[i] <= n && nums[nums[i] - 1] != nums[i]) {\n                int destination = nums[i] - 1;\n                int displaced = nums[destination];\n                nums[destination] = nums[i];\n                nums[i] = displaced;\n            }\n        }\n        for (int i = 0; i < n; i++) {\n            if (nums[i] != i + 1) return i + 1;\n        }\n        return n + 1;\n    }\n}",
+    "verdict": "183 / 183 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:51"
+  },
+  {
+    "title": "32. Longest Valid Parentheses",
+    "url": "https://leetcode.com/problems/longest-valid-parentheses/submissions/2208916425/",
+    "row": "Yesterday\n32. Longest Valid Parentheses\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int longestValidParentheses(String s) {\n        int best = 0, open = 0, close = 0;\n        for (int i = 0; i < s.length(); i++) {\n            if (s.charAt(i) == '(') open++;\n            else close++;\n            if (open == close) best = Math.max(best, 2 * close);\n            else if (close > open) { open = 0; close = 0; }\n        }\n        open = 0;\n        close = 0;\n        for (int i = s.length() - 1; i >= 0; i--) {\n            if (s.charAt(i) == '(') open++;\n            else close++;\n            if (open == close) best = Math.max(best, 2 * open);\n            else if (open > close) { open = 0; close = 0; }\n        }\n        return best;\n    }\n}",
+    "verdict": "237 / 237 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:50"
+  },
+  {
+    "title": "30. Substring with Concatenation of All Words",
+    "url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/submissions/2208916244/",
+    "row": "Yesterday\n30. Substring with Concatenation of All Words\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> findSubstring(String s, String[] words) {\n        List<Integer> result = new ArrayList<>();\n        int width = words[0].length();\n        int total = width * words.length;\n        if (total > s.length()) return result;\n        Map<String, Integer> required = new HashMap<>();\n        for (String word : words) required.merge(word, 1, Integer::sum);\n        for (int offset = 0; offset < width; offset++) {\n            Map<String, Integer> seen = new HashMap<>();\n            int left = offset;\n            int count = 0;\n            for (int right = offset; right + width <= s.length(); right += width) {\n                String word = s.substring(right, right + width);\n                Integer limit = required.get(word);\n                if (limit == null) {\n                    seen.clear();\n                    count = 0;\n                    left = right + width;\n                    continue;\n                }\n                seen.merge(word, 1, Integer::sum);\n                count++;\n                while (seen.get(word) > limit) {\n                    String removed = s.substring(left, left + width);\n                    seen.put(removed, seen.get(removed) - 1);\n                    left += width;\n                    count--;\n                }\n                if (count == words.length) result.add(left);\n            }\n        }\n        return result;\n    }\n}",
+    "verdict": "183 / 183 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:50"
+  },
+  {
+    "title": "25. Reverse Nodes in k-Group",
+    "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/submissions/2208911037/",
+    "row": "Yesterday\n25. Reverse Nodes in k-Group\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode reverseKGroup(ListNode head, int k) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode before = dummy;\n        while (true) {\n            ListNode last = before;\n            for (int i = 0; i < k && last != null; i++) {\n                last = last.next;\n            }\n            if (last == null) return dummy.next;\n            ListNode after = last.next;\n            ListNode current = before.next;\n            ListNode previous = after;\n            while (current != after) {\n                ListNode next = current.next;\n                current.next = previous;\n                previous = current;\n                current = next;\n            }\n            ListNode oldFirst = before.next;\n            before.next = last;\n            before = oldFirst;\n        }\n    }\n}",
+    "verdict": "62 / 62 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:32"
+  },
+  {
+    "title": "23. Merge k Sorted Lists",
+    "url": "https://leetcode.com/problems/merge-k-sorted-lists/submissions/2208910803/",
+    "row": "Yesterday\n23. Merge k Sorted Lists\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        for (int width = 1; width < lists.length; width *= 2) {\n            for (int i = 0; i + width < lists.length; i += 2 * width) {\n                lists[i] = merge(lists[i], lists[i + width]);\n            }\n        }\n        return lists.length == 0 ? null : lists[0];\n    }\n    private ListNode merge(ListNode a, ListNode b) {\n        if (a == null) return b;\n        if (b == null) return a;\n        if (a.val > b.val) {\n            ListNode swap = a;\n            a = b;\n            b = swap;\n        }\n        ListNode head = a;\n        ListNode tail = a;\n        a = a.next;\n        while (a != null && b != null) {\n            if (a.val <= b.val) {\n                tail.next = a;\n                a = a.next;\n            } else {\n                tail.next = b;\n                b = b.next;\n            }\n            tail = tail.next;\n        }\n        tail.next = a == null ? b : a;\n        return head;\n    }\n}",
+    "verdict": "135 / 135 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:32"
+  },
+  {
+    "title": "14. Longest Common Prefix",
+    "url": "https://leetcode.com/problems/longest-common-prefix/submissions/2208909645/",
+    "row": "Yesterday\n14. Longest Common Prefix\nEasy\nAccepted\n1",
+    "code": "class Solution {\n    public String longestCommonPrefix(String[] strs) {\n        String first = strs[0];\n        int length = first.length();\n        for (int i = 1; i < strs.length && length > 0; i++) {\n            String current = strs[i];\n            int limit = Math.min(length, current.length());\n            int common = 0;\n            while (common < limit && first.charAt(common) == current.charAt(common)) {\n                common++;\n            }\n            length = common;\n        }\n        return first.substring(0, length);\n    }\n}",
+    "verdict": "126 / 126 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:28"
+  }
+]

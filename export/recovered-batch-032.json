@@ -1,0 +1,66 @@
+[
+  {
+    "title": "77. Combinations",
+    "url": "https://leetcode.com/problems/combinations/submissions/2208940192/",
+    "row": "Yesterday\n77. Combinations\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> combine(int n, int k) {\n        List<List<Integer>> result = new ArrayList<>();\n        build(n, k, 1, new ArrayList<>(k), result);\n        return result;\n    }\n    private void build(int n, int remaining, int start, List<Integer> path, List<List<Integer>> result) {\n        if (remaining == 0) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n        for (int value = start; value <= n - remaining + 1; value++) {\n            path.add(value);\n            build(n, remaining - 1, value + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+    "verdict": "27 / 27 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:34"
+  },
+  {
+    "title": "75. Sort Colors",
+    "url": "https://leetcode.com/problems/sort-colors/submissions/2208940030/",
+    "row": "Yesterday\n75. Sort Colors\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void sortColors(int[] nums) {\n        int low = 0, current = 0, high = nums.length - 1;\n        while (current <= high) {\n            if (nums[current] == 0) {\n                nums[current++] = nums[low];\n                nums[low++] = 0;\n            } else if (nums[current] == 2) {\n                nums[current] = nums[high];\n                nums[high--] = 2;\n            } else current++;\n        }\n    }\n}",
+    "verdict": "90 / 90 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:33"
+  },
+  {
+    "title": "74. Search a 2D Matrix",
+    "url": "https://leetcode.com/problems/search-a-2d-matrix/submissions/2208939904/",
+    "row": "Yesterday\n74. Search a 2D Matrix\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        int columns = matrix[0].length;\n        int left = 0, right = matrix.length * columns - 1;\n        while (left <= right) {\n            int middle = left + (right - left) / 2;\n            int value = matrix[middle / columns][middle % columns];\n            if (value == target) return true;\n            if (value < target) left = middle + 1;\n            else right = middle - 1;\n        }\n        return false;\n    }\n}",
+    "verdict": "133 / 133 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:32"
+  },
+  {
+    "title": "73. Set Matrix Zeroes",
+    "url": "https://leetcode.com/problems/set-matrix-zeroes/submissions/2208939827/",
+    "row": "Yesterday\n73. Set Matrix Zeroes\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void setZeroes(int[][] matrix) {\n        boolean firstColumn = false;\n        for (int row = 0; row < matrix.length; row++) {\n            if (matrix[row][0] == 0) firstColumn = true;\n            for (int column = 1; column < matrix[0].length; column++) {\n                if (matrix[row][column] == 0) {\n                    matrix[row][0] = 0;\n                    matrix[0][column] = 0;\n                }\n            }\n        }\n        for (int row = matrix.length - 1; row >= 0; row--) {\n            for (int column = matrix[0].length - 1; column >= 1; column--) {\n                if (matrix[row][0] == 0 || matrix[0][column] == 0) matrix[row][column] = 0;\n            }\n            if (firstColumn) matrix[row][0] = 0;\n        }\n    }\n}",
+    "verdict": "215 / 215 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:32"
+  },
+  {
+    "title": "72. Edit Distance",
+    "url": "https://leetcode.com/problems/edit-distance/submissions/2208939749/",
+    "row": "Yesterday\n72. Edit Distance\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int minDistance(String word1, String word2) {\n        if (word1.length() < word2.length()) return minDistance(word2, word1);\n        int[] distance = new int[word2.length() + 1];\n        for (int j = 0; j < distance.length; j++) distance[j] = j;\n        for (int i = 1; i <= word1.length(); i++) {\n            int diagonal = distance[0];\n            distance[0] = i;\n            for (int j = 1; j <= word2.length(); j++) {\n                int above = distance[j];\n                distance[j] = word1.charAt(i - 1) == word2.charAt(j - 1)\n                        ? diagonal : 1 + Math.min(diagonal, Math.min(above, distance[j - 1]));\n                diagonal = above;\n            }\n        }\n        return distance[word2.length()];\n    }\n}",
+    "verdict": "1149 / 1149 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:31"
+  },
+  {
+    "title": "460. LFU Cache",
+    "url": "https://leetcode.com/problems/lfu-cache/submissions/2208939678/",
+    "row": "Yesterday\n460. LFU Cache\nHard\nAccepted\n1",
+    "code": "import java.util.*; class LFUCache { int cap,size,minF; int[] idx=new int[100001],key,val,fq,pv,nx,hd=new int[16],tl=new int[16]; public LFUCache(int capacity){cap=capacity;key=new int[cap+1];val=new int[cap+1];fq=new int[cap+1];pv=new int[cap+1];nx=new int[cap+1];} void rem(int s){int f=fq[s];if(pv[s]!=0)nx[pv[s]]=nx[s];else hd[f]=nx[s];if(nx[s]!=0)pv[nx[s]]=pv[s];else tl[f]=pv[s];} void add(int s,int f){fq[s]=f;if(f>=hd.length){hd=Arrays.copyOf(hd,f*2);tl=Arrays.copyOf(tl,f*2);}pv[s]=0;nx[s]=hd[f];if(hd[f]!=0)pv[hd[f]]=s;else tl[f]=s;hd[f]=s;} void touch(int s){int f=fq[s];rem(s);if(hd[f]==0&&minF==f)minF++;add(s,f+1);} public int get(int k){int s=idx[k];if(s==0)return -1;touch(s);return val[s];} public void put(int k,int v){ int s=idx[k]; if(s!=0){val[s]=v;touch(s);return;} if(size==cap){s=tl[minF];rem(s);idx[key[s]]=0;}else s=++size; key[s]=k;val[s]=v;idx[k]=s;add(s,1);minF=1; } }",
+    "verdict": "26 / 26 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:31"
+  },
+  {
+    "title": "71. Simplify Path",
+    "url": "https://leetcode.com/problems/simplify-path/submissions/2208939518/",
+    "row": "Yesterday\n71. Simplify Path\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public String simplifyPath(String path) {\n        StringBuilder result = new StringBuilder();\n        int[] starts = new int[path.length()];\n        int depth = 0;\n        for (int start = 0; start < path.length();) {\n            while (start < path.length() && path.charAt(start) == '/') start++;\n            int end = start;\n            while (end < path.length() && path.charAt(end) != '/') end++;\n            int length = end - start;\n            if (length == 2 && path.charAt(start) == '.' && path.charAt(start + 1) == '.') {\n                if (depth > 0) result.setLength(starts[--depth]);\n            } else if (length > 0 && !(length == 1 && path.charAt(start) == '.')) {\n                starts[depth++] = result.length();\n                result.append('/').append(path, start, end);\n            }\n            start = end;\n        }\n        return result.length() == 0 ? \"/\" : result.toString();\n    }\n}",
+    "verdict": "265 / 265 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:30"
+  },
+  {
+    "title": "67. Add Binary",
+    "url": "https://leetcode.com/problems/add-binary/submissions/2208939409/",
+    "row": "Yesterday\n67. Add Binary\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public String addBinary(String a, String b) {\n        StringBuilder result = new StringBuilder(Math.max(a.length(), b.length()) + 1);\n        int i = a.length() - 1, j = b.length() - 1, carry = 0;\n        while (i >= 0 || j >= 0 || carry != 0) {\n            if (i >= 0) carry += a.charAt(i--) - '0';\n            if (j >= 0) carry += b.charAt(j--) - '0';\n            result.append(carry & 1);\n            carry >>= 1;\n        }\n        return result.reverse().toString();\n    }\n}",
+    "verdict": "296 / 296 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:30"
+  }
+]

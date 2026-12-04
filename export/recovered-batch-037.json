@@ -1,0 +1,66 @@
+[
+  {
+    "title": "17. Letter Combinations of a Phone Number",
+    "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/submissions/2208936043/",
+    "row": "Yesterday\n17. Letter Combinations of a Phone Number\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    private static final String[] LETTERS = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n    public List<String> letterCombinations(String digits) {\n        List<String> result = new ArrayList<>();\n        if (digits.isEmpty()) return result;\n        build(digits, 0, new char[digits.length()], result);\n        return result;\n    }\n    private void build(String digits, int position, char[] word, List<String> result) {\n        if (position == digits.length()) {\n            result.add(new String(word));\n            return;\n        }\n        String letters = LETTERS[digits.charAt(position) - '0'];\n        for (int i = 0; i < letters.length(); i++) {\n            word[position] = letters.charAt(i);\n            build(digits, position + 1, word, result);\n        }\n    }\n}",
+    "verdict": "24 / 24 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:13"
+  },
+  {
+    "title": "16. 3Sum Closest",
+    "url": "https://leetcode.com/problems/3sum-closest/submissions/2208935945/",
+    "row": "Yesterday\n16. 3Sum Closest\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public int threeSumClosest(int[] nums, int target) {\n        Arrays.sort(nums);\n        int best = nums[0] + nums[1] + nums[2];\n        for (int i = 0; i < nums.length - 2; i++) {\n            if (i > 0 && nums[i] == nums[i - 1]) continue;\n            int left = i + 1, right = nums.length - 1;\n            while (left < right) {\n                int sum = nums[i] + nums[left] + nums[right];\n                if (Math.abs((long) sum - target) < Math.abs((long) best - target)) best = sum;\n                if (sum == target) return sum;\n                if (sum < target) left++;\n                else right--;\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "110 / 110 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:13"
+  },
+  {
+    "title": "689. Maximum Sum of 3 Non-Overlapping Subarrays",
+    "url": "https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/submissions/2208935899/",
+    "row": "Yesterday\n689. Maximum Sum of 3 Non-Overlapping Subarrays\nHard\nAccepted\n1",
+    "code": "class Solution { public int[] maxSumOfThreeSubarrays(int[] nums, int k) { int n = nums.length; int m = n - k + 1; int[] w = new int[m]; int s = 0; for (int i = 0; i < n; i++) { s += nums[i]; if (i >= k) s -= nums[i - k]; if (i >= k - 1) w[i - k + 1] = s; } int[] left = new int[m]; int[] right = new int[m]; int b = 0; for (int i = 0; i < m; i++) { if (w[i] > w[b]) b = i; left[i] = b; } b = m - 1; for (int i = m - 1; i >= 0; i--) { if (w[i] >= w[b]) b = i; right[i] = b; } int best = -1; int[] res = new int[3]; for (int j = k; j + k < m; j++) { int l = left[j - k], r = right[j + k]; int t = w[l] + w[j] + w[r]; if (t > best) { best = t; res[0] = l; res[1] = j; res[2] = r; } } return res; } }",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:13"
+  },
+  {
+    "title": "685. Redundant Connection II",
+    "url": "https://leetcode.com/problems/redundant-connection-ii/submissions/2208935809/",
+    "row": "Yesterday\n685. Redundant Connection II\nHard\nAccepted\n1",
+    "code": "class Solution { public int[] findRedundantDirectedConnection(int[][] edges) { int n = edges.length; int[] pe = new int[n + 1]; int b1 = -1, b2 = -1; for (int i = 0; i < n; i++) { int v = edges[i][1]; if (pe[v] > 0) { b1 = pe[v] - 1; b2 = i; } else pe[v] = i + 1; } int[] uf = new int[n + 1]; for (int i = 0; i <= n; i++) uf[i] = i; for (int i = 0; i < n; i++) { if (i == b2) continue; int u = edges[i][0], v = edges[i][1]; while (uf[u] != u) { uf[u] = uf[uf[u]]; u = uf[u]; } while (uf[v] != v) { uf[v] = uf[uf[v]]; v = uf[v]; } if (u == v) return b1 < 0 ? edges[i] : edges[b1]; uf[v] = u; } return edges[b2]; } }",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:12"
+  },
+  {
+    "title": "679. 24 Game",
+    "url": "https://leetcode.com/problems/24-game/submissions/2208935744/",
+    "row": "Yesterday\n679. 24 Game\nHard\nAccepted\n1",
+    "code": "class Solution { public boolean judgePoint24(int[] cards) { double[] a = new double[4]; for (int i = 0; i < 4; i++) a[i] = cards[i]; return solve(a, 4); } private boolean solve(double[] a, int n) { if (n == 1) return Math.abs(a[0] - 24) < 1e-6; for (int i = 0; i < n; i++) { for (int j = i + 1; j < n; j++) { double x = a[i], y = a[j]; a[j] = a[n - 1]; for (int o = 0; o < 6; o++) { double r; if (o == 0) r = x + y; else if (o == 1) r = x - y; else if (o == 2) r = y - x; else if (o == 3) r = x * y; else if (o == 4) { if (Math.abs(y) < 1e-9) continue; r = x / y; } else { if (Math.abs(x) < 1e-9) continue; r = y / x; } a[i] = r; if (solve(a, n - 1)) return true; } a[i] = x; a[j] = y; } } return false; } }",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:12"
+  },
+  {
+    "title": "675. Cut Off Trees for Golf Event",
+    "url": "https://leetcode.com/problems/cut-off-trees-for-golf-event/submissions/2208935571/",
+    "row": "Yesterday\n675. Cut Off Trees for Golf Event\nHard\nAccepted\n1",
+    "code": "import java.util.*; class Solution { public int cutOffTree(List<List<Integer>> forest) { int R = forest.size(), C = forest.get(0).size(); int N = R * C; int[] g = new int[N]; int cnt = 0; for (int i = 0; i < R; i++) { int j = 0; for (int x : forest.get(i)) { g[i * C + j] = x; if (x > 1) cnt++; j++; } } long[] tr = new long[cnt]; int p = 0; for (int i = 0; i < N; i++) if (g[i] > 1) tr[p++] = ((long) g[i] << 12) | i; Arrays.sort(tr); int[] vis = new int[N]; int[] q = new int[N]; int stamp = 0; int cur = 0; int total = 0; for (int t = 0; t < cnt; t++) { int target = (int) (tr[t] & 4095); if (target == cur) continue; stamp++; int head = 0, tail = 0; q[tail++] = cur; vis[cur] = stamp; int d = 0; boolean found = false; while (head < tail && !found) { int end = tail; d++; while (head < end) { int u = q[head++]; int r = u / C, c = u - r * C; int v; if (r > 0) { v = u - C; if (g[v] != 0 && vis[v] != stamp) { if (v == target) { found = true; break; } vis[v] = stamp; q[tail++] = v; } } if (r < R - 1) { v = u + C; if (g[v] != 0 && vis[v] != stamp) { if (v == target) { found = true; break; } vis[v] = stamp; q[tail++] = v; } } if (c > 0) { v = u - 1; if (g[v] != 0 && vis[v] != stamp) { if (v == target) { found = true; break; } vis[v] = stamp; q[tail++] = v; } } if (c < C - 1) { v = u + 1; if (g[v] != 0 && vis[v] != stamp) { if (v == target) { found = true; break; } vis[v] = stamp; q[tail++] = v; } } } } if (!found) return -1; total += d; cur = target; } return total; } }",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:11"
+  },
+  {
+    "title": "668. Kth Smallest Number in Multiplication Table",
+    "url": "https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/submissions/2208935190/",
+    "row": "Yesterday\n668. Kth Smallest Number in Multiplication Table\nHard\nAccepted\n1",
+    "code": "class Solution { public int findKthNumber(int m, int n, int k) { if (m > n) { int t = m; m = n; n = t; } int lo = 1, hi = m * n; while (lo < hi) { int mid = (lo + hi) >>> 1; int c = 0; for (int i = 1; i <= m; i++) { int q = mid / i; if (q == 0) break; c += q < n ? q : n; } if (c >= k) hi = mid; else lo = mid + 1; } return lo; } }",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:09"
+  },
+  {
+    "title": "664. Strange Printer",
+    "url": "https://leetcode.com/problems/strange-printer/submissions/2208935113/",
+    "row": "Yesterday\n664. Strange Printer\nHard\nAccepted\n1",
+    "code": "class Solution { public int strangePrinter(String s) { char[] t = new char[s.length()]; int n = 0; for (int i = 0; i < s.length(); i++) { char c = s.charAt(i); if (n == 0 || t[n - 1] != c) t[n++] = c; } int[][] dp = new int[n + 2][n + 2]; for (int i = n - 1; i >= 0; i--) { dp[i][i] = 1; for (int j = i + 1; j < n; j++) { int v = dp[i + 1][j] + 1; for (int k = i + 1; k <= j; k++) { if (t[k] == t[i]) { int w = dp[i + 1][k - 1] + dp[k][j]; if (w < v) v = w; } } dp[i][j] = v; } } return n == 0 ? 0 : dp[0][n - 1]; } }",
+    "verdict": "200 / 200 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:09"
+  }
+]

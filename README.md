@@ -1,6 +1,6 @@
 # LeetCode Java Solutions
 
-> Export in progress: 194 solutions currently included in the build. The complete inventory contains 428 recent accepted problems.
+**428 accepted solutions: 321 Medium, 103 Hard, and 4 Easy.**
 
 Accepted Java submissions recovered from the December 3–4, 2026 practice sessions, organized as a Java 17 Maven project.
 
@@ -31,6 +31,8 @@ Requires JDK 17+ and Maven. Import the root `pom.xml` in IntelliJ IDEA, Eclipse,
 
 ```sh
 mvn verify
+# Build just one module and its dependencies:
+mvn -pl graphs -am verify
 ```
 
 For source-integrity checks, compilation of every solution, and dependency-free regression tests, use Python 3 with your JDK:

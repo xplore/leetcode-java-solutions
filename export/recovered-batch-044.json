@@ -1,0 +1,66 @@
+[
+  {
+    "title": "174. Dungeon Game",
+    "url": "https://leetcode.com/problems/dungeon-game/submissions/2208920283/",
+    "row": "Yesterday\n174. Dungeon Game\nHard\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public int calculateMinimumHP(int[][] dungeon) {\n        int columns = dungeon[0].length;\n        int[] health = new int[columns + 1];\n        Arrays.fill(health, Integer.MAX_VALUE);\n        health[columns - 1] = 1;\n        for (int row = dungeon.length - 1; row >= 0; row--) {\n            for (int column = columns - 1; column >= 0; column--) {\n                health[column] = Math.max(1,\n                        Math.min(health[column], health[column + 1]) - dungeon[row][column]);\n            }\n        }\n        return health[0];\n    }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:05"
+  },
+  {
+    "title": "154. Find Minimum in Rotated Sorted Array II",
+    "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/submissions/2208920126/",
+    "row": "Yesterday\n154. Find Minimum in Rotated Sorted Array II\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int findMin(int[] nums) {\n        int left = 0, right = nums.length - 1;\n        while (left < right) {\n            int middle = left + (right - left) / 2;\n            if (nums[middle] < nums[right]) right = middle;\n            else if (nums[middle] > nums[right]) left = middle + 1;\n            else right--;\n        }\n        return nums[left];\n    }\n}",
+    "verdict": "194 / 194 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:04"
+  },
+  {
+    "title": "135. Candy",
+    "url": "https://leetcode.com/problems/candy/submissions/2208920007/",
+    "row": "Yesterday\n135. Candy\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int candy(int[] ratings) {\n        int total = 1, rising = 0, falling = 0, peak = 0;\n        for (int i = 1; i < ratings.length; i++) {\n            if (ratings[i] > ratings[i - 1]) {\n                rising++;\n                peak = rising;\n                falling = 0;\n                total += rising + 1;\n            } else if (ratings[i] == ratings[i - 1]) {\n                rising = 0;\n                falling = 0;\n                peak = 0;\n                total++;\n            } else {\n                rising = 0;\n                falling++;\n                total += falling + 1;\n                if (peak >= falling) total--;\n            }\n        }\n        return total;\n    }\n}",
+    "verdict": "1006 / 1006 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:03"
+  },
+  {
+    "title": "132. Palindrome Partitioning II",
+    "url": "https://leetcode.com/problems/palindrome-partitioning-ii/submissions/2208919881/",
+    "row": "Yesterday\n132. Palindrome Partitioning II\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int minCut(String s) {\n        int n = s.length();\n        int[] cuts = new int[n + 1];\n        for (int i = 0; i <= n; i++) cuts[i] = i - 1;\n        for (int center = 0; center < n; center++) {\n            for (int left = center, right = center; left >= 0 && right < n\n                    && s.charAt(left) == s.charAt(right); left--, right++) {\n                cuts[right + 1] = Math.min(cuts[right + 1], cuts[left] + 1);\n            }\n            for (int left = center, right = center + 1; left >= 0 && right < n\n                    && s.charAt(left) == s.charAt(right); left--, right++) {\n                cuts[right + 1] = Math.min(cuts[right + 1], cuts[left] + 1);\n            }\n        }\n        return cuts[n];\n    }\n}",
+    "verdict": "37 / 37 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:03"
+  },
+  {
+    "title": "123. Best Time to Buy and Sell Stock III",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/submissions/2208919734/",
+    "row": "Yesterday\n123. Best Time to Buy and Sell Stock III\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int firstBuy = Integer.MIN_VALUE;\n        int firstSell = 0;\n        int secondBuy = Integer.MIN_VALUE;\n        int secondSell = 0;\n        for (int price : prices) {\n            firstBuy = Math.max(firstBuy, -price);\n            firstSell = Math.max(firstSell, firstBuy + price);\n            secondBuy = Math.max(secondBuy, firstSell - price);\n            secondSell = Math.max(secondSell, secondBuy + price);\n        }\n        return secondSell;\n    }\n}",
+    "verdict": "214 / 214 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:02"
+  },
+  {
+    "title": "115. Distinct Subsequences",
+    "url": "https://leetcode.com/problems/distinct-subsequences/submissions/2208919592/",
+    "row": "Yesterday\n115. Distinct Subsequences\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int numDistinct(String s, String t) {\n        if (t.length() > s.length()) return 0;\n        int[] counts = new int[t.length() + 1];\n        counts[t.length()] = 1;\n        for (int i = s.length() - 1; i >= 0; i--) {\n            for (int j = 0; j < t.length(); j++) {\n                if (s.charAt(i) == t.charAt(j)) {\n                    counts[j] = (int) Math.min(Integer.MAX_VALUE, (long) counts[j] + counts[j + 1]);\n                }\n            }\n        }\n        return counts[0];\n    }\n}",
+    "verdict": "66 / 66 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:02"
+  },
+  {
+    "title": "87. Scramble String",
+    "url": "https://leetcode.com/problems/scramble-string/submissions/2208919097/",
+    "row": "Yesterday\n87. Scramble String\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isScramble(String s1, String s2) {\n        int n = s1.length();\n        return check(s1, s2, 0, 0, n, new byte[n * n * (n + 1)]);\n    }\n    private boolean check(String a, String b, int i, int j, int length, byte[] memo) {\n        int n = a.length();\n        int key = (i * n + j) * (n + 1) + length;\n        if (memo[key] != 0) return memo[key] == 1;\n        boolean equal = true;\n        int[] counts = new int[26];\n        for (int offset = 0; offset < length; offset++) {\n            char first = a.charAt(i + offset), second = b.charAt(j + offset);\n            equal &= first == second;\n            counts[first - 'a']++;\n            counts[second - 'a']--;\n        }\n        if (equal) {\n            memo[key] = 1;\n            return true;\n        }\n        for (int count : counts) {\n            if (count != 0) {\n                memo[key] = -1;\n                return false;\n            }\n        }\n        for (int split = 1; split < length; split++) {\n            if ((check(a, b, i, j, split, memo)\n                    && check(a, b, i + split, j + split, length - split, memo))\n                    || (check(a, b, i, j + length - split, split, memo)\n                    && check(a, b, i + split, j, length - split, memo))) {\n                memo[key] = 1;\n                return true;\n            }\n        }\n        memo[key] = -1;\n        return false;\n    }\n}",
+    "verdict": "290 / 290 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:00"
+  },
+  {
+    "title": "85. Maximal Rectangle",
+    "url": "https://leetcode.com/problems/maximal-rectangle/submissions/2208918934/",
+    "row": "Yesterday\n85. Maximal Rectangle\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int maximalRectangle(char[][] matrix) {\n        int columns = matrix[0].length;\n        int[] heights = new int[columns];\n        int[] stack = new int[columns];\n        int best = 0;\n        for (char[] row : matrix) {\n            for (int c = 0; c < columns; c++) {\n                heights[c] = row[c] == '1' ? heights[c] + 1 : 0;\n            }\n            int size = 0;\n            for (int c = 0; c <= columns; c++) {\n                int height = c == columns ? 0 : heights[c];\n                while (size > 0 && heights[stack[size - 1]] >= height) {\n                    int removed = heights[stack[--size]];\n                    int left = size == 0 ? -1 : stack[size - 1];\n                    best = Math.max(best, removed * (c - left - 1));\n                }\n                if (c < columns) stack[size++] = c;\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "76 / 76 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:59"
+  }
+]

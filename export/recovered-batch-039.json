@@ -1,0 +1,66 @@
+[
+  {
+    "title": "895. Maximum Frequency Stack",
+    "url": "https://leetcode.com/problems/maximum-frequency-stack/submissions/2208930499/",
+    "row": "Yesterday\n895. Maximum Frequency Stack\nHard\nAccepted\n1",
+    "code": "class FreqStack { private final java.util.HashMap<Integer, Integer> freq = new java.util.HashMap<>(); private final int[] val = new int[20005]; private final int[] nxt = new int[20005]; private final int[] head = new int[20005]; private int cnt = 0, max = 0; public FreqStack() { } public void push(int x) { int f = freq.merge(x, 1, Integer::sum); if (f > max) max = f; cnt++; val[cnt] = x; nxt[cnt] = head[f]; head[f] = cnt; } public int pop() { int node = head[max]; int x = val[node]; head[max] = nxt[node]; if (head[max] == 0) max--; freq.merge(x, -1, Integer::sum); return x; } }",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:46"
+  },
+  {
+    "title": "552. Student Attendance Record II",
+    "url": "https://leetcode.com/problems/student-attendance-record-ii/submissions/2208927514/",
+    "row": "Yesterday\n552. Student Attendance Record II\nHard\nAccepted\n2",
+    "code": "class Solution {\n    public int checkRecord(int n) {\n        final long mod = 1000000007L;\n        long[] current = {1, 0, 0, 0, 0, 0};\n        long[] next = new long[6];\n        for (int day = 0; day < n; day++) {\n            long noAbsence = (current[0] + current[1] + current[2]) % mod;\n            long oneAbsence = (current[3] + current[4] + current[5]) % mod;\n            next[0] = noAbsence;\n            next[1] = current[0];\n            next[2] = current[1];\n            next[3] = (noAbsence + oneAbsence) % mod;\n            next[4] = current[3];\n            next[5] = current[4];\n            long[] swap = current;\n            current = next;\n            next = swap;\n        }\n        long total = 0;\n        for (long count : current) total = (total + count) % mod;\n        return (int) total;\n    }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:34"
+  },
+  {
+    "title": "502. IPO",
+    "url": "https://leetcode.com/problems/ipo/submissions/2208926606/",
+    "row": "Yesterday\n502. IPO\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public int findMaximizedCapital(int k, int w, int[] profits, int[] capital) {\n        long[] projects = new long[profits.length];\n        for (int i = 0; i < profits.length; i++) projects[i] = ((long) capital[i] << 32) | profits[i];\n        Arrays.sort(projects);\n        PriorityQueue<Integer> available = new PriorityQueue<>(Comparator.reverseOrder());\n        int index = 0;\n        while (k-- > 0) {\n            while (index < projects.length && (projects[index] >>> 32) <= w) {\n                available.add((int) projects[index++]);\n            }\n            if (available.isEmpty()) break;\n            w += available.remove();\n        }\n        return w;\n    }\n}",
+    "verdict": "40 / 40 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:30"
+  },
+  {
+    "title": "493. Reverse Pairs",
+    "url": "https://leetcode.com/problems/reverse-pairs/submissions/2208926475/",
+    "row": "Yesterday\n493. Reverse Pairs\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int reversePairs(int[] nums) {\n        return sort(nums, new int[nums.length], 0, nums.length);\n    }\n    private int sort(int[] nums, int[] buffer, int start, int end) {\n        if (end - start <= 1) return 0;\n        int middle = (start + end) / 2;\n        int count = sort(nums, buffer, start, middle) + sort(nums, buffer, middle, end);\n        int right = middle;\n        for (int left = start; left < middle; left++) {\n            while (right < end && nums[left] > 2L * nums[right]) right++;\n            count += right - middle;\n        }\n        int left = start;\n        right = middle;\n        int write = start;\n        while (left < middle && right < end) {\n            buffer[write++] = nums[left] <= nums[right] ? nums[left++] : nums[right++];\n        }\n        while (left < middle) buffer[write++] = nums[left++];\n        while (right < end) buffer[write++] = nums[right++];\n        System.arraycopy(buffer, start, nums, start, end - start);\n        return count;\n    }\n}",
+    "verdict": "140 / 140 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:29"
+  },
+  {
+    "title": "517. Super Washing Machines",
+    "url": "https://leetcode.com/problems/super-washing-machines/submissions/2208926328/",
+    "row": "Yesterday\n517. Super Washing Machines\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int findMinMoves(int[] machines) {\n        int total = 0;\n        for (int load : machines) total += load;\n        if (total % machines.length != 0) return -1;\n        int average = total / machines.length;\n        int balance = 0, moves = 0;\n        for (int load : machines) {\n            int surplus = load - average;\n            balance += surplus;\n            moves = Math.max(moves, Math.max(Math.abs(balance), surplus));\n        }\n        return moves;\n    }\n}",
+    "verdict": "120 / 120 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:29"
+  },
+  {
+    "title": "381. Insert Delete GetRandom O(1) - Duplicates allowed",
+    "url": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/submissions/2208926137/",
+    "row": "Yesterday\n381. Insert Delete GetRandom O(1) - Duplicates allowed\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass RandomizedCollection {\n    private final List<Integer> values = new ArrayList<>();\n    private final Map<Integer, Set<Integer>> indices = new HashMap<>();\n    private final Random random = new Random();\n    public RandomizedCollection() {}\n    public boolean insert(int val) {\n        Set<Integer> positions = indices.computeIfAbsent(val, key -> new HashSet<>());\n        boolean first = positions.isEmpty();\n        positions.add(values.size());\n        values.add(val);\n        return first;\n    }\n    public boolean remove(int val) {\n        Set<Integer> positions = indices.get(val);\n        if (positions == null) return false;\n        int index = positions.iterator().next();\n        int lastIndex = values.size() - 1;\n        int lastValue = values.get(lastIndex);\n        positions.remove(index);\n        if (index != lastIndex) {\n            values.set(index, lastValue);\n            Set<Integer> lastPositions = indices.get(lastValue);\n            lastPositions.remove(lastIndex);\n            lastPositions.add(index);\n        }\n        values.remove(lastIndex);\n        if (positions.isEmpty()) indices.remove(val);\n        return true;\n    }\n    public int getRandom() {\n        return values.get(random.nextInt(values.size()));\n    }\n}",
+    "verdict": "33 / 33 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:28"
+  },
+  {
+    "title": "321. Create Maximum Number",
+    "url": "https://leetcode.com/problems/create-maximum-number/submissions/2208925995/",
+    "row": "Yesterday\n321. Create Maximum Number\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int[] maxNumber(int[] nums1, int[] nums2, int k) {\n        int[] best = new int[k];\n        for (int take = Math.max(0, k - nums2.length); take <= Math.min(k, nums1.length); take++) {\n            int[] first = select(nums1, take), second = select(nums2, k - take);\n            int[] candidate = new int[k];\n            int i = 0, j = 0;\n            for (int p = 0; p < k; p++) {\n                candidate[p] = greater(first, i, second, j) ? first[i++] : second[j++];\n            }\n            if (greater(candidate, 0, best, 0)) best = candidate;\n        }\n        return best;\n    }\n    private int[] select(int[] nums, int length) {\n        int[] result = new int[length];\n        int size = 0, discard = nums.length - length;\n        for (int value : nums) {\n            while (size > 0 && discard > 0 && result[size - 1] < value) {\n                size--;\n                discard--;\n            }\n            if (size < length) result[size++] = value;\n            else discard--;\n        }\n        return result;\n    }\n    private boolean greater(int[] a, int i, int[] b, int j) {\n        while (i < a.length && j < b.length && a[i] == b[j]) {\n            i++;\n            j++;\n        }\n        return j == b.length || (i < a.length && a[i] > b[j]);\n    }\n}",
+    "verdict": "102 / 102 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:27"
+  },
+  {
+    "title": "446. Arithmetic Slices II - Subsequence",
+    "url": "https://leetcode.com/problems/arithmetic-slices-ii-subsequence/submissions/2208925319/",
+    "row": "Yesterday\n446. Arithmetic Slices II - Subsequence\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public int numberOfArithmeticSlices(int[] nums) {\n        List<Map<Long, Integer>> counts = new ArrayList<>(nums.length);\n        int total = 0;\n        for (int i = 0; i < nums.length; i++) {\n            Map<Long, Integer> current = new HashMap<>();\n            for (int j = 0; j < i; j++) {\n                long difference = (long) nums[i] - nums[j];\n                int extended = counts.get(j).getOrDefault(difference, 0);\n                total += extended;\n                current.merge(difference, extended + 1, Integer::sum);\n            }\n            counts.add(current);\n        }\n        return total;\n    }\n}",
+    "verdict": "101 / 101 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:25"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "167. Two Sum II - Input Array Is Sorted",
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/submissions/2208945566/",
+    "row": "Yesterday\n167. Two Sum II - Input Array Is Sorted\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int[] twoSum(int[] numbers, int target) {\n        int left = 0, right = numbers.length - 1;\n        while (left < right) {\n            int sum = numbers[left] + numbers[right];\n            if (sum == target) return new int[]{left + 1, right + 1};\n            if (sum < target) left++;\n            else right--;\n        }\n        return new int[0];\n    }\n}",
+    "verdict": "26 / 26 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:02"
+  },
+  {
+    "title": "166. Fraction to Recurring Decimal",
+    "url": "https://leetcode.com/problems/fraction-to-recurring-decimal/submissions/2208945448/",
+    "row": "Yesterday\n166. Fraction to Recurring Decimal\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public String fractionToDecimal(int numerator, int denominator) {\n        if (numerator == 0) return \"0\";\n        StringBuilder result = new StringBuilder();\n        if ((numerator < 0) != (denominator < 0)) result.append('-');\n        long dividend = Math.abs((long) numerator), divisor = Math.abs((long) denominator);\n        result.append(dividend / divisor);\n        long remainder = dividend % divisor;\n        if (remainder == 0) return result.toString();\n        result.append('.');\n        Map<Long, Integer> positions = new HashMap<>();\n        while (remainder != 0) {\n            Integer repeated = positions.putIfAbsent(remainder, result.length());\n            if (repeated != null) {\n                result.insert(repeated.intValue(), '(').append(')');\n                break;\n            }\n            remainder *= 10;\n            result.append(remainder / divisor);\n            remainder %= divisor;\n        }\n        return result.toString();\n    }\n}",
+    "verdict": "42 / 42 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:02"
+  },
+  {
+    "title": "488. Zuma Game",
+    "url": "https://leetcode.com/problems/zuma-game/submissions/2208945386/",
+    "row": "Yesterday\n488. Zuma Game\nHard\nAccepted\n1",
+    "code": "import java.util.*;class Solution{String rm(String s){int i=0;while(i<s.length()){int j=i;char c=s.charAt(i);while(j<s.length()&&s.charAt(j)==c)j++;if(j-i>=3){s=s.substring(0,i)+s.substring(j);i=0;}else i=j;}return s;}public int findMinStep(String board,String hand){char[] h=hand.toCharArray();Arrays.sort(h);ArrayDeque<String> q=new ArrayDeque<>();HashSet<String> seen=new HashSet<>();String start=board+\"#\"+new String(h);q.add(start);seen.add(start);int step=0;while(!q.isEmpty()){step++;for(int sz=q.size();sz>0;sz--){String cur=q.poll();int p=cur.indexOf('#');String b=cur.substring(0,p),hd=cur.substring(p+1);for(int j=0;j<hd.length();j++){if(j>0&&hd.charAt(j)==hd.charAt(j-1))continue;char c=hd.charAt(j);String nh=hd.substring(0,j)+hd.substring(j+1);for(int i=0;i<=b.length();i++){if(i>0&&b.charAt(i-1)==c)continue;boolean ok=false;if(i<b.length()&&b.charAt(i)==c)ok=true;else if(i>0&&i<b.length()&&b.charAt(i-1)==b.charAt(i)&&b.charAt(i)!=c)ok=true;if(!ok)continue;String nb=rm(b.substring(0,i)+c+b.substring(i));if(nb.isEmpty())return step;if(nh.isEmpty())continue;String key=nb+\"#\"+nh;if(seen.add(key))q.add(key);}}}}return -1;}}",
+    "verdict": "57 / 57 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:01"
+  },
+  {
+    "title": "165. Compare Version Numbers",
+    "url": "https://leetcode.com/problems/compare-version-numbers/submissions/2208945322/",
+    "row": "Yesterday\n165. Compare Version Numbers\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int compareVersion(String version1, String version2) {\n        int i = 0, j = 0;\n        while (i < version1.length() || j < version2.length()) {\n            int first = 0, second = 0;\n            while (i < version1.length() && version1.charAt(i) != '.') first = first * 10 + version1.charAt(i++) - '0';\n            while (j < version2.length() && version2.charAt(j) != '.') second = second * 10 + version2.charAt(j++) - '0';\n            if (first != second) return Integer.compare(first, second);\n            i++;\n            j++;\n        }\n        return 0;\n    }\n}",
+    "verdict": "91 / 91 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:01"
+  },
+  {
+    "title": "162. Find Peak Element",
+    "url": "https://leetcode.com/problems/find-peak-element/submissions/2208945190/",
+    "row": "Yesterday\n162. Find Peak Element\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        int left = 0, right = nums.length - 1;\n        while (left < right) {\n            int middle = left + (right - left) / 2;\n            if (nums[middle] < nums[middle + 1]) left = middle + 1;\n            else right = middle;\n        }\n        return left;\n    }\n}",
+    "verdict": "79 / 79 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:00"
+  },
+  {
+    "title": "155. Min Stack",
+    "url": "https://leetcode.com/problems/min-stack/submissions/2208945056/",
+    "row": "Yesterday\n155. Min Stack\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass MinStack {\n    private long[] differences = new long[16];\n    private int size;\n    private long minimum;\n    public MinStack() {}\n    public void push(int val) {\n        if (size == differences.length) differences = Arrays.copyOf(differences, size * 2);\n        if (size == 0) minimum = val;\n        differences[size++] = (long) val - minimum;\n        if (val < minimum) minimum = val;\n    }\n    public void pop() {\n        long difference = differences[--size];\n        if (difference < 0) minimum -= difference;\n    }\n    public int top() {\n        long difference = differences[size - 1];\n        return (int) (difference < 0 ? minimum : minimum + difference);\n    }\n    public int getMin() {\n        return (int) minimum;\n    }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:00"
+  },
+  {
+    "title": "153. Find Minimum in Rotated Sorted Array",
+    "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/submissions/2208944949/",
+    "row": "Yesterday\n153. Find Minimum in Rotated Sorted Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int findMin(int[] nums) {\n        int left = 0, right = nums.length - 1;\n        while (left < right) {\n            int middle = left + (right - left) / 2;\n            if (nums[middle] > nums[right]) left = middle + 1;\n            else right = middle;\n        }\n        return nums[left];\n    }\n}",
+    "verdict": "150 / 150 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:59"
+  },
+  {
+    "title": "152. Maximum Product Subarray",
+    "url": "https://leetcode.com/problems/maximum-product-subarray/submissions/2208944836/",
+    "row": "Yesterday\n152. Maximum Product Subarray\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int maxProduct(int[] nums) {\n        int minimum = nums[0], maximum = nums[0], best = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            int value = nums[i];\n            if (value < 0) {\n                int swap = minimum;\n                minimum = maximum;\n                maximum = swap;\n            }\n            maximum = Math.max(value, maximum * value);\n            minimum = Math.min(value, minimum * value);\n            best = Math.max(best, maximum);\n        }\n        return best;\n    }\n}",
+    "verdict": "192 / 192 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:58"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "273. Integer to English Words",
+    "url": "https://leetcode.com/problems/integer-to-english-words/submissions/2208922723/",
+    "row": "Yesterday\n273. Integer to English Words\nHard\nAccepted\n1",
+    "code": "class Solution {\n    private static final String[] SMALL = {\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"};\n    private static final String[] TENS = {\"\", \"\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"};\n    public String numberToWords(int num) {\n        if (num == 0) return \"Zero\";\n        StringBuilder result = new StringBuilder();\n        int[] divisors = {1000000000, 1000000, 1000, 1};\n        String[] scales = {\"Billion\", \"Million\", \"Thousand\", \"\"};\n        for (int i = 0; i < divisors.length; i++) {\n            int group = num / divisors[i];\n            num %= divisors[i];\n            if (group == 0) continue;\n            if (group >= 100) {\n                append(result, SMALL[group / 100]);\n                append(result, \"Hundred\");\n                group %= 100;\n            }\n            if (group >= 20) {\n                append(result, TENS[group / 10]);\n                group %= 10;\n            }\n            if (group > 0) append(result, SMALL[group]);\n            if (!scales[i].isEmpty()) append(result, scales[i]);\n        }\n        return result.toString();\n    }\n    private void append(StringBuilder result, String word) {\n        if (result.length() > 0) result.append(' ');\n        result.append(word);\n    }\n}",
+    "verdict": "601 / 601 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:14"
+  },
+  {
+    "title": "315. Count of Smaller Numbers After Self",
+    "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/submissions/2208922593/",
+    "row": "Yesterday\n315. Count of Smaller Numbers After Self\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> countSmaller(int[] nums) {\n        int minimum = nums[0], maximum = nums[0];\n        for (int value : nums) {\n            minimum = Math.min(minimum, value);\n            maximum = Math.max(maximum, value);\n        }\n        int[] tree = new int[maximum - minimum + 2];\n        Integer[] result = new Integer[nums.length];\n        for (int i = nums.length - 1; i >= 0; i--) {\n            int rank = nums[i] - minimum + 1;\n            int count = 0;\n            for (int index = rank - 1; index > 0; index -= index & -index) count += tree[index];\n            result[i] = count;\n            for (int index = rank; index < tree.length; index += index & -index) tree[index]++;\n        }\n        return Arrays.asList(result);\n    }\n}",
+    "verdict": "66 / 66 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:14"
+  },
+  {
+    "title": "312. Burst Balloons",
+    "url": "https://leetcode.com/problems/burst-balloons/submissions/2208922468/",
+    "row": "Yesterday\n312. Burst Balloons\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int maxCoins(int[] nums) {\n        int[] values = new int[nums.length + 2];\n        int count = 1;\n        values[0] = 1;\n        for (int value : nums) if (value > 0) values[count++] = value;\n        values[count++] = 1;\n        int[][] best = new int[count][count];\n        for (int gap = 2; gap < count; gap++) {\n            for (int left = 0; left + gap < count; left++) {\n                int right = left + gap;\n                int boundary = values[left] * values[right];\n                for (int last = left + 1; last < right; last++) {\n                    best[left][right] = Math.max(best[left][right],\n                            best[left][last] + best[last][right] + boundary * values[last]);\n                }\n            }\n        }\n        return best[0][count - 1];\n    }\n}",
+    "verdict": "73 / 73 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:13"
+  },
+  {
+    "title": "295. Find Median from Data Stream",
+    "url": "https://leetcode.com/problems/find-median-from-data-stream/submissions/2208922296/",
+    "row": "Yesterday\n295. Find Median from Data Stream\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass MedianFinder {\n    private final PriorityQueue<Integer> lower = new PriorityQueue<>(Comparator.reverseOrder());\n    private final PriorityQueue<Integer> upper = new PriorityQueue<>();\n\n    public MedianFinder() {}\n\n    public void addNum(int num) {\n        if (lower.isEmpty() || num <= lower.peek()) lower.add(num);\n        else upper.add(num);\n        if (lower.size() > upper.size() + 1) upper.add(lower.remove());\n        else if (upper.size() > lower.size()) lower.add(upper.remove());\n    }\n\n    public double findMedian() {\n        if (lower.size() > upper.size()) return lower.peek();\n        return ((long) lower.peek() + upper.peek()) / 2.0;\n    }\n}",
+    "verdict": "22 / 22 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:13"
+  },
+  {
+    "title": "218. The Skyline Problem",
+    "url": "https://leetcode.com/problems/the-skyline-problem/submissions/2208922185/",
+    "row": "Yesterday\n218. The Skyline Problem\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> getSkyline(int[][] buildings) {\n        List<List<Integer>> result = new ArrayList<>();\n        PriorityQueue<int[]> active = new PriorityQueue<>((a, b) -> Integer.compare(b[2], a[2]));\n        int index = 0;\n        while (index < buildings.length || !active.isEmpty()) {\n            int x;\n            if (active.isEmpty() || (index < buildings.length && buildings[index][0] <= active.peek()[1])) {\n                x = buildings[index][0];\n                while (index < buildings.length && buildings[index][0] == x) active.add(buildings[index++]);\n            } else {\n                x = active.peek()[1];\n            }\n            while (!active.isEmpty() && active.peek()[1] <= x) active.remove();\n            int height = active.isEmpty() ? 0 : active.peek()[2];\n            if (result.isEmpty() || result.get(result.size() - 1).get(1) != height) {\n                result.add(Arrays.asList(x, height));\n            }\n        }\n        return result;\n    }\n}",
+    "verdict": "45 / 45 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:12"
+  },
+  {
+    "title": "239. Sliding Window Maximum",
+    "url": "https://leetcode.com/problems/sliding-window-maximum/submissions/2208921996/",
+    "row": "Yesterday\n239. Sliding Window Maximum\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        int[] result = new int[nums.length - k + 1];\n        int[] queue = new int[k];\n        int head = 0, size = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (size > 0 && queue[head] <= i - k) {\n                head = (head + 1) % k;\n                size--;\n            }\n            while (size > 0 && nums[queue[(head + size - 1) % k]] <= nums[i]) size--;\n            queue[(head + size) % k] = i;\n            size++;\n            if (i >= k - 1) result[i - k + 1] = nums[queue[head]];\n        }\n        return result;\n    }\n}",
+    "verdict": "53 / 53 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:11"
+  },
+  {
+    "title": "233. Number of Digit One",
+    "url": "https://leetcode.com/problems/number-of-digit-one/submissions/2208921862/",
+    "row": "Yesterday\n233. Number of Digit One\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int countDigitOne(int n) {\n        long count = 0;\n        for (long place = 1; place <= n; place *= 10) {\n            long cycles = n / (place * 10);\n            long remainder = n % (place * 10);\n            count += cycles * place + Math.min(place, Math.max(0, remainder - place + 1));\n        }\n        return (int) count;\n    }\n}",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:11"
+  },
+  {
+    "title": "224. Basic Calculator",
+    "url": "https://leetcode.com/problems/basic-calculator/submissions/2208921742/",
+    "row": "Yesterday\n224. Basic Calculator\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int calculate(String s) {\n        int[] signs = new int[s.length() + 1];\n        signs[0] = 1;\n        int depth = 0, sign = 1, result = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (c >= '0' && c <= '9') {\n                int number = 0;\n                while (i < s.length() && s.charAt(i) >= '0' && s.charAt(i) <= '9') {\n                    number = number * 10 + s.charAt(i++) - '0';\n                }\n                i--;\n                result += sign * number;\n            } else if (c == '+') {\n                sign = signs[depth];\n            } else if (c == '-') {\n                sign = -signs[depth];\n            } else if (c == '(') {\n                signs[++depth] = sign;\n            } else if (c == ')') {\n                depth--;\n            }\n        }\n        return result;\n    }\n}",
+    "verdict": "49 / 49 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 21:10"
+  }
+]

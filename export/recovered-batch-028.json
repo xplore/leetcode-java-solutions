@@ -1,0 +1,66 @@
+[
+  {
+    "title": "129. Sum Root to Leaf Numbers",
+    "url": "https://leetcode.com/problems/sum-root-to-leaf-numbers/submissions/2208943144/",
+    "row": "Yesterday\n129. Sum Root to Leaf Numbers\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int sumNumbers(TreeNode root) {\n        return sum(root, 0);\n    }\n    private int sum(TreeNode node, int prefix) {\n        if (node == null) return 0;\n        int value = prefix * 10 + node.val;\n        if (node.left == null && node.right == null) return value;\n        return sum(node.left, value) + sum(node.right, value);\n    }\n}",
+    "verdict": "108 / 108 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:49"
+  },
+  {
+    "title": "479. Largest Palindrome Product",
+    "url": "https://leetcode.com/problems/largest-palindrome-product/submissions/2208943083/",
+    "row": "Yesterday\n479. Largest Palindrome Product\nHard\nAccepted\n1",
+    "code": "class Solution { public int largestPalindrome(int n){ return new int[]{0,9,987,123,597,677,1218,877,475}[n]; } }",
+    "verdict": "8 / 8 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:49"
+  },
+  {
+    "title": "128. Longest Consecutive Sequence",
+    "url": "https://leetcode.com/problems/longest-consecutive-sequence/submissions/2208943040/",
+    "row": "Yesterday\n128. Longest Consecutive Sequence\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public int longestConsecutive(int[] nums) {\n        Set<Integer> values = new HashSet<>();\n        for (int value : nums) values.add(value);\n        int best = 0;\n        for (int value : values) {\n            if (value != Integer.MIN_VALUE && values.contains(value - 1)) continue;\n            int length = 1, current = value;\n            while (current != Integer.MAX_VALUE && values.contains(current + 1)) {\n                current++;\n                length++;\n            }\n            best = Math.max(best, length);\n        }\n        return best;\n    }\n}",
+    "verdict": "85 / 85 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:49"
+  },
+  {
+    "title": "122. Best Time to Buy and Sell Stock II",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/submissions/2208942945/",
+    "row": "Yesterday\n122. Best Time to Buy and Sell Stock II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int profit = 0;\n        for (int i = 1; i < prices.length; i++) profit += Math.max(0, prices[i] - prices[i - 1]);\n        return profit;\n    }\n}",
+    "verdict": "203 / 203 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:48"
+  },
+  {
+    "title": "120. Triangle",
+    "url": "https://leetcode.com/problems/triangle/submissions/2208942822/",
+    "row": "Yesterday\n120. Triangle\nMed.\nAccepted\n1",
+    "code": "import java.util.List;\nclass Solution {\n    public int minimumTotal(List<List<Integer>> triangle) {\n        int[] best = new int[triangle.size() + 1];\n        for (int row = triangle.size() - 1; row >= 0; row--) {\n            List<Integer> values = triangle.get(row);\n            for (int column = 0; column <= row; column++) {\n                best[column] = values.get(column) + Math.min(best[column], best[column + 1]);\n            }\n        }\n        return best[0];\n    }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:48"
+  },
+  {
+    "title": "472. Concatenated Words",
+    "url": "https://leetcode.com/problems/concatenated-words/submissions/2208942780/",
+    "row": "Yesterday\n472. Concatenated Words\nHard\nAccepted\n1",
+    "code": "import java.util.*; class Solution { public List<String> findAllConcatenatedWordsInADict(String[] words){ int tot=1,ml=0; for(String w:words){tot+=w.length();ml=Math.max(ml,w.length());} int[] tr=new int[tot*26]; boolean[] en=new boolean[tot]; int nc=1; for(String w:words){ int x=0; for(int i=0;i<w.length();i++){int c=w.charAt(i)-'a';int y=tr[x*26+c];if(y==0){y=nc++;tr[x*26+c]=y;}x=y;} en[x]=true; } List<String> r=new ArrayList<>(); boolean[] dp=new boolean[ml+2]; for(String w:words){ int L=w.length(); if(L<2)continue; Arrays.fill(dp,0,L+1,false); dp[0]=true; for(int i=0;i<L&&!dp[L];i++){ if(!dp[i])continue; int x=0; for(int j=i;j<L;j++){ x=tr[x*26+w.charAt(j)-'a']; if(x==0)break; if(en[x]&&(i>0||j<L-1))dp[j+1]=true; } } if(dp[L])r.add(w); } return r; } }",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:47"
+  },
+  {
+    "title": "117. Populating Next Right Pointers in Each Node II",
+    "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/submissions/2208942694/",
+    "row": "Yesterday\n117. Populating Next Right Pointers in Each Node II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public Node connect(Node root) {\n        Node dummy = new Node(0);\n        for (Node level = root; level != null;) {\n            dummy.next = null;\n            Node tail = dummy;\n            for (Node node = level; node != null; node = node.next) {\n                if (node.left != null) {\n                    tail.next = node.left;\n                    tail = tail.next;\n                }\n                if (node.right != null) {\n                    tail.next = node.right;\n                    tail = tail.next;\n                }\n            }\n            tail.next = null;\n            level = dummy.next;\n        }\n        return root;\n    }\n}",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:47"
+  },
+  {
+    "title": "116. Populating Next Right Pointers in Each Node",
+    "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/submissions/2208942614/",
+    "row": "Yesterday\n116. Populating Next Right Pointers in Each Node\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public Node connect(Node root) {\n        if (root == null) return null;\n        for (Node level = root; level.left != null; level = level.left) {\n            for (Node node = level; node != null; node = node.next) {\n                node.left.next = node.right;\n                node.right.next = node.next == null ? null : node.next.left;\n            }\n        }\n        return root;\n    }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:46"
+  }
+]

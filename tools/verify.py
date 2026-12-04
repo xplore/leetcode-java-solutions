@@ -4,7 +4,13 @@ import hashlib,json,shutil,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 manifest=json.loads((ROOT/'manifest.json').read_text())
+inventory=json.loads((ROOT/'export/inventory.json').read_text())
+expected={int(p['title'].split('.')[0]):p for p in inventory}
+actual={p['id']:p for p in manifest}
+assert len(actual)==len(manifest), 'Duplicate problem IDs in manifest'
+assert set(actual)==set(expected), f'Inventory mismatch: missing={sorted(set(expected)-set(actual))}, extra={sorted(set(actual)-set(expected))}'
 for item in manifest:
+    assert item['submission'].startswith(expected[item['id']]['problemUrl']+'submissions/'), item['submission']
     source=(ROOT/item['original']).read_bytes()
     assert hashlib.sha256(source).hexdigest()==item['sha256'],item['original']
 sources=sorted(str(p.relative_to(ROOT)) for p in ROOT.glob('*/src/main/java/**/*.java'))

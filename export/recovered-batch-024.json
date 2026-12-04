@@ -1,0 +1,66 @@
+[
+  {
+    "title": "198. House Robber",
+    "url": "https://leetcode.com/problems/house-robber/submissions/2208946342/",
+    "row": "Yesterday\n198. House Robber\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int rob(int[] nums) {\n        int twoBack = 0, previous = 0;\n        for (int value : nums) {\n            int current = Math.max(previous, twoBack + value);\n            twoBack = previous;\n            previous = current;\n        }\n        return previous;\n    }\n}",
+    "verdict": "70 / 70 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:07"
+  },
+  {
+    "title": "189. Rotate Array",
+    "url": "https://leetcode.com/problems/rotate-array/submissions/2208946253/",
+    "row": "Yesterday\n189. Rotate Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        k %= nums.length;\n        if (k == 0) return;\n        reverse(nums, 0, nums.length - 1);\n        reverse(nums, 0, k - 1);\n        reverse(nums, k, nums.length - 1);\n    }\n    private void reverse(int[] nums, int left, int right) {\n        while (left < right) {\n            int value = nums[left];\n            nums[left++] = nums[right];\n            nums[right--] = value;\n        }\n    }\n}",
+    "verdict": "695 / 695 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:06"
+  },
+  {
+    "title": "514. Freedom Trail",
+    "url": "https://leetcode.com/problems/freedom-trail/submissions/2208946212/",
+    "row": "Yesterday\n514. Freedom Trail\nHard\nAccepted\n1",
+    "code": "class Solution{public int findRotateSteps(String ring,String key){int n=ring.length(),m=key.length();int INF=1<<29;int[] dp=new int[n],nd=new int[n];for(int i=1;i<n;i++)dp[i]=INF;for(int t=0;t<m;t++){char c=key.charAt(t);for(int i=0;i<n;i++){if(ring.charAt(i)!=c){nd[i]=INF;continue;}int best=INF;for(int p=0;p<n;p++){if(dp[p]>=INF)continue;int d=i>p?i-p:p-i;if(n-d<d)d=n-d;if(dp[p]+d<best)best=dp[p]+d;}nd[i]=best;}int[] tmp=dp;dp=nd;nd=tmp;}int r=INF;for(int i=0;i<n;i++)if(dp[i]<r)r=dp[i];return r+m;}}",
+    "verdict": "303 / 303 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:06"
+  },
+  {
+    "title": "187. Repeated DNA Sequences",
+    "url": "https://leetcode.com/problems/repeated-dna-sequences/submissions/2208946154/",
+    "row": "Yesterday\n187. Repeated DNA Sequences\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<String> findRepeatedDnaSequences(String s) {\n        List<String> result = new ArrayList<>();\n        if (s.length() < 10) return result;\n        BitSet seen = new BitSet(), reported = new BitSet();\n        int code = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int value = switch (s.charAt(i)) {\n                case 'A' -> 0;\n                case 'C' -> 1;\n                case 'G' -> 2;\n                default -> 3;\n            };\n            code = ((code << 2) | value) & ((1 << 20) - 1);\n            if (i < 9) continue;\n            if (seen.get(code) && !reported.get(code)) {\n                result.add(s.substring(i - 9, i + 1));\n                reported.set(code);\n            }\n            seen.set(code);\n        }\n        return result;\n    }\n}",
+    "verdict": "505 / 505 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:06"
+  },
+  {
+    "title": "179. Largest Number",
+    "url": "https://leetcode.com/problems/largest-number/submissions/2208946070/",
+    "row": "Yesterday\n179. Largest Number\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public String largestNumber(int[] nums) {\n        String[] values = new String[nums.length];\n        int length = 0;\n        for (int i = 0; i < nums.length; i++) {\n            values[i] = Integer.toString(nums[i]);\n            length += values[i].length();\n        }\n        Arrays.sort(values, (a, b) -> {\n            for (int i = 0; i < a.length() + b.length(); i++) {\n                char first = i < a.length() ? a.charAt(i) : b.charAt(i - a.length());\n                char second = i < b.length() ? b.charAt(i) : a.charAt(i - b.length());\n                if (first != second) return second - first;\n            }\n            return 0;\n        });\n        if (values[0].equals(\"0\")) return \"0\";\n        StringBuilder result = new StringBuilder(length);\n        for (String value : values) result.append(value);\n        return result.toString();\n    }\n}",
+    "verdict": "237 / 237 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:05"
+  },
+  {
+    "title": "173. Binary Search Tree Iterator",
+    "url": "https://leetcode.com/problems/binary-search-tree-iterator/submissions/2208945955/",
+    "row": "Yesterday\n173. Binary Search Tree Iterator\nMed.\nAccepted\n1",
+    "code": "import java.util.ArrayDeque;\nclass BSTIterator {\n    private final ArrayDeque<TreeNode> stack = new ArrayDeque<>();\n    public BSTIterator(TreeNode root) {\n        pushLeft(root);\n    }\n    public int next() {\n        TreeNode node = stack.pop();\n        pushLeft(node.right);\n        return node.val;\n    }\n    public boolean hasNext() {\n        return !stack.isEmpty();\n    }\n    private void pushLeft(TreeNode node) {\n        while (node != null) {\n            stack.push(node);\n            node = node.left;\n        }\n    }\n}",
+    "verdict": "61 / 61 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:05"
+  },
+  {
+    "title": "164. Maximum Gap",
+    "url": "https://leetcode.com/problems/maximum-gap/submissions/2208945785/",
+    "row": "Yesterday\n164. Maximum Gap\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public int maximumGap(int[] nums) {\n        if (nums.length < 2) return 0;\n        int minimum = nums[0], maximum = nums[0];\n        for (int value : nums) {\n            minimum = Math.min(minimum, value);\n            maximum = Math.max(maximum, value);\n        }\n        if (minimum == maximum) return 0;\n        long range = (long) maximum - minimum;\n        long width = Math.max(1, (range + nums.length - 2) / (nums.length - 1));\n        int count = (int) (range / width) + 1;\n        int[] lows = new int[count], highs = new int[count];\n        Arrays.fill(lows, Integer.MAX_VALUE);\n        Arrays.fill(highs, Integer.MIN_VALUE);\n        for (int value : nums) {\n            int bucket = (int) (((long) value - minimum) / width);\n            lows[bucket] = Math.min(lows[bucket], value);\n            highs[bucket] = Math.max(highs[bucket], value);\n        }\n        int best = 0, previous = minimum;\n        for (int i = 0; i < count; i++) {\n            if (highs[i] == Integer.MIN_VALUE) continue;\n            best = Math.max(best, lows[i] - previous);\n            previous = highs[i];\n        }\n        return best;\n    }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:04"
+  },
+  {
+    "title": "172. Factorial Trailing Zeroes",
+    "url": "https://leetcode.com/problems/factorial-trailing-zeroes/submissions/2208945663/",
+    "row": "Yesterday\n172. Factorial Trailing Zeroes\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int trailingZeroes(int n) {\n        int count = 0;\n        while (n > 0) {\n            n /= 5;\n            count += n;\n        }\n        return count;\n    }\n}",
+    "verdict": "500 / 500 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:03"
+  }
+]

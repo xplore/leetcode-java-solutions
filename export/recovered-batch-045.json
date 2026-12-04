@@ -1,0 +1,66 @@
+[
+  {
+    "title": "84. Largest Rectangle in Histogram",
+    "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/submissions/2208918780/",
+    "row": "Yesterday\n84. Largest Rectangle in Histogram\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        int[] stack = new int[heights.length];\n        int size = 0, best = 0;\n        for (int i = 0; i <= heights.length; i++) {\n            int height = i == heights.length ? 0 : heights[i];\n            while (size > 0 && heights[stack[size - 1]] >= height) {\n                int removed = heights[stack[--size]];\n                int left = size == 0 ? -1 : stack[size - 1];\n                best = Math.max(best, removed * (i - left - 1));\n            }\n            if (i < heights.length) stack[size++] = i;\n        }\n        return best;\n    }\n}",
+    "verdict": "99 / 99 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:59"
+  },
+  {
+    "title": "76. Minimum Window Substring",
+    "url": "https://leetcode.com/problems/minimum-window-substring/submissions/2208918642/",
+    "row": "Yesterday\n76. Minimum Window Substring\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public String minWindow(String s, String t) {\n        int[] needed = new int[128];\n        for (int i = 0; i < t.length(); i++) needed[t.charAt(i)]++;\n        int missing = t.length(), left = 0, bestStart = 0, bestLength = Integer.MAX_VALUE;\n        for (int right = 0; right < s.length(); right++) {\n            if (needed[s.charAt(right)]-- > 0) missing--;\n            while (missing == 0) {\n                if (right - left + 1 < bestLength) {\n                    bestStart = left;\n                    bestLength = right - left + 1;\n                }\n                if (++needed[s.charAt(left++)] > 0) missing++;\n            }\n        }\n        return bestLength == Integer.MAX_VALUE ? \"\" : s.substring(bestStart, bestStart + bestLength);\n    }\n}",
+    "verdict": "268 / 268 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:58"
+  },
+  {
+    "title": "68. Text Justification",
+    "url": "https://leetcode.com/problems/text-justification/submissions/2208917856/",
+    "row": "Yesterday\n68. Text Justification\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<String> fullJustify(String[] words, int maxWidth) {\n        List<String> result = new ArrayList<>();\n        int start = 0;\n        while (start < words.length) {\n            int end = start + 1;\n            int letters = words[start].length();\n            while (end < words.length && letters + words[end].length() + end - start <= maxWidth) {\n                letters += words[end++].length();\n            }\n            int gaps = end - start - 1;\n            boolean leftAligned = end == words.length || gaps == 0;\n            int spaces = leftAligned ? 1 : (maxWidth - letters) / gaps;\n            int extra = leftAligned ? 0 : (maxWidth - letters) % gaps;\n            StringBuilder line = new StringBuilder(maxWidth);\n            for (int i = start; i < end; i++) {\n                line.append(words[i]);\n                if (i + 1 < end) {\n                    int padding = spaces + (i - start < extra ? 1 : 0);\n                    for (int j = 0; j < padding; j++) line.append(' ');\n                }\n            }\n            while (line.length() < maxWidth) line.append(' ');\n            result.add(line.toString());\n            start = end;\n        }\n        return result;\n    }\n}",
+    "verdict": "30 / 30 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:56"
+  },
+  {
+    "title": "65. Valid Number",
+    "url": "https://leetcode.com/problems/valid-number/submissions/2208917693/",
+    "row": "Yesterday\n65. Valid Number\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isNumber(String s) {\n        boolean digit = false, dot = false, exponent = false;\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (c >= '0' && c <= '9') {\n                digit = true;\n            } else if (c == '+' || c == '-') {\n                if (i > 0 && s.charAt(i - 1) != 'e' && s.charAt(i - 1) != 'E') return false;\n            } else if (c == '.') {\n                if (dot || exponent) return false;\n                dot = true;\n            } else if (c == 'e' || c == 'E') {\n                if (exponent || !digit) return false;\n                exponent = true;\n                digit = false;\n            } else {\n                return false;\n            }\n        }\n        return digit;\n    }\n}",
+    "verdict": "1499 / 1499 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:55"
+  },
+  {
+    "title": "60. Permutation Sequence",
+    "url": "https://leetcode.com/problems/permutation-sequence/submissions/2208917554/",
+    "row": "Yesterday\n60. Permutation Sequence\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public String getPermutation(int n, int k) {\n        int factorial = 1;\n        for (int i = 2; i <= n; i++) factorial *= i;\n        int used = 0;\n        StringBuilder result = new StringBuilder(n);\n        k--;\n        for (int remaining = n; remaining > 0; remaining--) {\n            factorial /= remaining;\n            int rank = k / factorial;\n            k %= factorial;\n            for (int digit = 1; digit <= n; digit++) {\n                if ((used & (1 << digit)) != 0) continue;\n                if (rank-- == 0) {\n                    result.append(digit);\n                    used |= 1 << digit;\n                    break;\n                }\n            }\n        }\n        return result.toString();\n    }\n}",
+    "verdict": "200 / 200 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:54"
+  },
+  {
+    "title": "52. N-Queens II",
+    "url": "https://leetcode.com/problems/n-queens-ii/submissions/2208917327/",
+    "row": "Yesterday\n52. N-Queens II\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public int totalNQueens(int n) {\n        int mask = (1 << n) - 1;\n        int count = 0;\n        for (int column = 0; column < n / 2; column++) {\n            int bit = 1 << column;\n            count += search(mask, bit, bit << 1, bit >>> 1);\n        }\n        count *= 2;\n        if (n % 2 != 0) {\n            int bit = 1 << (n / 2);\n            count += search(mask, bit, bit << 1, bit >>> 1);\n        }\n        return count;\n    }\n    private int search(int mask, int columns, int left, int right) {\n        if (columns == mask) return 1;\n        int available = mask & ~(columns | left | right);\n        int count = 0;\n        while (available != 0) {\n            int bit = available & -available;\n            available -= bit;\n            count += search(mask, columns | bit, (left | bit) << 1, (right | bit) >>> 1);\n        }\n        return count;\n    }\n}",
+    "verdict": "9 / 9 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:54"
+  },
+  {
+    "title": "51. N-Queens",
+    "url": "https://leetcode.com/problems/n-queens/submissions/2208917185/",
+    "row": "Yesterday\n51. N-Queens\nHard\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<String>> solveNQueens(int n) {\n        List<List<String>> result = new ArrayList<>();\n        search(n, 0, 0, 0, 0, new int[n], result);\n        return result;\n    }\n    private void search(int n, int row, int columns, int left, int right,\n                        int[] placement, List<List<String>> result) {\n        if (row == n) {\n            List<String> board = new ArrayList<>(n);\n            char[] line = new char[n];\n            Arrays.fill(line, '.');\n            for (int column : placement) {\n                line[column] = 'Q';\n                board.add(new String(line));\n                line[column] = '.';\n            }\n            result.add(board);\n            return;\n        }\n        int available = ((1 << n) - 1) & ~(columns | left | right);\n        while (available != 0) {\n            int bit = available & -available;\n            available -= bit;\n            placement[row] = Integer.numberOfTrailingZeros(bit);\n            search(n, row + 1, columns | bit, (left | bit) << 1,\n                   (right | bit) >>> 1, placement, result);\n        }\n    }\n}",
+    "verdict": "9 / 9 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:53"
+  },
+  {
+    "title": "37. Sudoku Solver",
+    "url": "https://leetcode.com/problems/sudoku-solver/submissions/2208917021/",
+    "row": "Yesterday\n37. Sudoku Solver\nHard\nAccepted\n1",
+    "code": "class Solution {\n    public void solveSudoku(char[][] board) {\n        int[] rows = new int[9], columns = new int[9], boxes = new int[9];\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] == '.') continue;\n                int bit = 1 << (board[r][c] - '1');\n                rows[r] |= bit;\n                columns[c] |= bit;\n                boxes[r / 3 * 3 + c / 3] |= bit;\n            }\n        }\n        fill(board, rows, columns, boxes);\n    }\n    private boolean fill(char[][] board, int[] rows, int[] columns, int[] boxes) {\n        int bestRow = -1, bestColumn = -1, candidates = 0, smallest = 10;\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] != '.') continue;\n                int mask = 511 & ~(rows[r] | columns[c] | boxes[r / 3 * 3 + c / 3]);\n                int count = Integer.bitCount(mask);\n                if (count == 0) return false;\n                if (count < smallest) {\n                    smallest = count;\n                    bestRow = r;\n                    bestColumn = c;\n                    candidates = mask;\n                }\n            }\n        }\n        if (bestRow == -1) return true;\n        int box = bestRow / 3 * 3 + bestColumn / 3;\n        while (candidates != 0) {\n            int bit = candidates & -candidates;\n            candidates -= bit;\n            board[bestRow][bestColumn] = (char) ('1' + Integer.numberOfTrailingZeros(bit));\n            rows[bestRow] |= bit;\n            columns[bestColumn] |= bit;\n            boxes[box] |= bit;\n            if (fill(board, rows, columns, boxes)) return true;\n            rows[bestRow] ^= bit;\n            columns[bestColumn] ^= bit;\n            boxes[box] ^= bit;\n            board[bestRow][bestColumn] = '.';\n        }\n        return false;\n    }\n}",
+    "verdict": "10 / 10 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 20:53"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "223. Rectangle Area",
+    "url": "https://leetcode.com/problems/rectangle-area/submissions/2208947904/",
+    "row": "Yesterday\n223. Rectangle Area\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int computeArea(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2) {\n        long first = (long) (ax2 - ax1) * (ay2 - ay1);\n        long second = (long) (bx2 - bx1) * (by2 - by1);\n        long width = Math.max(0, Math.min(ax2, bx2) - Math.max(ax1, bx1));\n        long height = Math.max(0, Math.min(ay2, by2) - Math.max(ay1, by1));\n        return (int) (first + second - width * height);\n    }\n}",
+    "verdict": "3080 / 3080 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:16"
+  },
+  {
+    "title": "222. Count Complete Tree Nodes",
+    "url": "https://leetcode.com/problems/count-complete-tree-nodes/submissions/2208947827/",
+    "row": "Yesterday\n222. Count Complete Tree Nodes\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int countNodes(TreeNode root) {\n        int count = 0;\n        while (root != null) {\n            int leftHeight = height(root.left), rightHeight = height(root.right);\n            if (leftHeight == rightHeight) {\n                count += 1 << leftHeight;\n                root = root.right;\n            } else {\n                count += 1 << rightHeight;\n                root = root.left;\n            }\n        }\n        return count;\n    }\n    private int height(TreeNode node) {\n        int height = 0;\n        while (node != null) {\n            height++;\n            node = node.left;\n        }\n        return height;\n    }\n}",
+    "verdict": "18 / 18 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:16"
+  },
+  {
+    "title": "221. Maximal Square",
+    "url": "https://leetcode.com/problems/maximal-square/submissions/2208947741/",
+    "row": "Yesterday\n221. Maximal Square\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int maximalSquare(char[][] matrix) {\n        int[] size = new int[matrix[0].length + 1];\n        int best = 0;\n        for (char[] row : matrix) {\n            int diagonal = 0;\n            for (int column = 1; column < size.length; column++) {\n                int above = size[column];\n                size[column] = row[column - 1] == '1'\n                        ? 1 + Math.min(diagonal, Math.min(above, size[column - 1])) : 0;\n                best = Math.max(best, size[column]);\n                diagonal = above;\n            }\n        }\n        return best * best;\n    }\n}",
+    "verdict": "81 / 81 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:15"
+  },
+  {
+    "title": "216. Combination Sum III",
+    "url": "https://leetcode.com/problems/combination-sum-iii/submissions/2208947652/",
+    "row": "Yesterday\n216. Combination Sum III\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> combinationSum3(int k, int n) {\n        List<List<Integer>> result = new ArrayList<>();\n        build(1, k, n, new ArrayList<>(k), result);\n        return result;\n    }\n    private void build(int start, int count, int remaining, List<Integer> path, List<List<Integer>> result) {\n        if (count == 0) {\n            if (remaining == 0) result.add(new ArrayList<>(path));\n            return;\n        }\n        if (remaining < count * (2 * start + count - 1) / 2 || remaining > count * (19 - count) / 2) return;\n        for (int value = start; value <= 10 - count && value <= remaining; value++) {\n            path.add(value);\n            build(value + 1, count - 1, remaining - value, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+    "verdict": "19 / 19 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:14"
+  },
+  {
+    "title": "546. Remove Boxes",
+    "url": "https://leetcode.com/problems/remove-boxes/submissions/2208947610/",
+    "row": "Yesterday\n546. Remove Boxes\nHard\nAccepted\n1",
+    "code": "class Solution{int[] v,c,memo;int R,K;int f(int l,int r,int k){if(l>r)return 0;int id=(l*R+r)*K+k;if(memo[id]!=0)return memo[id];int res=(c[l]+k)*(c[l]+k)+f(l+1,r,0);for(int m=l+1;m<=r;m++){if(v[m]==v[l]){int x=f(l+1,m-1,0)+f(m,r,k+c[l]);if(x>res)res=x;}}return memo[id]=res;}public int removeBoxes(int[] boxes){int n=boxes.length;v=new int[n];c=new int[n];R=0;for(int i=0;i<n;i++){if(R>0&&v[R-1]==boxes[i])c[R-1]++;else{v[R]=boxes[i];c[R]=1;R++;}}K=n+1;memo=new int[R*R*K];return f(0,R-1,0);}}",
+    "verdict": "63 / 63 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:14"
+  },
+  {
+    "title": "215. Kth Largest Element in an Array",
+    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/submissions/2208947541/",
+    "row": "Yesterday\n215. Kth Largest Element in an Array\nMed.\nAccepted\n1",
+    "code": "import java.util.concurrent.ThreadLocalRandom;\nclass Solution {\n    public int findKthLargest(int[] nums, int k) {\n        int target = nums.length - k, left = 0, right = nums.length - 1;\n        while (left <= right) {\n            int pivot = nums[ThreadLocalRandom.current().nextInt(left, right + 1)];\n            int lower = left, current = left, upper = right;\n            while (current <= upper) {\n                if (nums[current] < pivot) swap(nums, lower++, current++);\n                else if (nums[current] > pivot) swap(nums, current, upper--);\n                else current++;\n            }\n            if (target < lower) right = lower - 1;\n            else if (target > upper) left = upper + 1;\n            else return pivot;\n        }\n        throw new IllegalArgumentException();\n    }\n    private void swap(int[] nums, int a, int b) {\n        int value = nums[a];\n        nums[a] = nums[b];\n        nums[b] = value;\n    }\n}",
+    "verdict": "47 / 47 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:14"
+  },
+  {
+    "title": "213. House Robber II",
+    "url": "https://leetcode.com/problems/house-robber-ii/submissions/2208947402/",
+    "row": "Yesterday\n213. House Robber II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int rob(int[] nums) {\n        if (nums.length == 1) return nums[0];\n        return Math.max(robRange(nums, 0, nums.length - 1), robRange(nums, 1, nums.length));\n    }\n    private int robRange(int[] nums, int start, int end) {\n        int twoBack = 0, previous = 0;\n        for (int i = start; i < end; i++) {\n            int current = Math.max(previous, twoBack + nums[i]);\n            twoBack = previous;\n            previous = current;\n        }\n        return previous;\n    }\n}",
+    "verdict": "75 / 75 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:13"
+  },
+  {
+    "title": "211. Design Add and Search Words Data Structure",
+    "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/submissions/2208947246/",
+    "row": "Yesterday\n211. Design Add and Search Words Data Structure\nMed.\nAccepted\n1",
+    "code": "class WordDictionary {\n    private static class Node {\n        Node[] children = new Node[26];\n        boolean word;\n    }\n    private final Node root = new Node();\n    public WordDictionary() {}\n    public void addWord(String word) {\n        Node node = root;\n        for (int i = 0; i < word.length(); i++) {\n            int index = word.charAt(i) - 'a';\n            if (node.children[index] == null) node.children[index] = new Node();\n            node = node.children[index];\n        }\n        node.word = true;\n    }\n    public boolean search(String word) {\n        return match(word, 0, root);\n    }\n    private boolean match(String word, int index, Node node) {\n        for (int i = index; i < word.length(); i++) {\n            char c = word.charAt(i);\n            if (c == '.') {\n                for (Node child : node.children) {\n                    if (child != null && match(word, i + 1, child)) return true;\n                }\n                return false;\n            }\n            node = node.children[c - 'a'];\n            if (node == null) return false;\n        }\n        return node.word;\n    }\n}",
+    "verdict": "31 / 31 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:12"
+  }
+]

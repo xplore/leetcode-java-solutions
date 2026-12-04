@@ -1,0 +1,66 @@
+[
+  {
+    "title": "139. Word Break",
+    "url": "https://leetcode.com/problems/word-break/submissions/2208943858/",
+    "row": "Yesterday\n139. Word Break\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public boolean wordBreak(String s, List<String> wordDict) {\n        Set<String> words = new HashSet<>(wordDict);\n        int longest = 0;\n        for (String word : wordDict) longest = Math.max(longest, word.length());\n        boolean[] possible = new boolean[s.length() + 1];\n        possible[0] = true;\n        for (int end = 1; end <= s.length(); end++) {\n            for (int start = end - 1; start >= Math.max(0, end - longest); start--) {\n                if (possible[start] && words.contains(s.substring(start, end))) {\n                    possible[end] = true;\n                    break;\n                }\n            }\n        }\n        return possible[s.length()];\n    }\n}",
+    "verdict": "49 / 49 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:53"
+  },
+  {
+    "title": "138. Copy List with Random Pointer",
+    "url": "https://leetcode.com/problems/copy-list-with-random-pointer/submissions/2208943749/",
+    "row": "Yesterday\n138. Copy List with Random Pointer\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public Node copyRandomList(Node head) {\n        if (head == null) return null;\n        for (Node node = head; node != null;) {\n            Node copy = new Node(node.val);\n            copy.next = node.next;\n            node.next = copy;\n            node = copy.next;\n        }\n        for (Node node = head; node != null; node = node.next.next) {\n            node.next.random = node.random == null ? null : node.random.next;\n        }\n        Node result = head.next;\n        for (Node node = head; node != null;) {\n            Node copy = node.next;\n            node.next = copy.next;\n            copy.next = node.next == null ? null : node.next.next;\n            node = node.next;\n        }\n        return result;\n    }\n}",
+    "verdict": "19 / 19 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:53"
+  },
+  {
+    "title": "137. Single Number II",
+    "url": "https://leetcode.com/problems/single-number-ii/submissions/2208943614/",
+    "row": "Yesterday\n137. Single Number II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int singleNumber(int[] nums) {\n        int once = 0, twice = 0;\n        for (int value : nums) {\n            once = (once ^ value) & ~twice;\n            twice = (twice ^ value) & ~once;\n        }\n        return once;\n    }\n}",
+    "verdict": "16 / 16 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:52"
+  },
+  {
+    "title": "134. Gas Station",
+    "url": "https://leetcode.com/problems/gas-station/submissions/2208943539/",
+    "row": "Yesterday\n134. Gas Station\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        int total = 0, tank = 0, start = 0;\n        for (int i = 0; i < gas.length; i++) {\n            int difference = gas[i] - cost[i];\n            total += difference;\n            tank += difference;\n            if (tank < 0) {\n                start = i + 1;\n                tank = 0;\n            }\n        }\n        return total >= 0 ? start : -1;\n    }\n}",
+    "verdict": "42 / 42 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:51"
+  },
+  {
+    "title": "133. Clone Graph",
+    "url": "https://leetcode.com/problems/clone-graph/submissions/2208943445/",
+    "row": "Yesterday\n133. Clone Graph\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public Node cloneGraph(Node node) {\n        if (node == null) return null;\n        Map<Node, Node> copies = new HashMap<>();\n        ArrayDeque<Node> queue = new ArrayDeque<>();\n        copies.put(node, new Node(node.val));\n        queue.add(node);\n        while (!queue.isEmpty()) {\n            Node original = queue.remove();\n            Node copy = copies.get(original);\n            for (Node neighbor : original.neighbors) {\n                if (!copies.containsKey(neighbor)) {\n                    copies.put(neighbor, new Node(neighbor.val));\n                    queue.add(neighbor);\n                }\n                copy.neighbors.add(copies.get(neighbor));\n            }\n        }\n        return copies.get(node);\n    }\n}",
+    "verdict": "22 / 22 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:51"
+  },
+  {
+    "title": "480. Sliding Window Median",
+    "url": "https://leetcode.com/problems/sliding-window-median/submissions/2208943433/",
+    "row": "Yesterday\n480. Sliding Window Median\nHard\nAccepted\n1",
+    "code": "import java.util.*; class Solution { int kth(int[] bit,int m,int lg,int t){ int p=0; for(int b=lg;b>0;b>>=1){int q=p+b;if(q<=m&&bit[q]<t){p=q;t-=bit[q];}} return p+1; } public double[] medianSlidingWindow(int[] a,int k){ int n=a.length; int[] s=a.clone(); Arrays.sort(s); int m=0; for(int i=0;i<n;i++)if(i==0||s[i]!=s[i-1])s[m++]=s[i]; int[] r=new int[n]; for(int i=0;i<n;i++)r[i]=Arrays.binarySearch(s,0,m,a[i])+1; int[] bit=new int[m+1]; int lg=Integer.highestOneBit(m); double[] res=new double[n-k+1]; for(int i=0;i<n;i++){ for(int x=r[i];x<=m;x+=x&-x)bit[x]++; if(i>=k)for(int x=r[i-k];x<=m;x+=x&-x)bit[x]--; if(i>=k-1){ if((k&1)==1)res[i-k+1]=s[kth(bit,m,lg,(k+1)/2)-1]; else res[i-k+1]=((long)s[kth(bit,m,lg,k/2)-1]+s[kth(bit,m,lg,k/2+1)-1])/2.0; } } return res; } }",
+    "verdict": "49 / 49 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:51"
+  },
+  {
+    "title": "131. Palindrome Partitioning",
+    "url": "https://leetcode.com/problems/palindrome-partitioning/submissions/2208943345/",
+    "row": "Yesterday\n131. Palindrome Partitioning\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<String>> partition(String s) {\n        List<List<String>> result = new ArrayList<>();\n        build(s, 0, new ArrayList<>(), result);\n        return result;\n    }\n    private void build(String s, int start, List<String> path, List<List<String>> result) {\n        if (start == s.length()) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n        for (int end = start; end < s.length(); end++) {\n            if (!palindrome(s, start, end)) continue;\n            path.add(s.substring(start, end + 1));\n            build(s, end + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n    private boolean palindrome(String s, int left, int right) {\n        while (left < right) if (s.charAt(left++) != s.charAt(right--)) return false;\n        return true;\n    }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:50"
+  },
+  {
+    "title": "130. Surrounded Regions",
+    "url": "https://leetcode.com/problems/surrounded-regions/submissions/2208943255/",
+    "row": "Yesterday\n130. Surrounded Regions\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void solve(char[][] board) {\n        int rows = board.length, columns = board[0].length;\n        int[] queue = new int[rows * columns];\n        int head = 0, tail = 0;\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < columns; c++) {\n                if ((r == 0 || r == rows - 1 || c == 0 || c == columns - 1) && board[r][c] == 'O') {\n                    board[r][c] = '#';\n                    queue[tail++] = r * columns + c;\n                }\n            }\n        }\n        int[] directions = {-1, 0, 1, 0, -1};\n        while (head < tail) {\n            int cell = queue[head++], r = cell / columns, c = cell % columns;\n            for (int d = 0; d < 4; d++) {\n                int nr = r + directions[d], nc = c + directions[d + 1];\n                if (nr >= 0 && nr < rows && nc >= 0 && nc < columns && board[nr][nc] == 'O') {\n                    board[nr][nc] = '#';\n                    queue[tail++] = nr * columns + nc;\n                }\n            }\n        }\n        for (char[] row : board) {\n            for (int c = 0; c < columns; c++) row[c] = row[c] == '#' ? 'O' : 'X';\n        }\n    }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:50"
+  }
+]

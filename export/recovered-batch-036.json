@@ -1,0 +1,66 @@
+[
+  {
+    "title": "45. Jump Game II",
+    "url": "https://leetcode.com/problems/jump-game-ii/submissions/2208937559/",
+    "row": "Yesterday\n45. Jump Game II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int jump(int[] nums) {\n        int jumps = 0, end = 0, farthest = 0;\n        for (int i = 0; i < nums.length - 1; i++) {\n            farthest = Math.max(farthest, i + nums[i]);\n            if (i == end) {\n                jumps++;\n                end = farthest;\n                if (end >= nums.length - 1) break;\n            }\n        }\n        return jumps;\n    }\n}",
+    "verdict": "111 / 111 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:21"
+  },
+  {
+    "title": "420. Strong Password Checker",
+    "url": "https://leetcode.com/problems/strong-password-checker/submissions/2208936781/",
+    "row": "Yesterday\n420. Strong Password Checker\nHard\nAccepted\n1",
+    "code": "class Solution { public int strongPasswordChecker(String s){ int n=s.length(),rep=0,one=0,two=0; boolean lo=false,up=false,di=false; for(int i=0;i<n;i++){char c=s.charAt(i);if(c>='a'&&c<='z')lo=true;else if(c>='A'&&c<='Z')up=true;else if(c>='0'&&c<='9')di=true;} int m=(lo?0:1)+(up?0:1)+(di?0:1); for(int i=0;i<n;){int j=i;while(j<n&&s.charAt(j)==s.charAt(i))j++;int l=j-i;if(l>=3){rep+=l/3;if(l%3==0)one++;else if(l%3==1)two++;}i=j;} if(n<6)return Math.max(6-n,m); if(n<=20)return Math.max(rep,m); int del=n-20; rep-=Math.min(del,one); rep-=Math.min(Math.max(del-one,0),two*2)/2; rep-=Math.max(del-one-2*two,0)/3; return del+Math.max(m,rep); } }",
+    "verdict": "54 / 54 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:17"
+  },
+  {
+    "title": "31. Next Permutation",
+    "url": "https://leetcode.com/problems/next-permutation/submissions/2208936668/",
+    "row": "Yesterday\n31. Next Permutation\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void nextPermutation(int[] nums) {\n        int pivot = nums.length - 2;\n        while (pivot >= 0 && nums[pivot] >= nums[pivot + 1]) pivot--;\n        if (pivot >= 0) {\n            int successor = nums.length - 1;\n            while (nums[successor] <= nums[pivot]) successor--;\n            swap(nums, pivot, successor);\n        }\n        int left = pivot + 1, right = nums.length - 1;\n        while (left < right) swap(nums, left++, right--);\n    }\n    private void swap(int[] nums, int a, int b) {\n        int value = nums[a];\n        nums[a] = nums[b];\n        nums[b] = value;\n    }\n}",
+    "verdict": "268 / 268 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:16"
+  },
+  {
+    "title": "24. Swap Nodes in Pairs",
+    "url": "https://leetcode.com/problems/swap-nodes-in-pairs/submissions/2208936561/",
+    "row": "Yesterday\n24. Swap Nodes in Pairs\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode swapPairs(ListNode head) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode before = dummy;\n        while (before.next != null && before.next.next != null) {\n            ListNode first = before.next;\n            ListNode second = first.next;\n            first.next = second.next;\n            second.next = first;\n            before.next = second;\n            before = first;\n        }\n        return dummy.next;\n    }\n}",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:16"
+  },
+  {
+    "title": "22. Generate Parentheses",
+    "url": "https://leetcode.com/problems/generate-parentheses/submissions/2208936464/",
+    "row": "Yesterday\n22. Generate Parentheses\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<String> generateParenthesis(int n) {\n        List<String> result = new ArrayList<>();\n        generate(new char[2 * n], 0, 0, 0, n, result);\n        return result;\n    }\n    private void generate(char[] text, int position, int open, int close, int n, List<String> result) {\n        if (position == text.length) {\n            result.add(new String(text));\n            return;\n        }\n        if (open < n) {\n            text[position] = '(';\n            generate(text, position + 1, open + 1, close, n, result);\n        }\n        if (close < open) {\n            text[position] = ')';\n            generate(text, position + 1, open, close + 1, n, result);\n        }\n    }\n}",
+    "verdict": "8 / 8 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:15"
+  },
+  {
+    "title": "19. Remove Nth Node From End of List",
+    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/submissions/2208936361/",
+    "row": "Yesterday\n19. Remove Nth Node From End of List\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode fast = dummy, slow = dummy;\n        for (int i = 0; i < n; i++) fast = fast.next;\n        while (fast.next != null) {\n            fast = fast.next;\n            slow = slow.next;\n        }\n        slow.next = slow.next.next;\n        return dummy.next;\n    }\n}",
+    "verdict": "208 / 208 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:15"
+  },
+  {
+    "title": "336. Palindrome Pairs",
+    "url": "https://leetcode.com/problems/palindrome-pairs/submissions/2208936331/",
+    "row": "Yesterday\n336. Palindrome Pairs\nHard\nAccepted\n1",
+    "code": "import java.util.*; class Solution { int[] pi=new int[605]; char[] t=new char[605]; void pf(int n){pi[0]=0;for(int i=1;i<n;i++){int k=pi[i-1];while(k>0&&t[i]!=t[k])k=pi[k-1];if(t[i]==t[k])k++;pi[i]=k;}} void pal(String s,boolean[] pre,boolean[] suf){ int L=s.length(); for(int i=0;i<=L;i++){pre[i]=false;suf[i]=false;} pre[0]=true;suf[L]=true; for(int i=0;i<L;i++){t[i]=s.charAt(i);t[2*L-i]=s.charAt(i);} t[L]='#';pf(2*L+1); for(int l=pi[2*L];l>0;l=pi[l-1])pre[l]=true; for(int i=0;i<L;i++){t[i]=s.charAt(L-1-i);t[L+1+i]=s.charAt(i);} pf(2*L+1); for(int l=pi[2*L];l>0;l=pi[l-1])suf[L-l]=true; } public List<List<Integer>> palindromePairs(String[] w){ int n=w.length,tot=1; for(String s:w)tot+=s.length(); int[] fc=new int[tot],sib=new int[tot],end=new int[tot],head=new int[tot],nxt=new int[tot+n+1],val=new int[tot+n+1]; char[] ch=new char[tot]; Arrays.fill(end,-1); int nc=1,ec=1; boolean[] pre=new boolean[305],suf=new boolean[305]; for(int j=0;j<n;j++){ String s=w[j];int L=s.length();pal(s,pre,suf); int node=0; if(pre[L]){val[ec]=j;nxt[ec]=head[0];head[0]=ec++;} for(int q=1;q<=L;q++){ char c=s.charAt(L-q); int x=fc[node]; while(x!=0&&ch[x]!=c)x=sib[x]; if(x==0){x=nc++;ch[x]=c;sib[x]=fc[node];fc[node]=x;} node=x; if(pre[L-q]){val[ec]=j;nxt[ec]=head[node];head[node]=ec++;} } end[node]=j; } List<List<Integer>> res=new ArrayList<>(); for(int i=0;i<n;i++){ String s=w[i];int L=s.length();pal(s,pre,suf); int node=0;boolean ok=true; for(int p=0;p<L;p++){ int e=end[node]; if(e>=0&&e!=i&&suf[p])res.add(Arrays.asList(i,e)); char c=s.charAt(p); int x=fc[node]; while(x!=0&&ch[x]!=c)x=sib[x]; if(x==0){ok=false;break;} node=x; } if(ok)for(int e=head[node];e!=0;e=nxt[e])if(val[e]!=i)res.add(Arrays.asList(i,val[e])); } return res; } }",
+    "verdict": "136 / 136 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:15"
+  },
+  {
+    "title": "18. 4Sum",
+    "url": "https://leetcode.com/problems/4sum/submissions/2208936274/",
+    "row": "Yesterday\n18. 4Sum\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> fourSum(int[] nums, int target) {\n        Arrays.sort(nums);\n        List<List<Integer>> result = new ArrayList<>();\n        int n = nums.length;\n        for (int i = 0; i < n - 3; i++) {\n            if (i > 0 && nums[i] == nums[i - 1]) continue;\n            if ((long) nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3] > target) break;\n            if ((long) nums[i] + nums[n - 1] + nums[n - 2] + nums[n - 3] < target) continue;\n            for (int j = i + 1; j < n - 2; j++) {\n                if (j > i + 1 && nums[j] == nums[j - 1]) continue;\n                int left = j + 1, right = n - 1;\n                while (left < right) {\n                    long sum = (long) nums[i] + nums[j] + nums[left] + nums[right];\n                    if (sum < target) left++;\n                    else if (sum > target) right--;\n                    else {\n                        result.add(Arrays.asList(nums[i], nums[j], nums[left], nums[right]));\n                        int low = nums[left], high = nums[right];\n                        while (left < right && nums[left] == low) left++;\n                        while (left < right && nums[right] == high) right--;\n                    }\n                }\n            }\n        }\n        return result;\n    }\n}",
+    "verdict": "295 / 295 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:14"
+  }
+]

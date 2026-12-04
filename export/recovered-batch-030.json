@@ -1,0 +1,66 @@
+[
+  {
+    "title": "102. Binary Tree Level Order Traversal",
+    "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/submissions/2208941729/",
+    "row": "Yesterday\n102. Binary Tree Level Order Traversal\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> result = new ArrayList<>();\n        if (root == null) return result;\n        ArrayDeque<TreeNode> queue = new ArrayDeque<>();\n        queue.add(root);\n        while (!queue.isEmpty()) {\n            int size = queue.size();\n            List<Integer> level = new ArrayList<>(size);\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.remove();\n                level.add(node.val);\n                if (node.left != null) queue.add(node.left);\n                if (node.right != null) queue.add(node.right);\n            }\n            result.add(level);\n        }\n        return result;\n    }\n}",
+    "verdict": "35 / 35 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:42"
+  },
+  {
+    "title": "99. Recover Binary Search Tree",
+    "url": "https://leetcode.com/problems/recover-binary-search-tree/submissions/2208941645/",
+    "row": "Yesterday\n99. Recover Binary Search Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void recoverTree(TreeNode root) {\n        TreeNode current = root, previous = null, first = null, second = null;\n        while (current != null) {\n            if (current.left != null) {\n                TreeNode predecessor = current.left;\n                while (predecessor.right != null && predecessor.right != current) predecessor = predecessor.right;\n                if (predecessor.right == null) {\n                    predecessor.right = current;\n                    current = current.left;\n                    continue;\n                }\n                predecessor.right = null;\n            }\n            if (previous != null && previous.val > current.val) {\n                if (first == null) first = previous;\n                second = current;\n            }\n            previous = current;\n            current = current.right;\n        }\n        int value = first.val;\n        first.val = second.val;\n        second.val = value;\n    }\n}",
+    "verdict": "1919 / 1919 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:41"
+  },
+  {
+    "title": "95. Unique Binary Search Trees II",
+    "url": "https://leetcode.com/problems/unique-binary-search-trees-ii/submissions/2208941558/",
+    "row": "Yesterday\n95. Unique Binary Search Trees II\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<TreeNode> generateTrees(int n) {\n        return build(1, n);\n    }\n    private List<TreeNode> build(int start, int end) {\n        List<TreeNode> result = new ArrayList<>();\n        if (start > end) {\n            result.add(null);\n            return result;\n        }\n        for (int value = start; value <= end; value++) {\n            List<TreeNode> leftTrees = build(start, value - 1);\n            List<TreeNode> rightTrees = build(value + 1, end);\n            for (TreeNode left : leftTrees) {\n                for (TreeNode right : rightTrees) {\n                    result.add(new TreeNode(value, left, right));\n                }\n            }\n        }\n        return result;\n    }\n}",
+    "verdict": "8 / 8 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:41"
+  },
+  {
+    "title": "97. Interleaving String",
+    "url": "https://leetcode.com/problems/interleaving-string/submissions/2208941459/",
+    "row": "Yesterday\n97. Interleaving String\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isInterleave(String s1, String s2, String s3) {\n        if (s1.length() + s2.length() != s3.length()) return false;\n        if (s1.length() < s2.length()) return isInterleave(s2, s1, s3);\n        boolean[] possible = new boolean[s2.length() + 1];\n        possible[0] = true;\n        for (int j = 1; j <= s2.length(); j++) {\n            possible[j] = possible[j - 1] && s2.charAt(j - 1) == s3.charAt(j - 1);\n        }\n        for (int i = 1; i <= s1.length(); i++) {\n            possible[0] &= s1.charAt(i - 1) == s3.charAt(i - 1);\n            for (int j = 1; j <= s2.length(); j++) {\n                char target = s3.charAt(i + j - 1);\n                possible[j] = (possible[j] && s1.charAt(i - 1) == target)\n                        || (possible[j - 1] && s2.charAt(j - 1) == target);\n            }\n        }\n        return possible[s2.length()];\n    }\n}",
+    "verdict": "107 / 107 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:40"
+  },
+  {
+    "title": "96. Unique Binary Search Trees",
+    "url": "https://leetcode.com/problems/unique-binary-search-trees/submissions/2208941341/",
+    "row": "Yesterday\n96. Unique Binary Search Trees\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int numTrees(int n) {\n        long count = 1;\n        for (int i = 0; i < n; i++) count = count * 2 * (2L * i + 1) / (i + 2);\n        return (int) count;\n    }\n}",
+    "verdict": "19 / 19 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:40"
+  },
+  {
+    "title": "93. Restore IP Addresses",
+    "url": "https://leetcode.com/problems/restore-ip-addresses/submissions/2208941254/",
+    "row": "Yesterday\n93. Restore IP Addresses\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<String> restoreIpAddresses(String s) {\n        List<String> result = new ArrayList<>();\n        build(s, 0, 0, new StringBuilder(15), result);\n        return result;\n    }\n    private void build(String s, int start, int parts, StringBuilder address, List<String> result) {\n        int remaining = s.length() - start, slots = 4 - parts;\n        if (remaining < slots || remaining > 3 * slots) return;\n        if (parts == 4) {\n            result.add(address.toString());\n            return;\n        }\n        int originalLength = address.length(), value = 0;\n        for (int end = start; end < s.length() && end < start + 3; end++) {\n            if (end > start && s.charAt(start) == '0') break;\n            value = value * 10 + s.charAt(end) - '0';\n            if (value > 255) break;\n            if (parts > 0) address.append('.');\n            address.append(s, start, end + 1);\n            build(s, end + 1, parts + 1, address, result);\n            address.setLength(originalLength);\n        }\n    }\n}",
+    "verdict": "146 / 146 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:39"
+  },
+  {
+    "title": "92. Reverse Linked List II",
+    "url": "https://leetcode.com/problems/reverse-linked-list-ii/submissions/2208941155/",
+    "row": "Yesterday\n92. Reverse Linked List II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode reverseBetween(ListNode head, int left, int right) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode before = dummy;\n        for (int position = 1; position < left; position++) before = before.next;\n        ListNode first = before.next;\n        for (int step = 0; step < right - left; step++) {\n            ListNode moved = first.next;\n            first.next = moved.next;\n            moved.next = before.next;\n            before.next = moved;\n        }\n        return dummy.next;\n    }\n}",
+    "verdict": "44 / 44 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:39"
+  },
+  {
+    "title": "91. Decode Ways",
+    "url": "https://leetcode.com/problems/decode-ways/submissions/2208941049/",
+    "row": "Yesterday\n91. Decode Ways\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int numDecodings(String s) {\n        int twoBack = 1, previous = s.charAt(0) == '0' ? 0 : 1;\n        for (int i = 1; i < s.length(); i++) {\n            int current = s.charAt(i) == '0' ? 0 : previous;\n            int pair = (s.charAt(i - 1) - '0') * 10 + s.charAt(i) - '0';\n            if (pair >= 10 && pair <= 26) current += twoBack;\n            twoBack = previous;\n            previous = current;\n        }\n        return previous;\n    }\n}",
+    "verdict": "269 / 269 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:38"
+  }
+]

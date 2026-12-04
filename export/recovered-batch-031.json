@@ -1,0 +1,66 @@
+[
+  {
+    "title": "90. Subsets II",
+    "url": "https://leetcode.com/problems/subsets-ii/submissions/2208940954/",
+    "row": "Yesterday\n90. Subsets II\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> subsetsWithDup(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> result = new ArrayList<>();\n        build(nums, 0, new ArrayList<>(), result);\n        return result;\n    }\n    private void build(int[] nums, int start, List<Integer> path, List<List<Integer>> result) {\n        result.add(new ArrayList<>(path));\n        for (int i = start; i < nums.length; i++) {\n            if (i > start && nums[i] == nums[i - 1]) continue;\n            path.add(nums[i]);\n            build(nums, i + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+    "verdict": "21 / 21 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:38"
+  },
+  {
+    "title": "89. Gray Code",
+    "url": "https://leetcode.com/problems/gray-code/submissions/2208940844/",
+    "row": "Yesterday\n89. Gray Code\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> grayCode(int n) {\n        int size = 1 << n;\n        List<Integer> result = new ArrayList<>(size);\n        for (int i = 0; i < size; i++) result.add(i ^ (i >>> 1));\n        return result;\n    }\n}",
+    "verdict": "16 / 16 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:37"
+  },
+  {
+    "title": "86. Partition List",
+    "url": "https://leetcode.com/problems/partition-list/submissions/2208940752/",
+    "row": "Yesterday\n86. Partition List\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode partition(ListNode head, int x) {\n        ListNode small = new ListNode(0), large = new ListNode(0);\n        ListNode smallTail = small, largeTail = large;\n        while (head != null) {\n            if (head.val < x) {\n                smallTail.next = head;\n                smallTail = head;\n            } else {\n                largeTail.next = head;\n                largeTail = head;\n            }\n            head = head.next;\n        }\n        largeTail.next = null;\n        smallTail.next = large.next;\n        return small.next;\n    }\n}",
+    "verdict": "169 / 169 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:37"
+  },
+  {
+    "title": "82. Remove Duplicates from Sorted List II",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/submissions/2208940664/",
+    "row": "Yesterday\n82. Remove Duplicates from Sorted List II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode previous = dummy;\n        while (head != null) {\n            if (head.next != null && head.val == head.next.val) {\n                int duplicate = head.val;\n                while (head != null && head.val == duplicate) head = head.next;\n                previous.next = head;\n            } else {\n                previous = head;\n                head = head.next;\n            }\n        }\n        return dummy.next;\n    }\n}",
+    "verdict": "168 / 168 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:36"
+  },
+  {
+    "title": "81. Search in Rotated Sorted Array II",
+    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/submissions/2208940587/",
+    "row": "Yesterday\n81. Search in Rotated Sorted Array II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean search(int[] nums, int target) {\n        int left = 0, right = nums.length - 1;\n        while (left <= right) {\n            int middle = left + (right - left) / 2;\n            if (nums[middle] == target) return true;\n            if (nums[left] == nums[middle] && nums[middle] == nums[right]) {\n                left++;\n                right--;\n            } else if (nums[left] <= nums[middle]) {\n                if (nums[left] <= target && target < nums[middle]) right = middle - 1;\n                else left = middle + 1;\n            } else {\n                if (nums[middle] < target && target <= nums[right]) left = middle + 1;\n                else right = middle - 1;\n            }\n        }\n        return false;\n    }\n}",
+    "verdict": "286 / 286 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:36"
+  },
+  {
+    "title": "80. Remove Duplicates from Sorted Array II",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/submissions/2208940479/",
+    "row": "Yesterday\n80. Remove Duplicates from Sorted Array II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int removeDuplicates(int[] nums) {\n        int size = 0;\n        for (int value : nums) {\n            if (size < 2 || value != nums[size - 2]) nums[size++] = value;\n        }\n        return size;\n    }\n}",
+    "verdict": "170 / 170 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:35"
+  },
+  {
+    "title": "79. Word Search",
+    "url": "https://leetcode.com/problems/word-search/submissions/2208940407/",
+    "row": "Yesterday\n79. Word Search\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean exist(char[][] board, String word) {\n        if (word.length() > board.length * board[0].length) return false;\n        int[] frequency = new int[128];\n        for (char[] row : board) for (char c : row) frequency[c]++;\n        int[] needed = new int[128];\n        for (int i = 0; i < word.length(); i++) {\n            char c = word.charAt(i);\n            if (++needed[c] > frequency[c]) return false;\n        }\n        if (frequency[word.charAt(0)] > frequency[word.charAt(word.length() - 1)]) {\n            word = new StringBuilder(word).reverse().toString();\n        }\n        for (int row = 0; row < board.length; row++) {\n            for (int column = 0; column < board[0].length; column++) {\n                if (search(board, word, row, column, 0)) return true;\n            }\n        }\n        return false;\n    }\n    private boolean search(char[][] board, String word, int row, int column, int index) {\n        if (row < 0 || row >= board.length || column < 0 || column >= board[0].length\n                || board[row][column] != word.charAt(index)) return false;\n        if (index == word.length() - 1) return true;\n        char original = board[row][column];\n        board[row][column] = '#';\n        boolean found = search(board, word, row - 1, column, index + 1)\n                || search(board, word, row + 1, column, index + 1)\n                || search(board, word, row, column - 1, index + 1)\n                || search(board, word, row, column + 1, index + 1);\n        board[row][column] = original;\n        return found;\n    }\n}",
+    "verdict": "90 / 90 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:35"
+  },
+  {
+    "title": "78. Subsets",
+    "url": "https://leetcode.com/problems/subsets/submissions/2208940285/",
+    "row": "Yesterday\n78. Subsets\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> result = new ArrayList<>(1 << nums.length);\n        for (int mask = 0; mask < (1 << nums.length); mask++) {\n            List<Integer> subset = new ArrayList<>(Integer.bitCount(mask));\n            for (int bits = mask; bits != 0; bits &= bits - 1) {\n                subset.add(nums[Integer.numberOfTrailingZeros(bits)]);\n            }\n            result.add(subset);\n        }\n        return result;\n    }\n}",
+    "verdict": "10 / 10 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 22:34"
+  }
+]

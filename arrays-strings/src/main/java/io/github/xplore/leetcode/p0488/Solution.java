@@ -1,0 +1,6 @@
+package io.github.xplore.leetcode.p0488;
+
+import java.util.*;
+import java.math.*;
+
+import java.util.*;class Solution{String rm(String s){int i=0;while(i<s.length()){int j=i;char c=s.charAt(i);while(j<s.length()&&s.charAt(j)==c)j++;if(j-i>=3){s=s.substring(0,i)+s.substring(j);i=0;}else i=j;}return s;}public int findMinStep(String board,String hand){char[] h=hand.toCharArray();Arrays.sort(h);ArrayDeque<String> q=new ArrayDeque<>();HashSet<String> seen=new HashSet<>();String start=board+"#"+new String(h);q.add(start);seen.add(start);int step=0;while(!q.isEmpty()){step++;for(int sz=q.size();sz>0;sz--){String cur=q.poll();int p=cur.indexOf('#');String b=cur.substring(0,p),hd=cur.substring(p+1);for(int j=0;j<hd.length();j++){if(j>0&&hd.charAt(j)==hd.charAt(j-1))continue;char c=hd.charAt(j);String nh=hd.substring(0,j)+hd.substring(j+1);for(int i=0;i<=b.length();i++){if(i>0&&b.charAt(i-1)==c)continue;boolean ok=false;if(i<b.length()&&b.charAt(i)==c)ok=true;else if(i>0&&i<b.length()&&b.charAt(i-1)==b.charAt(i)&&b.charAt(i)!=c)ok=true;if(!ok)continue;String nb=rm(b.substring(0,i)+c+b.substring(i));if(nb.isEmpty())return step;if(nh.isEmpty())continue;String key=nb+"#"+nh;if(seen.add(key))q.add(key);}}}}return -1;}}
