@@ -1,0 +1,66 @@
+[
+  {
+    "title": "319. Bulb Switcher",
+    "url": "https://leetcode.com/problems/bulb-switcher/submissions/2208950992/",
+    "row": "Yesterday\n319. Bulb Switcher\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int bulbSwitch(int n) {\n        return (int) Math.sqrt(n);\n    }\n}",
+    "verdict": "35 / 35 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:33"
+  },
+  {
+    "title": "318. Maximum Product of Word Lengths",
+    "url": "https://leetcode.com/problems/maximum-product-of-word-lengths/submissions/2208950904/",
+    "row": "Yesterday\n318. Maximum Product of Word Lengths\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int maxProduct(String[] words) {\n        int[] masks = new int[words.length];\n        int best = 0;\n        for (int i = 0; i < words.length; i++) {\n            for (int c = 0; c < words[i].length(); c++) masks[i] |= 1 << (words[i].charAt(c) - 'a');\n            for (int j = 0; j < i; j++) {\n                if ((masks[i] & masks[j]) == 0) best = Math.max(best, words[i].length() * words[j].length());\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "168 / 168 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:33"
+  },
+  {
+    "title": "316. Remove Duplicate Letters",
+    "url": "https://leetcode.com/problems/remove-duplicate-letters/submissions/2208950812/",
+    "row": "Yesterday\n316. Remove Duplicate Letters\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public String removeDuplicateLetters(String s) {\n        int[] remaining = new int[26];\n        for (int i = 0; i < s.length(); i++) remaining[s.charAt(i) - 'a']++;\n        boolean[] used = new boolean[26];\n        char[] stack = new char[26];\n        int size = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            remaining[c - 'a']--;\n            if (used[c - 'a']) continue;\n            while (size > 0 && stack[size - 1] > c && remaining[stack[size - 1] - 'a'] > 0) {\n                used[stack[--size] - 'a'] = false;\n            }\n            stack[size++] = c;\n            used[c - 'a'] = true;\n        }\n        return new String(stack, 0, size);\n    }\n}",
+    "verdict": "290 / 290 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:32"
+  },
+  {
+    "title": "313. Super Ugly Number",
+    "url": "https://leetcode.com/problems/super-ugly-number/submissions/2208950710/",
+    "row": "Yesterday\n313. Super Ugly Number\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int nthSuperUglyNumber(int n, int[] primes) {\n        int[] values = new int[n], positions = new int[primes.length];\n        long[] candidates = new long[primes.length];\n        values[0] = 1;\n        for (int j = 0; j < primes.length; j++) candidates[j] = primes[j];\n        for (int i = 1; i < n; i++) {\n            long next = Long.MAX_VALUE;\n            for (long candidate : candidates) next = Math.min(next, candidate);\n            values[i] = (int) next;\n            for (int j = 0; j < primes.length; j++) {\n                if (candidates[j] == next) candidates[j] = (long) primes[j] * values[++positions[j]];\n            }\n        }\n        return values[n - 1];\n    }\n}",
+    "verdict": "87 / 87 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:32"
+  },
+  {
+    "title": "310. Minimum Height Trees",
+    "url": "https://leetcode.com/problems/minimum-height-trees/submissions/2208950624/",
+    "row": "Yesterday\n310. Minimum Height Trees\nMed.\nAccepted\n1",
+    "code": "import java.util.*;\nclass Solution {\n    public List<Integer> findMinHeightTrees(int n, int[][] edges) {\n        if (n == 1) return Collections.singletonList(0);\n        int[] degree = new int[n];\n        List<List<Integer>> neighbors = new ArrayList<>(n);\n        for (int i = 0; i < n; i++) neighbors.add(new ArrayList<>());\n        for (int[] edge : edges) {\n            neighbors.get(edge[0]).add(edge[1]);\n            neighbors.get(edge[1]).add(edge[0]);\n            degree[edge[0]]++;\n            degree[edge[1]]++;\n        }\n        int[] queue = new int[n];\n        int read = 0, write = 0;\n        for (int i = 0; i < n; i++) if (degree[i] == 1) queue[write++] = i;\n        int remaining = n;\n        while (remaining > 2) {\n            int end = write;\n            remaining -= end - read;\n            while (read < end) {\n                int leaf = queue[read++];\n                for (int neighbor : neighbors.get(leaf)) if (--degree[neighbor] == 1) queue[write++] = neighbor;\n            }\n        }\n        List<Integer> result = new ArrayList<>(remaining);\n        while (read < write) result.add(queue[read++]);\n        return result;\n    }\n}",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:31"
+  },
+  {
+    "title": "600. Non-negative Integers without Consecutive Ones",
+    "url": "https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/submissions/2208950493/",
+    "row": "Yesterday\n600. Non-negative Integers without Consecutive Ones\nHard\nAccepted\n1",
+    "code": "class Solution{public int findIntegers(int n){int[] f=new int[32];f[0]=1;f[1]=2;for(int i=2;i<32;i++)f[i]=f[i-1]+f[i-2];int ans=0,prev=0;for(int i=30;i>=0;i--){if(((n>>i)&1)==1){ans+=f[i];if(prev==1)return ans;prev=1;}else prev=0;}return ans+1;}}",
+    "verdict": "527 / 527 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:30"
+  },
+  {
+    "title": "306. Additive Number",
+    "url": "https://leetcode.com/problems/additive-number/submissions/2208950452/",
+    "row": "Yesterday\n306. Additive Number\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isAdditiveNumber(String num) {\n        int n = num.length();\n        for (int firstEnd = 1; firstEnd <= n / 2; firstEnd++) {\n            if (firstEnd > 1 && num.charAt(0) == '0') break;\n            for (int secondEnd = firstEnd + 1; n - secondEnd >= Math.max(firstEnd, secondEnd - firstEnd); secondEnd++) {\n                if (secondEnd > firstEnd + 1 && num.charAt(firstEnd) == '0') break;\n                String first = num.substring(0, firstEnd), second = num.substring(firstEnd, secondEnd);\n                int position = secondEnd;\n                while (position < n) {\n                    String sum = add(first, second);\n                    if (!num.startsWith(sum, position)) break;\n                    position += sum.length();\n                    first = second;\n                    second = sum;\n                }\n                if (position == n) return true;\n            }\n        }\n        return false;\n    }\n    private String add(String a, String b) {\n        StringBuilder result = new StringBuilder();\n        int i = a.length() - 1, j = b.length() - 1, carry = 0;\n        while (i >= 0 || j >= 0 || carry != 0) {\n            if (i >= 0) carry += a.charAt(i--) - '0';\n            if (j >= 0) carry += b.charAt(j--) - '0';\n            result.append(carry % 10);\n            carry /= 10;\n        }\n        return result.reverse().toString();\n    }\n}",
+    "verdict": "50 / 50 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:30"
+  },
+  {
+    "title": "309. Best Time to Buy and Sell Stock with Cooldown",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/submissions/2208950349/",
+    "row": "Yesterday\n309. Best Time to Buy and Sell Stock with Cooldown\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int holding = -prices[0], sold = 0, resting = 0;\n        for (int i = 1; i < prices.length; i++) {\n            int previousSold = sold;\n            sold = holding + prices[i];\n            holding = Math.max(holding, resting - prices[i]);\n            resting = Math.max(resting, previousSold);\n        }\n        return Math.max(sold, resting);\n    }\n}",
+    "verdict": "210 / 210 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:30"
+  }
+]

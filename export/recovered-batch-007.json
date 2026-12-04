@@ -1,0 +1,66 @@
+[
+  {
+    "title": "513. Find Bottom Left Tree Value",
+    "url": "https://leetcode.com/problems/find-bottom-left-tree-value/submissions/2208960675/",
+    "row": "17 hours ago\n513. Find Bottom Left Tree Value\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findBottomLeftValue(TreeNode root) {\n  Deque<TreeNode> queue=new ArrayDeque<>();queue.offer(root);\n  TreeNode node=root;\n  while(!queue.isEmpty()){\n   node=queue.poll();\n   if(node.right!=null)queue.offer(node.right);\n   if(node.left!=null)queue.offer(node.left);\n  }\n  return node.val;\n }\n}",
+    "verdict": "79 / 79 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:23"
+  },
+  {
+    "title": "508. Most Frequent Subtree Sum",
+    "url": "https://leetcode.com/problems/most-frequent-subtree-sum/submissions/2208960568/",
+    "row": "17 hours ago\n508. Most Frequent Subtree Sum\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private int highest;\n public int[] findFrequentTreeSum(TreeNode root) {\n  highest=0;Map<Integer,Integer> counts=new HashMap<>();\n  sum(root,counts);\n  int size=0;for(int count:counts.values())if(count==highest)size++;\n  int[] answer=new int[size];int index=0;\n  for(Map.Entry<Integer,Integer> entry:counts.entrySet())\n   if(entry.getValue()==highest)answer[index++]=entry.getKey();\n  return answer;\n }\n private int sum(TreeNode node,Map<Integer,Integer> counts){\n  if(node==null)return 0;\n  int total=node.val+sum(node.left,counts)+sum(node.right,counts);\n  int count=counts.getOrDefault(total,0)+1;counts.put(total,count);\n  highest=Math.max(highest,count);return total;\n }\n}",
+    "verdict": "58 / 58 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:23"
+  },
+  {
+    "title": "503. Next Greater Element II",
+    "url": "https://leetcode.com/problems/next-greater-element-ii/submissions/2208960450/",
+    "row": "17 hours ago\n503. Next Greater Element II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int[] nextGreaterElements(int[] nums) {\n  int n=nums.length,top=0;\n  int[] result=new int[n],stack=new int[n];\n  Arrays.fill(result,-1);\n  for(int i=0;i<2*n;i++){\n   int index=i%n;\n   while(top>0 && nums[stack[top-1]]<nums[index])result[stack[--top]]=nums[index];\n   if(i<n)stack[top++]=i;\n  }\n  return result;\n }\n}",
+    "verdict": "223 / 223 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:22"
+  },
+  {
+    "title": "498. Diagonal Traverse",
+    "url": "https://leetcode.com/problems/diagonal-traverse/submissions/2208960350/",
+    "row": "17 hours ago\n498. Diagonal Traverse\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int[] findDiagonalOrder(int[][] mat) {\n  int m=mat.length,n=mat[0].length,index=0;\n  int[] result=new int[m*n];\n  for(int sum=0;sum<m+n-1;sum++){\n   int low=Math.max(0,sum-n+1),high=Math.min(m-1,sum);\n   if((sum&1)==0)\n    for(int r=high;r>=low;r--)result[index++]=mat[r][sum-r];\n   else\n    for(int r=low;r<=high;r++)result[index++]=mat[r][sum-r];\n  }\n  return result;\n }\n}",
+    "verdict": "33 / 33 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:22"
+  },
+  {
+    "title": "497. Random Point in Non-overlapping Rectangles",
+    "url": "https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/submissions/2208960251/",
+    "row": "17 hours ago\n497. Random Point in Non-overlapping Rectangles\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private final int[][] rects;\n private final int[] prefix;\n private final java.util.Random random=new java.util.Random();\n public Solution(int[][] rects){\n  this.rects=rects;prefix=new int[rects.length+1];\n  for(int i=0;i<rects.length;i++)\n   prefix[i+1]=prefix[i]+(rects[i][2]-rects[i][0]+1)*(rects[i][3]-rects[i][1]+1);\n }\n public int[] pick(){\n  int index=random.nextInt(prefix[rects.length]),lo=0,hi=rects.length;\n  while(lo<hi){\n   int mid=(lo+hi)>>>1;\n   if(prefix[mid+1]<=index)lo=mid+1;else hi=mid;\n  }\n  int[] rectangle=rects[lo];\n  int offset=index-prefix[lo],width=rectangle[2]-rectangle[0]+1;\n  return new int[]{rectangle[0]+offset%width,rectangle[1]+offset/width};\n }\n}",
+    "verdict": "35 / 35 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:21"
+  },
+  {
+    "title": "494. Target Sum",
+    "url": "https://leetcode.com/problems/target-sum/submissions/2208960156/",
+    "row": "17 hours ago\n494. Target Sum\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findTargetSumWays(int[] nums,int target) {\n  int total=0;for(int value:nums)total+=value;\n  target=Math.abs(target);\n  if(target>total || ((total-target)&1)!=0)return 0;\n  int goal=(total-target)/2;\n  int[] dp=new int[goal+1];dp[0]=1;\n  for(int value:nums)\n   for(int sum=goal;sum>=value;sum--)dp[sum]+=dp[sum-value];\n  return dp[goal];\n }\n}",
+    "verdict": "146 / 146 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:21"
+  },
+  {
+    "title": "491. Non-decreasing Subsequences",
+    "url": "https://leetcode.com/problems/non-decreasing-subsequences/submissions/2208960046/",
+    "row": "17 hours ago\n491. Non-decreasing Subsequences\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<List<Integer>> findSubsequences(int[] nums) {\n  List<List<Integer>> result=new ArrayList<>();\n  search(nums,0,new int[nums.length],0,result);return result;\n }\n private void search(int[] nums,int start,int[] path,int length,List<List<Integer>> result){\n  if(length>=2){\n   List<Integer> sequence=new ArrayList<>(length);\n   for(int i=0;i<length;i++)sequence.add(path[i]);\n   result.add(sequence);\n  }\n  long[] used=new long[4];\n  for(int i=start;i<nums.length;i++){\n   int value=nums[i],key=value+100;\n   long bit=1L<<(key&63);\n   if((length>0 && value<path[length-1]) || (used[key>>>6]&bit)!=0)continue;\n   used[key>>>6]|=bit;path[length]=value;\n   search(nums,i+1,path,length+1,result);\n  }\n }\n}",
+    "verdict": "58 / 58 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:20"
+  },
+  {
+    "title": "486. Predict the Winner",
+    "url": "https://leetcode.com/problems/predict-the-winner/submissions/2208959920/",
+    "row": "17 hours ago\n486. Predict the Winner\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean predictTheWinner(int[] nums) {\n  int n=nums.length;\n  if((n&1)==0)return true;\n  int[] dp=nums.clone();\n  for(int left=n-2;left>=0;left--)\n   for(int right=left+1;right<n;right++)\n    dp[right]=Math.max(nums[left]-dp[right],nums[right]-dp[right-1]);\n  return dp[n-1]>=0;\n }\n}",
+    "verdict": "67 / 67 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:20"
+  }
+]

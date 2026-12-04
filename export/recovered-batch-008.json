@@ -1,0 +1,66 @@
+[
+  {
+    "title": "481. Magical String",
+    "url": "https://leetcode.com/problems/magical-string/submissions/2208959831/",
+    "row": "17 hours ago\n481. Magical String\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int magicalString(int n) {\n  if(n<=3)return 1;\n  int[] twos=new int[(n+31)>>>5];twos[0]=6;\n  int read=2,write=3,value=1,ones=1;\n  while(write<n){\n   int count=1+((twos[read>>>5]>>>(read&31))&1);read++;\n   for(int j=0;j<count && write<n;j++,write++){\n    if(value==1)ones++;\n    else twos[write>>>5]|=1<<(write&31);\n   }\n   value=3-value;\n  }\n  return ones;\n }\n}",
+    "verdict": "64 / 64 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:19"
+  },
+  {
+    "title": "478. Generate Random Point in a Circle",
+    "url": "https://leetcode.com/problems/generate-random-point-in-a-circle/submissions/2208959723/",
+    "row": "17 hours ago\n478. Generate Random Point in a Circle\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private final double radius,x,y;\n private final java.util.Random random=new java.util.Random();\n public Solution(double radius,double x_center,double y_center){\n  this.radius=radius;x=x_center;y=y_center;\n }\n public double[] randPoint(){\n  double dx,dy;\n  do{dx=2*random.nextDouble()-1;dy=2*random.nextDouble()-1;}\n  while(dx*dx+dy*dy>1);\n  return new double[]{x+radius*dx,y+radius*dy};\n }\n}",
+    "verdict": "8 / 8 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:19"
+  },
+  {
+    "title": "477. Total Hamming Distance",
+    "url": "https://leetcode.com/problems/total-hamming-distance/submissions/2208959574/",
+    "row": "17 hours ago\n477. Total Hamming Distance\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int totalHammingDistance(int[] nums) {\n  int total=0;\n  for(int bit=0;bit<30;bit++){\n   int ones=0;\n   for(int value:nums)ones+=(value>>>bit)&1;\n   total+=ones*(nums.length-ones);\n  }\n  return total;\n }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:18"
+  },
+  {
+    "title": "475. Heaters",
+    "url": "https://leetcode.com/problems/heaters/submissions/2208959477/",
+    "row": "17 hours ago\n475. Heaters\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findRadius(int[] houses,int[] heaters) {\n  Arrays.sort(heaters);\n  int radius=0;\n  for(int house:houses){\n   int lo=0,hi=heaters.length;\n   while(lo<hi){int mid=(lo+hi)>>>1;if(heaters[mid]<house)lo=mid+1;else hi=mid;}\n   int distance=Integer.MAX_VALUE;\n   if(lo<heaters.length)distance=heaters[lo]-house;\n   if(lo>0)distance=Math.min(distance,house-heaters[lo-1]);\n   radius=Math.max(radius,distance);\n  }\n  return radius;\n }\n}",
+    "verdict": "30 / 30 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:17"
+  },
+  {
+    "title": "474. Ones and Zeroes",
+    "url": "https://leetcode.com/problems/ones-and-zeroes/submissions/2208959365/",
+    "row": "17 hours ago\n474. Ones and Zeroes\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findMaxForm(String[] strs,int m,int n) {\n  int width=n+1;short[] dp=new short[(m+1)*width];\n  for(String s:strs){\n   int zeros=0;\n   for(int i=0;i<s.length();i++)if(s.charAt(i)=='0')zeros++;\n   int ones=s.length()-zeros;\n   if(zeros>m || ones>n)continue;\n   for(int z=m;z>=zeros;z--)\n    for(int o=n;o>=ones;o--){\n     int index=z*width+o;\n     dp[index]=(short)Math.max(dp[index],1+dp[(z-zeros)*width+o-ones]);\n    }\n  }\n  return dp[m*width+n];\n }\n}",
+    "verdict": "77 / 77 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:17"
+  },
+  {
+    "title": "473. Matchsticks to Square",
+    "url": "https://leetcode.com/problems/matchsticks-to-square/submissions/2208959266/",
+    "row": "17 hours ago\n473. Matchsticks to Square\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean makesquare(int[] matchsticks) {\n  if(matchsticks.length<4)return false;\n  int total=0;for(int length:matchsticks)total+=length;\n  if(total%4!=0)return false;\n  Arrays.sort(matchsticks);\n  int target=total/4;\n  if(matchsticks[matchsticks.length-1]>target)return false;\n  return place(matchsticks,matchsticks.length-1,new int[4],target);\n }\n private boolean place(int[] sticks,int index,int[] sides,int target){\n  if(index<0)return true;\n  for(int side=0;side<4;side++){\n   boolean duplicate=false;\n   for(int previous=0;previous<side;previous++)\n    if(sides[previous]==sides[side]){duplicate=true;break;}\n   if(duplicate || sides[side]+sticks[index]>target)continue;\n   sides[side]+=sticks[index];\n   if(place(sticks,index-1,sides,target))return true;\n   sides[side]-=sticks[index];\n   if(sides[side]==0)break;\n  }\n  return false;\n }\n}",
+    "verdict": "195 / 195 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:16"
+  },
+  {
+    "title": "470. Implement Rand10() Using Rand7()",
+    "url": "https://leetcode.com/problems/implement-rand10-using-rand7/submissions/2208959158/",
+    "row": "17 hours ago\n470. Implement Rand10() Using Rand7()\nMed.\nAccepted\n1",
+    "code": "class Solution extends SolBase {\n public int rand10() {\n  while(true){\n   int value=(rand7()-1)*7+rand7();\n   if(value<=40)return (value-1)%10+1;\n   value=(value-41)*7+rand7();\n   if(value<=60)return (value-1)%10+1;\n   value=(value-61)*7+rand7();\n   if(value<=20)return (value-1)%10+1;\n  }\n }\n}",
+    "verdict": "12 / 12 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:16"
+  },
+  {
+    "title": "468. Validate IP Address",
+    "url": "https://leetcode.com/problems/validate-ip-address/submissions/2208959045/",
+    "row": "17 hours ago\n468. Validate IP Address\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String validIPAddress(String queryIP) {\n  boolean ipv4=queryIP.indexOf('.')>=0;\n  char separator=ipv4?'.':':';\n  int groups=0,start=0,n=queryIP.length();\n  for(int i=0;i<=n;i++){\n   if(i<n && queryIP.charAt(i)!=separator)continue;\n   int length=i-start;\n   if(length==0 || length>(ipv4?3:4))return \"Neither\";\n   if(ipv4 && length>1 && queryIP.charAt(start)=='0')return \"Neither\";\n   int value=0;\n   for(int j=start;j<i;j++){\n    char c=queryIP.charAt(j);\n    if(c>='0' && c<='9')value=value*10+c-'0';\n    else if(!ipv4 && ((c>='a' && c<='f') || (c>='A' && c<='F')))continue;\n    else return \"Neither\";\n   }\n   if(ipv4 && value>255)return \"Neither\";\n   groups++;start=i+1;\n  }\n  return groups==(ipv4?4:8)?(ipv4?\"IPv4\":\"IPv6\"):\"Neither\";\n }\n}",
+    "verdict": "83 / 83 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:15"
+  }
+]

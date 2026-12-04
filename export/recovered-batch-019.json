@@ -1,0 +1,66 @@
+[
+  {
+    "title": "307. Range Sum Query - Mutable",
+    "url": "https://leetcode.com/problems/range-sum-query-mutable/submissions/2208950265/",
+    "row": "Yesterday\n307. Range Sum Query - Mutable\nMed.\nAccepted\n1",
+    "code": "class NumArray {\n    private final int[] tree;\n    private final int[] values;\n    public NumArray(int[] nums) {\n        values = nums.clone();\n        tree = new int[nums.length + 1];\n        for (int i = 1; i < tree.length; i++) {\n            tree[i] += nums[i - 1];\n            int parent = i + (i & -i);\n            if (parent < tree.length) tree[parent] += tree[i];\n        }\n    }\n    public void update(int index, int val) {\n        int difference = val - values[index];\n        values[index] = val;\n        for (int i = index + 1; i < tree.length; i += i & -i) tree[i] += difference;\n    }\n    public int sumRange(int left, int right) {\n        return prefix(right + 1) - prefix(left);\n    }\n    private int prefix(int end) {\n        int sum = 0;\n        for (int i = end; i > 0; i -= i & -i) sum += tree[i];\n        return sum;\n    }\n}",
+    "verdict": "16 / 16 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:29"
+  },
+  {
+    "title": "304. Range Sum Query 2D - Immutable",
+    "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/submissions/2208950158/",
+    "row": "Yesterday\n304. Range Sum Query 2D - Immutable\nMed.\nAccepted\n1",
+    "code": "class NumMatrix {\n    private final int[][] prefix;\n    public NumMatrix(int[][] matrix) {\n        prefix = new int[matrix.length + 1][matrix[0].length + 1];\n        for (int row = 1; row < prefix.length; row++) {\n            int rowSum = 0;\n            for (int column = 1; column < prefix[0].length; column++) {\n                rowSum += matrix[row - 1][column - 1];\n                prefix[row][column] = prefix[row - 1][column] + rowSum;\n            }\n        }\n    }\n    public int sumRegion(int row1, int col1, int row2, int col2) {\n        return prefix[row2 + 1][col2 + 1] - prefix[row1][col2 + 1]\n                - prefix[row2 + 1][col1] + prefix[row1][col1];\n    }\n}",
+    "verdict": "22 / 22 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:29"
+  },
+  {
+    "title": "300. Longest Increasing Subsequence",
+    "url": "https://leetcode.com/problems/longest-increasing-subsequence/submissions/2208950063/",
+    "row": "Yesterday\n300. Longest Increasing Subsequence\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        int[] tails = new int[nums.length];\n        int length = 0;\n        for (int value : nums) {\n            int low = 0, high = length;\n            while (low < high) {\n                int middle = low + (high - low) / 2;\n                if (tails[middle] < value) low = middle + 1;\n                else high = middle;\n            }\n            tails[low] = value;\n            if (low == length) length++;\n        }\n        return length;\n    }\n}",
+    "verdict": "57 / 57 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:28"
+  },
+  {
+    "title": "299. Bulls and Cows",
+    "url": "https://leetcode.com/problems/bulls-and-cows/submissions/2208949939/",
+    "row": "Yesterday\n299. Bulls and Cows\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public String getHint(String secret, String guess) {\n        int bulls = 0, cows = 0;\n        int[] balance = new int[10];\n        for (int i = 0; i < secret.length(); i++) {\n            int first = secret.charAt(i) - '0', second = guess.charAt(i) - '0';\n            if (first == second) bulls++;\n            else {\n                if (balance[first] < 0) cows++;\n                if (balance[second] > 0) cows++;\n                balance[first]++;\n                balance[second]--;\n            }\n        }\n        return bulls + \"A\" + cows + \"B\";\n    }\n}",
+    "verdict": "152 / 152 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:27"
+  },
+  {
+    "title": "289. Game of Life",
+    "url": "https://leetcode.com/problems/game-of-life/submissions/2208949829/",
+    "row": "Yesterday\n289. Game of Life\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public void gameOfLife(int[][] board) {\n        int rows = board.length, columns = board[0].length;\n        for (int row = 0; row < rows; row++) {\n            for (int column = 0; column < columns; column++) {\n                int neighbors = 0;\n                for (int r = Math.max(0, row - 1); r <= Math.min(rows - 1, row + 1); r++) {\n                    for (int c = Math.max(0, column - 1); c <= Math.min(columns - 1, column + 1); c++) {\n                        if (r != row || c != column) neighbors += board[r][c] & 1;\n                    }\n                }\n                if (neighbors == 3 || (neighbors == 2 && (board[row][column] & 1) == 1)) {\n                    board[row][column] |= 2;\n                }\n            }\n        }\n        for (int[] row : board) for (int column = 0; column < columns; column++) row[column] >>= 1;\n    }\n}",
+    "verdict": "23 / 23 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:27"
+  },
+  {
+    "title": "591. Tag Validator",
+    "url": "https://leetcode.com/problems/tag-validator/submissions/2208949741/",
+    "row": "Yesterday\n591. Tag Validator\nHard\nAccepted\n1",
+    "code": "class Solution{public boolean isValid(String s){int n=s.length();int[] st=new int[n/3+2];int[] en=new int[n/3+2];String op=\"<!\"+(char)91+\"CDATA\"+(char)91,cl=\"\"+(char)93+(char)93+\">\";int k=0;int i=0;while(i<n){if(k==0&&i>0)return false;if(s.startsWith(op,i)){if(k==0)return false;int j=s.indexOf(cl,i+9);if(j<0)return false;i=j+3;}else if(s.startsWith(\"</\",i)){int j=s.indexOf('>',i);if(j<0||k==0)return false;int len=j-i-2;if(len!=en[k-1]-st[k-1]||!s.regionMatches(i+2,s,st[k-1],len))return false;k--;i=j+1;}else if(s.charAt(i)=='<'){int j=s.indexOf('>',i);if(j<0)return false;int len=j-i-1;if(len<1||len>9)return false;for(int x=i+1;x<j;x++){char c=s.charAt(x);if(c<'A'||c>'Z')return false;}st[k]=i+1;en[k]=j;k++;i=j+1;}else{if(k==0)return false;i++;}}return k==0&&n>0;}}",
+    "verdict": "261 / 261 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:27"
+  },
+  {
+    "title": "287. Find the Duplicate Number",
+    "url": "https://leetcode.com/problems/find-the-duplicate-number/submissions/2208949710/",
+    "row": "Yesterday\n287. Find the Duplicate Number\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int findDuplicate(int[] nums) {\n        int slow = nums[0], fast = nums[0];\n        do {\n            slow = nums[slow];\n            fast = nums[nums[fast]];\n        } while (slow != fast);\n        int entry = nums[0];\n        while (entry != slow) {\n            entry = nums[entry];\n            slow = nums[slow];\n        }\n        return entry;\n    }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:26"
+  },
+  {
+    "title": "284. Peeking Iterator",
+    "url": "https://leetcode.com/problems/peeking-iterator/submissions/2208949613/",
+    "row": "Yesterday\n284. Peeking Iterator\nMed.\nAccepted\n1",
+    "code": "import java.util.Iterator;\nclass PeekingIterator implements Iterator<Integer> {\n    private final Iterator<Integer> iterator;\n    private Integer cached;\n    private boolean buffered;\n    public PeekingIterator(Iterator<Integer> iterator) {\n        this.iterator = iterator;\n    }\n    public Integer peek() {\n        if (!buffered) {\n            cached = iterator.next();\n            buffered = true;\n        }\n        return cached;\n    }\n    @Override\n    public Integer next() {\n        if (!buffered) return iterator.next();\n        buffered = false;\n        Integer result = cached;\n        cached = null;\n        return result;\n    }\n    @Override\n    public boolean hasNext() {\n        return buffered || iterator.hasNext();\n    }\n}",
+    "verdict": "15 / 15 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:26"
+  }
+]

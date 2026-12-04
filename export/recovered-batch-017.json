@@ -1,0 +1,66 @@
+[
+  {
+    "title": "341. Flatten Nested List Iterator",
+    "url": "https://leetcode.com/problems/flatten-nested-list-iterator/submissions/2208952035/",
+    "row": "Yesterday\n341. Flatten Nested List Iterator\nMed.\nAccepted\n1",
+    "code": "public class NestedIterator implements Iterator<Integer> {\n    private final Deque<Iterator<NestedInteger>> stack = new ArrayDeque<>();\n    private Integer cached;\n    public NestedIterator(List<NestedInteger> nestedList) {\n        stack.push(nestedList.iterator());\n    }\n    public Integer next() {\n        if (!hasNext()) throw new java.util.NoSuchElementException();\n        Integer result = cached;\n        cached = null;\n        return result;\n    }\n    public boolean hasNext() {\n        if (cached != null) return true;\n        while (!stack.isEmpty()) {\n            if (!stack.peek().hasNext()) { stack.pop(); continue; }\n            NestedInteger item = stack.peek().next();\n            if (item.isInteger()) { cached = item.getInteger(); return true; }\n            stack.push(item.getList().iterator());\n        }\n        return false;\n    }\n}",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:39"
+  },
+  {
+    "title": "324. Wiggle Sort II",
+    "url": "https://leetcode.com/problems/wiggle-sort-ii/submissions/2208951579/",
+    "row": "Yesterday\n324. Wiggle Sort II\nMed.\nAccepted\n1",
+    "code": "import java.util.concurrent.ThreadLocalRandom;\nclass Solution {\n    public void wiggleSort(int[] nums) {\n        int n = nums.length;\n        int median = select(nums, n / 2);\n        int low = 0, current = 0, high = n - 1;\n        while (current <= high) {\n            int index = (1 + 2 * current) % (n | 1);\n            if (nums[index] > median) {\n                swap(nums, (1 + 2 * low++) % (n | 1), index);\n                current++;\n            } else if (nums[index] < median) {\n                swap(nums, index, (1 + 2 * high--) % (n | 1));\n            } else current++;\n        }\n    }\n    private int select(int[] nums, int target) {\n        int left = 0, right = nums.length - 1;\n        while (true) {\n            int pivot = nums[ThreadLocalRandom.current().nextInt(left, right + 1)];\n            int low = left, current = left, high = right;\n            while (current <= high) {\n                if (nums[current] < pivot) swap(nums, low++, current++);\n                else if (nums[current] > pivot) swap(nums, current, high--);\n                else current++;\n            }\n            if (target < low) right = low - 1;\n            else if (target > high) left = high + 1;\n            else return pivot;\n        }\n    }\n    private void swap(int[] nums, int a, int b) {\n        int value = nums[a];\n        nums[a] = nums[b];\n        nums[b] = value;\n    }\n}",
+    "verdict": "52 / 52 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:36"
+  },
+  {
+    "title": "337. House Robber III",
+    "url": "https://leetcode.com/problems/house-robber-iii/submissions/2208951484/",
+    "row": "Yesterday\n337. House Robber III\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public int rob(TreeNode root) {\n        int[] result = best(root);\n        return Math.max(result[0], result[1]);\n    }\n    private int[] best(TreeNode node) {\n        if (node == null) return new int[2];\n        int[] left = best(node.left), right = best(node.right);\n        int skip = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);\n        int take = node.val + left[0] + right[0];\n        return new int[]{skip, take};\n    }\n}",
+    "verdict": "124 / 124 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:36"
+  },
+  {
+    "title": "334. Increasing Triplet Subsequence",
+    "url": "https://leetcode.com/problems/increasing-triplet-subsequence/submissions/2208951393/",
+    "row": "Yesterday\n334. Increasing Triplet Subsequence\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean increasingTriplet(int[] nums) {\n        int first = Integer.MAX_VALUE, second = Integer.MAX_VALUE;\n        for (int value : nums) {\n            if (value <= first) first = value;\n            else if (value <= second) second = value;\n            else return true;\n        }\n        return false;\n    }\n}",
+    "verdict": "89 / 89 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:35"
+  },
+  {
+    "title": "331. Verify Preorder Serialization of a Binary Tree",
+    "url": "https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/submissions/2208951300/",
+    "row": "Yesterday\n331. Verify Preorder Serialization of a Binary Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public boolean isValidSerialization(String preorder) {\n        int slots = 1;\n        for (int index = 0; index < preorder.length();) {\n            if (slots == 0) return false;\n            slots--;\n            if (preorder.charAt(index) != '#') slots += 2;\n            while (index < preorder.length() && preorder.charAt(index) != ',') index++;\n            index++;\n        }\n        return slots == 0;\n    }\n}",
+    "verdict": "152 / 152 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:35"
+  },
+  {
+    "title": "328. Odd Even Linked List",
+    "url": "https://leetcode.com/problems/odd-even-linked-list/submissions/2208951200/",
+    "row": "Yesterday\n328. Odd Even Linked List\nMed.\nAccepted\n1",
+    "code": "class Solution {\n    public ListNode oddEvenList(ListNode head) {\n        if (head == null) return null;\n        ListNode odd = head, even = head.next, evenHead = even;\n        while (even != null && even.next != null) {\n            odd.next = even.next;\n            odd = odd.next;\n            even.next = odd.next;\n            even = even.next;\n        }\n        odd.next = evenHead;\n        return head;\n    }\n}",
+    "verdict": "70 / 70 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:34"
+  },
+  {
+    "title": "629. K Inverse Pairs Array",
+    "url": "https://leetcode.com/problems/k-inverse-pairs-array/submissions/2208951162/",
+    "row": "Yesterday\n629. K Inverse Pairs Array\nHard\nAccepted\n1",
+    "code": "class Solution{public int kInversePairs(int n,int k){int M=1000000007;int[] a=new int[k+1],b=new int[k+1];a[0]=1;for(int i=2;i<=n;i++){b[0]=1;for(int j=1;j<=k;j++){int v=b[j-1]+a[j];if(v>=M)v-=M;if(j>=i){v-=a[j-i];if(v<0)v+=M;}b[j]=v;}int[] t=a;a=b;b=t;}return a[k];}}",
+    "verdict": "81 / 81 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:34"
+  },
+  {
+    "title": "322. Coin Change",
+    "url": "https://leetcode.com/problems/coin-change/submissions/2208951091/",
+    "row": "Yesterday\n322. Coin Change\nMed.\nAccepted\n1",
+    "code": "import java.util.Arrays;\nclass Solution {\n    public int coinChange(int[] coins, int amount) {\n        int[] best = new int[amount + 1];\n        Arrays.fill(best, amount + 1);\n        best[0] = 0;\n        for (int coin : coins) {\n            for (int value = coin; value <= amount; value++) {\n                best[value] = Math.min(best[value], best[value - coin] + 1);\n            }\n        }\n        return best[amount] > amount ? -1 : best[amount];\n    }\n}",
+    "verdict": "191 / 191 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:34"
+  }
+]

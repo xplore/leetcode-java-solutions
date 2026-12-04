@@ -1,0 +1,66 @@
+[
+  {
+    "title": "368. Largest Divisible Subset",
+    "url": "https://leetcode.com/problems/largest-divisible-subset/submissions/2208952713/",
+    "row": "Yesterday\n368. Largest Divisible Subset\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<Integer> largestDivisibleSubset(int[] nums) {\n  Arrays.sort(nums);\n  int n=nums.length,best=0;\n  int[] length=new int[n];\n  for(int i=0;i<n;i++){\n   length[i]=1;\n   for(int j=i-1;j>=0;j--)\n    if(length[j]>=length[i] && nums[i]%nums[j]==0)length[i]=length[j]+1;\n   if(length[i]>length[best])best=i;\n  }\n  List<Integer> result=new ArrayList<>(length[best]);\n  int remaining=length[best],last=nums[best];\n  for(int i=best;i>=0 && remaining>0;i--)\n   if(length[i]==remaining && last%nums[i]==0){\n    result.add(nums[i]);last=nums[i];remaining--;\n   }\n  return result;\n }\n}",
+    "verdict": "49 / 49 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:43"
+  },
+  {
+    "title": "699. Falling Squares",
+    "url": "https://leetcode.com/problems/falling-squares/submissions/2208952680/",
+    "row": "Yesterday\n699. Falling Squares\nHard\nAccepted\n1",
+    "code": "import java.util.*;class Solution{public List<Integer> fallingSquares(int[][] p){int n=p.length,mx=0;int[] h=new int[n];List<Integer> res=new ArrayList<>(n);for(int i=0;i<n;i++){int l=p[i][0],e=l+p[i][1],b=0;for(int j=0;j<i;j++)if(p[j][0]<e&&p[j][0]+p[j][1]>l&&h[j]>b)b=h[j];h[i]=b+p[i][1];if(h[i]>mx)mx=h[i];res.add(mx);}return res;}}",
+    "verdict": "48 / 48 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:43"
+  },
+  {
+    "title": "365. Water and Jug Problem",
+    "url": "https://leetcode.com/problems/water-and-jug-problem/submissions/2208952619/",
+    "row": "Yesterday\n365. Water and Jug Problem\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean canMeasureWater(int x,int y,int target) {\n  if((long)x+y<target)return false;\n  while(y!=0){int r=x%y;x=y;y=r;}\n  return target%x==0;\n }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:42"
+  },
+  {
+    "title": "357. Count Numbers with Unique Digits",
+    "url": "https://leetcode.com/problems/count-numbers-with-unique-digits/submissions/2208952509/",
+    "row": "Yesterday\n357. Count Numbers with Unique Digits\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int countNumbersWithUniqueDigits(int n) {\n  if(n==0)return 1;\n  int total=10,ways=9;\n  for(int digits=2;digits<=n && digits<=10;digits++){\n   ways*=11-digits;total+=ways;\n  }\n  return total;\n }\n}",
+    "verdict": "9 / 9 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:42"
+  },
+  {
+    "title": "355. Design Twitter",
+    "url": "https://leetcode.com/problems/design-twitter/submissions/2208952373/",
+    "row": "Yesterday\n355. Design Twitter\nMed.\nAccepted\n1",
+    "code": "class Twitter {\n private static class User {\n  int[] ids=new int[10];\n  long[] times=new long[10];\n  int count,next;\n  BitSet follows=new BitSet(501);\n }\n private final User[] users=new User[501];\n private long clock;\n public Twitter() {}\n private User user(int id){if(users[id]==null) users[id]=new User();return users[id];}\n public void postTweet(int userId,int tweetId){\n  User u=user(userId);u.ids[u.next]=tweetId;u.times[u.next]=++clock;\n  u.next=(u.next+1)%10;u.count=Math.min(10,u.count+1);\n }\n public List<Integer> getNewsFeed(int userId){\n  User u=users[userId];\n  List<Integer> result=new ArrayList<>(10);\n  if(u==null)return result;\n  PriorityQueue<long[]> heap=new PriorityQueue<>((a,b)->Long.compare(a[0],b[0]));\n  collect(u,heap);\n  for(int id=u.follows.nextSetBit(0);id>=0;id=u.follows.nextSetBit(id+1)){\n   if(users[id]!=null)collect(users[id],heap);\n  }\n  while(!heap.isEmpty())result.add((int)heap.poll()[1]);\n  Collections.reverse(result);return result;\n }\n private void collect(User u,PriorityQueue<long[]> heap){\n  for(int offset=1;offset<=u.count;offset++){\n   int index=(u.next-offset+10)%10;\n   if(heap.size()==10 && u.times[index]<=heap.peek()[0])break;\n   if(heap.size()==10)heap.poll();\n   heap.offer(new long[]{u.times[index],u.ids[index]});\n  }\n }\n public void follow(int followerId,int followeeId){\n  if(followerId!=followeeId)user(followerId).follows.set(followeeId);\n }\n public void unfollow(int followerId,int followeeId){\n  if(users[followerId]!=null)users[followerId].follows.clear(followeeId);\n }\n}",
+    "verdict": "22 / 22 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:41"
+  },
+  {
+    "title": "347. Top K Frequent Elements",
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/submissions/2208952269/",
+    "row": "Yesterday\n347. Top K Frequent Elements\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int[] topKFrequent(int[] nums, int k) {\n  Map<Integer,Integer> counts=new HashMap<>();\n  for(int x:nums) counts.put(x,counts.getOrDefault(x,0)+1);\n  int size=counts.size(), p=0;\n  int[] values=new int[size], freq=new int[size];\n  for(Map.Entry<Integer,Integer> e:counts.entrySet()){\n   values[p]=e.getKey(); freq[p++]=e.getValue();\n  }\n  int lo=0,hi=size-1,target=k-1;\n  java.util.Random random=new java.util.Random();\n  while(lo<hi){\n   int pivot=freq[lo+random.nextInt(hi-lo+1)],lt=lo,i=lo,gt=hi;\n   while(i<=gt){\n    if(freq[i]>pivot){swap(values,i,lt);swap(freq,i++,lt++);}\n    else if(freq[i]<pivot){swap(values,i,gt);swap(freq,i,gt--);}\n    else i++;\n   }\n   if(target<lt) hi=lt-1;\n   else if(target>gt) lo=gt+1;\n   else break;\n  }\n  return Arrays.copyOf(values,k);\n }\n private void swap(int[] a,int i,int j){int t=a[i];a[i]=a[j];a[j]=t;}\n}",
+    "verdict": "26 / 26 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:40"
+  },
+  {
+    "title": "343. Integer Break",
+    "url": "https://leetcode.com/problems/integer-break/submissions/2208952162/",
+    "row": "Yesterday\n343. Integer Break\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int integerBreak(int n) {\n  if(n<=3) return n-1;\n  int product=1;\n  while(n>4){ product*=3; n-=3; }\n  return product*n;\n }\n}",
+    "verdict": "50 / 50 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:40"
+  },
+  {
+    "title": "691. Stickers to Spell Word",
+    "url": "https://leetcode.com/problems/stickers-to-spell-word/submissions/2208952091/",
+    "row": "Yesterday\n691. Stickers to Spell Word\nHard\nAccepted\n1",
+    "code": "import java.util.*;class Solution{public int minStickers(String[] stickers,String target){int n=target.length(),F=1<<n,k=stickers.length;int[][] c=new int[k][26];for(int i=0;i<k;i++)for(char ch:stickers[i].toCharArray())c[i][ch-'a']++;int[] t=new int[n];for(int i=0;i<n;i++)t[i]=target.charAt(i)-'a';int[] dp=new int[F];Arrays.fill(dp,99);dp[0]=0;int[] u=new int[26];for(int m=0;m<F-1;m++){if(dp[m]>=99)continue;int f=Integer.numberOfTrailingZeros(~m);for(int s=0;s<k;s++){if(c[s][t[f]]==0)continue;System.arraycopy(c[s],0,u,0,26);int nm=m;for(int i=0;i<n;i++)if((nm>>i&1)==0&&u[t[i]]>0){u[t[i]]--;nm|=1<<i;}if(dp[nm]>dp[m]+1)dp[nm]=dp[m]+1;}}return dp[F-1]>=99?-1:dp[F-1];}}",
+    "verdict": "102 / 102 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:39"
+  }
+]

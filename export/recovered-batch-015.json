@@ -1,0 +1,66 @@
+[
+  {
+    "title": "378. Kth Smallest Element in a Sorted Matrix",
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/submissions/2208953470/",
+    "row": "Yesterday\n378. Kth Smallest Element in a Sorted Matrix\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int kthSmallest(int[][] matrix,int k) {\n  int n=matrix.length,lo=matrix[0][0],hi=matrix[n-1][n-1];\n  while(lo<hi){\n   int mid=(int)(lo+((long)hi-lo)/2),count=0,row=n-1,col=0;\n   while(row>=0 && col<n){\n    if(matrix[row][col]<=mid){count+=row+1;col++;}\n    else row--;\n   }\n   if(count<k)lo=mid+1;else hi=mid;\n  }\n  return lo;\n }\n}",
+    "verdict": "87 / 87 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:47"
+  },
+  {
+    "title": "377. Combination Sum IV",
+    "url": "https://leetcode.com/problems/combination-sum-iv/submissions/2208953373/",
+    "row": "Yesterday\n377. Combination Sum IV\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int combinationSum4(int[] nums,int target) {\n  Arrays.sort(nums);\n  int[] dp=new int[target+1];dp[0]=1;\n  for(int sum=1;sum<=target;sum++){\n   long ways=0;\n   for(int x:nums){\n    if(x>sum)break;\n    ways+=dp[sum-x];\n    if(ways>=Integer.MAX_VALUE){ways=Integer.MAX_VALUE;break;}\n   }\n   dp[sum]=(int)ways;\n  }\n  return dp[target];\n }\n}",
+    "verdict": "18 / 18 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:46"
+  },
+  {
+    "title": "710. Random Pick with Blacklist",
+    "url": "https://leetcode.com/problems/random-pick-with-blacklist/submissions/2208953347/",
+    "row": "Yesterday\n710. Random Pick with Blacklist\nHard\nAccepted\n1",
+    "code": "import java.util.*;class Solution{int m;int[] k,v;Random r=new Random();public Solution(int n,int[] b){m=n-b.length;Arrays.sort(b);int c=0;while(c<b.length&&b[c]<m)c++;k=new int[c];v=new int[c];int q=c,x=m;for(int i=0;i<c;i++){k[i]=b[i];while(q<b.length&&b[q]==x){q++;x++;}v[i]=x++;}}public int pick(){int x=r.nextInt(m);int i=Arrays.binarySearch(k,x);return i>=0?v[i]:x;}}",
+    "verdict": "68 / 68 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:46"
+  },
+  {
+    "title": "376. Wiggle Subsequence",
+    "url": "https://leetcode.com/problems/wiggle-subsequence/submissions/2208953262/",
+    "row": "Yesterday\n376. Wiggle Subsequence\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int wiggleMaxLength(int[] nums) {\n  int up=1,down=1;\n  for(int i=1;i<nums.length;i++){\n   if(nums[i]>nums[i-1])up=down+1;\n   else if(nums[i]<nums[i-1])down=up+1;\n  }\n  return Math.max(up,down);\n }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:46"
+  },
+  {
+    "title": "375. Guess Number Higher or Lower II",
+    "url": "https://leetcode.com/problems/guess-number-higher-or-lower-ii/submissions/2208953180/",
+    "row": "Yesterday\n375. Guess Number Higher or Lower II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int getMoneyAmount(int n) {\n  int[][] dp=new int[n+2][n+2];\n  for(int lo=n-1;lo>=1;lo--){\n   for(int hi=lo+1;hi<=n;hi++){\n    int best=Integer.MAX_VALUE;\n    for(int guess=lo;guess<hi && guess<best;guess++)\n     best=Math.min(best,guess+Math.max(dp[lo][guess-1],dp[guess+1][hi]));\n    dp[lo][hi]=best;\n   }\n  }\n  return dp[1][n];\n }\n}",
+    "verdict": "47 / 47 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:45"
+  },
+  {
+    "title": "373. Find K Pairs with Smallest Sums",
+    "url": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/submissions/2208953009/",
+    "row": "Yesterday\n373. Find K Pairs with Smallest Sums\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<List<Integer>> kSmallestPairs(int[] nums1,int[] nums2,int k) {\n  boolean flipped=nums1.length>nums2.length;\n  int[] a=flipped?nums2:nums1,b=flipped?nums1:nums2;\n  PriorityQueue<int[]> heap=new PriorityQueue<>((x,y)->Long.compare((long)a[x[0]]+b[x[1]],(long)a[y[0]]+b[y[1]]));\n  for(int i=0;i<Math.min(k,a.length);i++)heap.offer(new int[]{i,0});\n  List<List<Integer>> result=new ArrayList<>(k);\n  while(result.size()<k && !heap.isEmpty()){\n   int[] pair=heap.poll();int x=a[pair[0]],y=b[pair[1]];\n   result.add(flipped?Arrays.asList(y,x):Arrays.asList(x,y));\n   if(++pair[1]<b.length)heap.offer(pair);\n  }\n  return result;\n }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:44"
+  },
+  {
+    "title": "372. Super Pow",
+    "url": "https://leetcode.com/problems/super-pow/submissions/2208952899/",
+    "row": "Yesterday\n372. Super Pow\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int superPow(int a,int[] b) {\n  a%=1337;int result=1;\n  for(int digit:b)result=pow(result,10)*pow(a,digit)%1337;\n  return result;\n }\n private int pow(int base,int exponent){\n  int result=1;\n  while(exponent>0){\n   if((exponent&1)!=0)result=result*base%1337;\n   base=base*base%1337;exponent>>=1;\n  }\n  return result;\n }\n}",
+    "verdict": "58 / 58 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:44"
+  },
+  {
+    "title": "371. Sum of Two Integers",
+    "url": "https://leetcode.com/problems/sum-of-two-integers/submissions/2208952811/",
+    "row": "Yesterday\n371. Sum of Two Integers\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int getSum(int a,int b) {\n  while(b!=0){int carry=(a&b)<<1;a^=b;b=carry;}\n  return a;\n }\n}",
+    "verdict": "31 / 31 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:43"
+  }
+]

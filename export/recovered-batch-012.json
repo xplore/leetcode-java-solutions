@@ -1,0 +1,66 @@
+[
+  {
+    "title": "423. Reconstruct Original Digits from English",
+    "url": "https://leetcode.com/problems/reconstruct-original-digits-from-english/submissions/2208955846/",
+    "row": "18 hours ago\n423. Reconstruct Original Digits from English\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String originalDigits(String s) {\n  int[] letters=new int[26],digits=new int[10];\n  for(int i=0;i<s.length();i++)letters[s.charAt(i)-'a']++;\n  digits[0]=letters['z'-'a'];digits[2]=letters['w'-'a'];\n  digits[4]=letters['u'-'a'];digits[6]=letters['x'-'a'];\n  digits[8]=letters['g'-'a'];\n  digits[3]=letters['h'-'a']-digits[8];\n  digits[5]=letters['f'-'a']-digits[4];\n  digits[7]=letters['s'-'a']-digits[6];\n  digits[1]=letters['o'-'a']-digits[0]-digits[2]-digits[4];\n  digits[9]=letters['i'-'a']-digits[5]-digits[6]-digits[8];\n  int length=0;for(int count:digits)length+=count;\n  char[] result=new char[length];int index=0;\n  for(int d=0;d<10;d++)for(int c=0;c<digits[d];c++)result[index++]=(char)('0'+d);\n  return new String(result);\n }\n}",
+    "verdict": "24 / 24 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:00"
+  },
+  {
+    "title": "421. Maximum XOR of Two Numbers in an Array",
+    "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/submissions/2208955731/",
+    "row": "Yesterday\n421. Maximum XOR of Two Numbers in an Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findMaximumXOR(int[] nums) {\n  int capacity=1;while(capacity<nums.length*2)capacity<<=1;\n  int[] table=new int[capacity];\n  int mask=capacity-1,best=0;\n  for(int bit=30;bit>=0;bit--){\n   Arrays.fill(table,-1);\n   int candidate=(best<<1)|1;\n   boolean possible=false;\n   for(int value:nums){\n    int prefix=value>>>bit,wanted=prefix^candidate;\n    int slot=hash(wanted)&mask;\n    while(table[slot]!=-1 && table[slot]!=wanted)slot=(slot+1)&mask;\n    if(table[slot]==wanted){possible=true;break;}\n    slot=hash(prefix)&mask;\n    while(table[slot]!=-1 && table[slot]!=prefix)slot=(slot+1)&mask;\n    table[slot]=prefix;\n   }\n   best=(best<<1)|(possible?1:0);\n  }\n  return best;\n }\n private int hash(int x){\n  x^=x>>>16;x*=0x7feb352d;x^=x>>>15;x*=0x846ca68b;return x^(x>>>16);\n }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:59"
+  },
+  {
+    "title": "419. Battleships in a Board",
+    "url": "https://leetcode.com/problems/battleships-in-a-board/submissions/2208955593/",
+    "row": "Yesterday\n419. Battleships in a Board\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int countBattleships(char[][] board) {\n  int count=0;\n  for(int r=0;r<board.length;r++)\n   for(int c=0;c<board[0].length;c++)\n    if(board[r][c]=='X' && (r==0 || board[r-1][c]!='X') && (c==0 || board[r][c-1]!='X'))count++;\n  return count;\n }\n}",
+    "verdict": "27 / 27 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:58"
+  },
+  {
+    "title": "417. Pacific Atlantic Water Flow",
+    "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/submissions/2208955500/",
+    "row": "Yesterday\n417. Pacific Atlantic Water Flow\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<List<Integer>> pacificAtlantic(int[][] heights) {\n  int m=heights.length,n=heights[0].length;\n  byte[] seen=new byte[m*n];int[] queue=new int[m*n];\n  for(int ocean=1;ocean<=2;ocean++){\n   int tail=0;\n   for(int r=0;r<m;r++){\n    int id=r*n+(ocean==1?0:n-1);\n    if((seen[id]&ocean)==0){seen[id]|=ocean;queue[tail++]=id;}\n   }\n   for(int c=0;c<n;c++){\n    int id=(ocean==1?0:m-1)*n+c;\n    if((seen[id]&ocean)==0){seen[id]|=ocean;queue[tail++]=id;}\n   }\n   int[] dr={-1,1,0,0},dc={0,0,-1,1};\n   for(int head=0;head<tail;head++){\n    int id=queue[head],r=id/n,c=id%n;\n    for(int d=0;d<4;d++){\n     int nr=r+dr[d],nc=c+dc[d];\n     if(nr<0 || nr>=m || nc<0 || nc>=n)continue;\n     int next=nr*n+nc;\n     if((seen[next]&ocean)==0 && heights[nr][nc]>=heights[r][c]){\n      seen[next]|=ocean;queue[tail++]=next;\n     }\n    }\n   }\n  }\n  List<List<Integer>> result=new ArrayList<>();\n  for(int id=0;id<m*n;id++)if(seen[id]==3)result.add(Arrays.asList(id/n,id%n));\n  return result;\n }\n}",
+    "verdict": "114 / 114 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:58"
+  },
+  {
+    "title": "416. Partition Equal Subset Sum",
+    "url": "https://leetcode.com/problems/partition-equal-subset-sum/submissions/2208955378/",
+    "row": "Yesterday\n416. Partition Equal Subset Sum\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean canPartition(int[] nums) {\n  int sum=0;for(int x:nums)sum+=x;\n  if((sum&1)!=0)return false;\n  int target=sum/2;\n  long[] reachable=new long[(target>>>6)+1];reachable[0]=1;\n  for(int x:nums){\n   if(x>target)return false;\n   int words=x>>>6,bits=x&63;\n   for(int j=reachable.length-1;j>=words;j--){\n    long shifted=reachable[j-words]<<bits;\n    if(bits!=0 && j>words)shifted|=reachable[j-words-1]>>>(64-bits);\n    reachable[j]|=shifted;\n   }\n   if((reachable[target>>>6]&(1L<<(target&63)))!=0)return true;\n  }\n  return false;\n }\n}",
+    "verdict": "150 / 150 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:57"
+  },
+  {
+    "title": "413. Arithmetic Slices",
+    "url": "https://leetcode.com/problems/arithmetic-slices/submissions/2208955290/",
+    "row": "Yesterday\n413. Arithmetic Slices\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int numberOfArithmeticSlices(int[] nums) {\n  int ending=0,total=0;\n  for(int i=2;i<nums.length;i++){\n   if(nums[i]-nums[i-1]==nums[i-1]-nums[i-2])ending++;\n   else ending=0;\n   total+=ending;\n  }\n  return total;\n }\n}",
+    "verdict": "16 / 16 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:57"
+  },
+  {
+    "title": "406. Queue Reconstruction by Height",
+    "url": "https://leetcode.com/problems/queue-reconstruction-by-height/submissions/2208955208/",
+    "row": "Yesterday\n406. Queue Reconstruction by Height\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int[][] reconstructQueue(int[][] people) {\n  Arrays.sort(people,(a,b)->a[0]==b[0]?Integer.compare(b[1],a[1]):Integer.compare(a[0],b[0]));\n  int n=people.length;int[] tree=new int[n+1];\n  for(int i=1;i<=n;i++)tree[i]=i&-i;\n  int[][] answer=new int[n][];\n  for(int[] person:people){\n   int rank=person[1]+1,index=0;\n   for(int bit=Integer.highestOneBit(n);bit!=0;bit>>=1){\n    int next=index+bit;\n    if(next<=n && tree[next]<rank){index=next;rank-=tree[next];}\n   }\n   answer[index]=person;\n   for(int i=index+1;i<=n;i+=i&-i)tree[i]--;\n  }\n  return answer;\n }\n}",
+    "verdict": "36 / 36 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:56"
+  },
+  {
+    "title": "402. Remove K Digits",
+    "url": "https://leetcode.com/problems/remove-k-digits/submissions/2208955102/",
+    "row": "Yesterday\n402. Remove K Digits\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String removeKdigits(String num,int k) {\n  if(k==num.length())return \"0\";\n  char[] stack=new char[num.length()];int size=0;\n  for(int i=0;i<num.length();i++){\n   char c=num.charAt(i);\n   while(size>0 && k>0 && stack[size-1]>c){size--;k--;}\n   stack[size++]=c;\n  }\n  size-=k;\n  int start=0;while(start<size && stack[start]=='0')start++;\n  return start==size?\"0\":new String(stack,start,size-start);\n }\n}",
+    "verdict": "44 / 44 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:55"
+  }
+]

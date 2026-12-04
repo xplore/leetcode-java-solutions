@@ -1,0 +1,66 @@
+[
+  {
+    "title": "400. Nth Digit",
+    "url": "https://leetcode.com/problems/nth-digit/submissions/2208955017/",
+    "row": "Yesterday\n400. Nth Digit\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findNthDigit(int n) {\n  long remaining=n,start=1,count=9;\n  int digits=1;\n  while(remaining>count*digits){\n   remaining-=count*digits;count*=10;start*=10;digits++;\n  }\n  long number=start+(remaining-1)/digits;\n  int shifts=digits-1-(int)((remaining-1)%digits);\n  while(shifts-->0)number/=10;\n  return (int)(number%10);\n }\n}",
+    "verdict": "72 / 72 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:55"
+  },
+  {
+    "title": "399. Evaluate Division",
+    "url": "https://leetcode.com/problems/evaluate-division/submissions/2208954917/",
+    "row": "Yesterday\n399. Evaluate Division\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private int[] parent,size;\n private double[] weight;\n private int find(int x){\n  if(parent[x]!=x){\n   int old=parent[x];parent[x]=find(old);weight[x]*=weight[old];\n  }\n  return parent[x];\n }\n public double[] calcEquation(List<List<String>> equations,double[] values,List<List<String>> queries){\n  Map<String,Integer> ids=new HashMap<>();\n  for(List<String> pair:equations)for(String name:pair)\n   if(!ids.containsKey(name))ids.put(name,ids.size());\n  int n=ids.size();parent=new int[n];size=new int[n];weight=new double[n];\n  for(int i=0;i<n;i++){parent[i]=i;size[i]=1;weight[i]=1;}\n  for(int i=0;i<values.length;i++){\n   int a=ids.get(equations.get(i).get(0)),b=ids.get(equations.get(i).get(1));\n   int ra=find(a),rb=find(b);\n   if(ra==rb)continue;\n   double ratio=values[i]*weight[b]/weight[a];\n   if(size[ra]<size[rb]){parent[ra]=rb;weight[ra]=ratio;size[rb]+=size[ra];}\n   else{parent[rb]=ra;weight[rb]=1/ratio;size[ra]+=size[rb];}\n  }\n  double[] answer=new double[queries.size()];\n  for(int i=0;i<answer.length;i++){\n   Integer a=ids.get(queries.get(i).get(0)),b=ids.get(queries.get(i).get(1));\n   answer[i]=a==null || b==null || find(a)!=find(b)?-1:weight[a]/weight[b];\n  }\n  return answer;\n }\n}",
+    "verdict": "29 / 29 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:54"
+  },
+  {
+    "title": "398. Random Pick Index",
+    "url": "https://leetcode.com/problems/random-pick-index/submissions/2208954784/",
+    "row": "Yesterday\n398. Random Pick Index\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private final int[] nums;\n private final java.util.Random random=new java.util.Random();\n public Solution(int[] nums){this.nums=nums;}\n public int pick(int target){\n  int selected=-1,count=0;\n  for(int i=0;i<nums.length;i++)\n   if(nums[i]==target && random.nextInt(++count)==0)selected=i;\n  return selected;\n }\n}",
+    "verdict": "17 / 17 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:54"
+  },
+  {
+    "title": "397. Integer Replacement",
+    "url": "https://leetcode.com/problems/integer-replacement/submissions/2208954694/",
+    "row": "Yesterday\n397. Integer Replacement\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int integerReplacement(int n) {\n  long value=n;int steps=0;\n  while(value!=1){\n   if((value&1)==0)value>>=1;\n   else if(value==3 || (value&3)==1)value--;\n   else value++;\n   steps++;\n  }\n  return steps;\n }\n}",
+    "verdict": "47 / 47 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:53"
+  },
+  {
+    "title": "396. Rotate Function",
+    "url": "https://leetcode.com/problems/rotate-function/submissions/2208954613/",
+    "row": "Yesterday\n396. Rotate Function\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int maxRotateFunction(int[] nums) {\n  long sum=0,score=0;\n  for(int i=0;i<nums.length;i++){sum+=nums[i];score+=(long)i*nums[i];}\n  long best=score;\n  for(int i=nums.length-1;i>0;i--){\n   score+=sum-(long)nums.length*nums[i];\n   best=Math.max(best,score);\n  }\n  return (int)best;\n }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:53"
+  },
+  {
+    "title": "395. Longest Substring with At Least K Repeating Characters",
+    "url": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/submissions/2208954518/",
+    "row": "Yesterday\n395. Longest Substring with At Least K Repeating Characters\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int longestSubstring(String s,int k) {\n  if(k<=1)return s.length();\n  int[] counts=new int[26];\n  for(int i=0;i<s.length();i++)counts[s.charAt(i)-'a']++;\n  int limit=0;for(int count:counts)if(count>=k)limit++;\n  int best=0;\n  for(int target=1;target<=limit;target++){\n   Arrays.fill(counts,0);\n   int left=0,unique=0,qualified=0;\n   for(int right=0;right<s.length();right++){\n    int c=s.charAt(right)-'a';\n    if(counts[c]++==0)unique++;\n    if(counts[c]==k)qualified++;\n    while(unique>target){\n     c=s.charAt(left++)-'a';\n     if(counts[c]==k)qualified--;\n     if(--counts[c]==0)unique--;\n    }\n    if(unique==qualified)best=Math.max(best,right-left+1);\n   }\n  }\n  return best;\n }\n}",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:52"
+  },
+  {
+    "title": "394. Decode String",
+    "url": "https://leetcode.com/problems/decode-string/submissions/2208954378/",
+    "row": "Yesterday\n394. Decode String\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String decodeString(String s) {\n  int[] starts=new int[s.length()],repeats=new int[s.length()];\n  int depth=0,number=0;\n  StringBuilder output=new StringBuilder();\n  for(int i=0;i<s.length();i++){\n   char c=s.charAt(i);\n   if(c>='0' && c<='9')number=number*10+c-'0';\n   else if(c=='['){starts[depth]=output.length();repeats[depth++]=number;number=0;}\n   else if(c==']'){\n    int start=starts[--depth],length=output.length()-start,count=repeats[depth];\n    output.ensureCapacity(output.length()+length*(count-1));\n    for(int r=1;r<count;r++)for(int j=0;j<length;j++)output.append(output.charAt(start+j));\n   }else output.append(c);\n  }\n  return output.toString();\n }\n}",
+    "verdict": "36 / 36 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:51"
+  },
+  {
+    "title": "393. UTF-8 Validation",
+    "url": "https://leetcode.com/problems/utf-8-validation/submissions/2208954285/",
+    "row": "Yesterday\n393. UTF-8 Validation\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean validUtf8(int[] data) {\n  int remaining=0;\n  for(int b:data){\n   if(remaining>0){\n    if((b&192)!=128)return false;\n    remaining--;\n   }else if((b&128)==0)continue;\n   else if((b&224)==192)remaining=1;\n   else if((b&240)==224)remaining=2;\n   else if((b&248)==240)remaining=3;\n   else return false;\n  }\n  return remaining==0;\n }\n}",
+    "verdict": "54 / 54 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:51"
+  }
+]

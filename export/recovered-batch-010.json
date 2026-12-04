@@ -1,0 +1,66 @@
+[
+  {
+    "title": "451. Sort Characters By Frequency",
+    "url": "https://leetcode.com/problems/sort-characters-by-frequency/submissions/2208958015/",
+    "row": "17 hours ago\n451. Sort Characters By Frequency\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String frequencySort(String s) {\n  int[] frequencies=new int[128];\n  for(int c=0;c<128;c++)frequencies[c]=c;\n  for(int i=0;i<s.length();i++)frequencies[s.charAt(i)]+=128;\n  Arrays.sort(frequencies);\n  char[] result=new char[s.length()];int position=0;\n  for(int i=127;i>=0;i--){\n   int entry=frequencies[i],count=entry>>>7;\n   Arrays.fill(result,position,position+count,(char)(entry&127));\n   position+=count;\n  }\n  return new String(result);\n }\n}",
+    "verdict": "33 / 33 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:10"
+  },
+  {
+    "title": "450. Delete Node in a BST",
+    "url": "https://leetcode.com/problems/delete-node-in-a-bst/submissions/2208957821/",
+    "row": "17 hours ago\n450. Delete Node in a BST\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public TreeNode deleteNode(TreeNode root,int key) {\n  TreeNode parent=null,node=root;\n  while(node!=null && node.val!=key){\n   parent=node;node=key<node.val?node.left:node.right;\n  }\n  if(node==null)return root;\n  if(node.left!=null && node.right!=null){\n   TreeNode successorParent=node,successor=node.right;\n   while(successor.left!=null){successorParent=successor;successor=successor.left;}\n   node.val=successor.val;parent=successorParent;node=successor;\n  }\n  TreeNode replacement=node.left!=null?node.left:node.right;\n  if(parent==null)return replacement;\n  if(parent.left==node)parent.left=replacement;else parent.right=replacement;\n  return root;\n }\n}",
+    "verdict": "95 / 95 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:09"
+  },
+  {
+    "title": "449. Serialize and Deserialize BST",
+    "url": "https://leetcode.com/problems/serialize-and-deserialize-bst/submissions/2208957690/",
+    "row": "17 hours ago\n449. Serialize and Deserialize BST\nMed.\nAccepted\n1",
+    "code": "public class Codec {\n public String serialize(TreeNode root) {\n  if(root==null)return \"\";\n  StringBuilder output=new StringBuilder();\n  Deque<TreeNode> stack=new ArrayDeque<>();stack.push(root);\n  while(!stack.isEmpty()){\n   TreeNode node=stack.pop();output.append((char)(node.val+1));\n   if(node.right!=null)stack.push(node.right);\n   if(node.left!=null)stack.push(node.left);\n  }\n  return output.toString();\n }\n public TreeNode deserialize(String data) {\n  if(data.isEmpty())return null;\n  TreeNode root=new TreeNode(data.charAt(0)-1);\n  Deque<TreeNode> stack=new ArrayDeque<>();stack.push(root);\n  for(int i=1;i<data.length();i++){\n   TreeNode node=new TreeNode(data.charAt(i)-1);\n   if(node.val<stack.peek().val)stack.peek().left=node;\n   else{\n    TreeNode parent=stack.pop();\n    while(!stack.isEmpty() && node.val>stack.peek().val)parent=stack.pop();\n    parent.right=node;\n   }\n   stack.push(node);\n  }\n  return root;\n }\n}",
+    "verdict": "62 / 62 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:09"
+  },
+  {
+    "title": "447. Number of Boomerangs",
+    "url": "https://leetcode.com/problems/number-of-boomerangs/submissions/2208957498/",
+    "row": "17 hours ago\n447. Number of Boomerangs\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int numberOfBoomerangs(int[][] points) {\n  int total=0;\n  Map<Long,Integer> counts=new HashMap<>();\n  for(int i=0;i<points.length;i++){\n   counts.clear();\n   for(int j=0;j<points.length;j++){\n    if(i==j)continue;\n    long dx=(long)points[i][0]-points[j][0],dy=(long)points[i][1]-points[j][1];\n    long distance=dx*dx+dy*dy;\n    int count=counts.getOrDefault(distance,0);\n    total+=2*count;counts.put(distance,count+1);\n   }\n  }\n  return total;\n }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:08"
+  },
+  {
+    "title": "445. Add Two Numbers II",
+    "url": "https://leetcode.com/problems/add-two-numbers-ii/submissions/2208957389/",
+    "row": "17 hours ago\n445. Add Two Numbers II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public ListNode addTwoNumbers(ListNode l1,ListNode l2) {\n  int n=0,m=0;\n  for(ListNode p=l1;p!=null;p=p.next)n++;\n  for(ListNode p=l2;p!=null;p=p.next)m++;\n  ListNode reversed=null;\n  while(n>0 || m>0){\n   int sum=0;\n   if(n>=m){sum+=l1.val;l1=l1.next;}\n   if(m>=n){sum+=l2.val;l2=l2.next;}\n   if(n>m)n--;else if(m>n)m--;else{n--;m--;}\n   ListNode node=new ListNode(sum);node.next=reversed;reversed=node;\n  }\n  int carry=0;ListNode result=null;\n  while(reversed!=null){\n   ListNode next=reversed.next;\n   int sum=reversed.val+carry;reversed.val=sum%10;carry=sum/10;\n   reversed.next=result;result=reversed;reversed=next;\n  }\n  if(carry!=0){ListNode node=new ListNode(carry);node.next=result;result=node;}\n  return result;\n }\n}",
+    "verdict": "1563 / 1563 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:07"
+  },
+  {
+    "title": "443. String Compression",
+    "url": "https://leetcode.com/problems/string-compression/submissions/2208957284/",
+    "row": "17 hours ago\n443. String Compression\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int compress(char[] chars) {\n  int read=0,write=0;\n  while(read<chars.length){\n   char c=chars[read];int start=read;\n   while(read<chars.length && chars[read]==c)read++;\n   chars[write++]=c;int count=read-start;\n   if(count>1){\n    int digitStart=write;\n    while(count>0){chars[write++]=(char)('0'+count%10);count/=10;}\n    for(int l=digitStart,r=write-1;l<r;l++,r--){\n     char temp=chars[l];chars[l]=chars[r];chars[r]=temp;\n    }\n   }\n  }\n  return write;\n }\n}",
+    "verdict": "78 / 78 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:07"
+  },
+  {
+    "title": "442. Find All Duplicates in an Array",
+    "url": "https://leetcode.com/problems/find-all-duplicates-in-an-array/submissions/2208957168/",
+    "row": "18 hours ago\n442. Find All Duplicates in an Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<Integer> findDuplicates(int[] nums) {\n  List<Integer> result=new ArrayList<>();\n  for(int i=0;i<nums.length;i++){\n   int value=Math.abs(nums[i]),index=value-1;\n   if(nums[index]<0)result.add(value);\n   else nums[index]=-nums[index];\n  }\n  for(int i=0;i<nums.length;i++)nums[i]=Math.abs(nums[i]);\n  return result;\n }\n}",
+    "verdict": "29 / 29 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:06"
+  },
+  {
+    "title": "438. Find All Anagrams in a String",
+    "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/submissions/2208957051/",
+    "row": "18 hours ago\n438. Find All Anagrams in a String\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<Integer> findAnagrams(String s,String p) {\n  List<Integer> result=new ArrayList<>();\n  if(p.length()>s.length())return result;\n  int[] needed=new int[26];\n  for(int i=0;i<p.length();i++)needed[p.charAt(i)-'a']++;\n  int missing=p.length();\n  for(int right=0;right<s.length();right++){\n   if(needed[s.charAt(right)-'a']-->0)missing--;\n   if(right>=p.length() && ++needed[s.charAt(right-p.length())-'a']>0)missing++;\n   if(missing==0)result.add(right-p.length()+1);\n  }\n  return result;\n }\n}",
+    "verdict": "66 / 66 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:05"
+  }
+]

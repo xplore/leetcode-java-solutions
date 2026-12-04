@@ -1,0 +1,66 @@
+[
+  {
+    "title": "640. Solve the Equation",
+    "url": "https://leetcode.com/problems/solve-the-equation/submissions/2208965935/",
+    "row": "17 hours ago\n640. Solve the Equation\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String solveEquation(String equation) {\n  int coefficient=0,constant=0,side=1,sign=1,i=0;\n  while(i<equation.length()){\n   char c=equation.charAt(i);\n   if(c=='='){side=-1;sign=1;i++;continue;}\n   if(c=='+' || c=='-'){sign=c=='+'?1:-1;i++;continue;}\n   int value=0;boolean digits=false;\n   while(i<equation.length() && equation.charAt(i)>='0' && equation.charAt(i)<='9'){\n    value=value*10+equation.charAt(i++)-'0';digits=true;\n   }\n   if(i<equation.length() && equation.charAt(i)=='x'){\n    coefficient+=side*sign*(digits?value:1);i++;\n   }else constant+=side*sign*value;\n  }\n  if(coefficient==0)return constant==0?\"Infinite solutions\":\"No solution\";\n  return \"x=\"+(-constant/coefficient);\n }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:46"
+  },
+  {
+    "title": "638. Shopping Offers",
+    "url": "https://leetcode.com/problems/shopping-offers/submissions/2208965822/",
+    "row": "17 hours ago\n638. Shopping Offers\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int shoppingOffers(List<Integer> price,List<List<Integer>> special,List<Integer> needs) {\n  int n=price.size(),state=0;\n  int[] prices=new int[n];\n  for(int i=0;i<n;i++){prices[i]=price.get(i);state|=needs.get(i)<<(4*i);}\n  List<int[]> offers=new ArrayList<>();\n  for(List<Integer> offer:special){\n   int mask=0,regular=0;boolean fits=true;\n   for(int i=0;i<n;i++){\n    int quantity=offer.get(i);\n    if(quantity>needs.get(i)){fits=false;break;}\n    mask|=quantity<<(4*i);regular+=quantity*prices[i];\n   }\n   if(fits && mask!=0 && offer.get(n)<regular)offers.add(new int[]{mask,offer.get(n)});\n  }\n  return solve(state,prices,offers,new HashMap<>());\n }\n private int solve(int state,int[] prices,List<int[]> offers,Map<Integer,Integer> memo){\n  Integer cached=memo.get(state);if(cached!=null)return cached;\n  int best=0;\n  for(int i=0;i<prices.length;i++)best+=((state>>>(4*i))&15)*prices[i];\n  for(int[] offer:offers){\n   boolean fits=true;\n   for(int i=0;i<prices.length;i++)\n    if(((offer[0]>>>(4*i))&15)>((state>>>(4*i))&15)){fits=false;break;}\n   if(fits)best=Math.min(best,offer[1]+solve(state-offer[0],prices,offers,memo));\n  }\n  memo.put(state,best);return best;\n }\n}",
+    "verdict": "67 / 67 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:46"
+  },
+  {
+    "title": "636. Exclusive Time of Functions",
+    "url": "https://leetcode.com/problems/exclusive-time-of-functions/submissions/2208965605/",
+    "row": "17 hours ago\n636. Exclusive Time of Functions\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int[] exclusiveTime(int n,List<String> logs) {\n  int[] result=new int[n],stack=new int[logs.size()/2];\n  int size=0,previous=0;\n  for(String log:logs){\n   int index=0,id=0,time=0;\n   while(log.charAt(index)!=':')id=id*10+log.charAt(index++)-'0';\n   boolean start=log.charAt(index+1)=='s';\n   index=log.indexOf(':',index+1)+1;\n   while(index<log.length())time=time*10+log.charAt(index++)-'0';\n   if(start){\n    if(size>0)result[stack[size-1]]+=time-previous;\n    stack[size++]=id;previous=time;\n   }else{\n    result[stack[--size]]+=time-previous+1;previous=time+1;\n   }\n  }\n  return result;\n }\n}",
+    "verdict": "121 / 121 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:45"
+  },
+  {
+    "title": "633. Sum of Square Numbers",
+    "url": "https://leetcode.com/problems/sum-of-square-numbers/submissions/2208965444/",
+    "row": "17 hours ago\n633. Sum of Square Numbers\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean judgeSquareSum(int c) {\n  long left=0,right=(long)Math.sqrt(c);\n  while(left<=right){\n   long sum=left*left+right*right;\n   if(sum==c)return true;\n   if(sum<c)left++;else right--;\n  }\n  return false;\n }\n}",
+    "verdict": "127 / 127 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:44"
+  },
+  {
+    "title": "624. Maximum Distance in Arrays",
+    "url": "https://leetcode.com/problems/maximum-distance-in-arrays/submissions/2208965320/",
+    "row": "17 hours ago\n624. Maximum Distance in Arrays\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int maxDistance(List<List<Integer>> arrays) {\n  List<Integer> first=arrays.get(0);\n  int min=first.get(0),max=first.get(first.size()-1),best=0;\n  for(int i=1;i<arrays.size();i++){\n   List<Integer> row=arrays.get(i);\n   int low=row.get(0),high=row.get(row.size()-1);\n   best=Math.max(best,Math.max(high-min,max-low));\n   min=Math.min(min,low);max=Math.max(max,high);\n  }\n  return best;\n }\n}",
+    "verdict": "136 / 136 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:44"
+  },
+  {
+    "title": "622. Design Circular Queue",
+    "url": "https://leetcode.com/problems/design-circular-queue/submissions/2208965182/",
+    "row": "17 hours ago\n622. Design Circular Queue\nMed.\nAccepted\n1",
+    "code": "class MyCircularQueue {\n private final int[] data;\n private int head,size;\n public MyCircularQueue(int k){data=new int[k];}\n public boolean enQueue(int value){\n  if(isFull())return false;\n  data[(head+size)%data.length]=value;size++;return true;\n }\n public boolean deQueue(){\n  if(isEmpty())return false;\n  head=(head+1)%data.length;size--;return true;\n }\n public int Front(){return isEmpty()?-1:data[head];}\n public int Rear(){return isEmpty()?-1:data[(head+size-1)%data.length];}\n public boolean isEmpty(){return size==0;}\n public boolean isFull(){return size==data.length;}\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:43"
+  },
+  {
+    "title": "621. Task Scheduler",
+    "url": "https://leetcode.com/problems/task-scheduler/submissions/2208965045/",
+    "row": "17 hours ago\n621. Task Scheduler\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int leastInterval(char[] tasks,int n) {\n  int[] frequencies=new int[26];int maximum=0,ties=0;\n  for(char task:tasks)maximum=Math.max(maximum,++frequencies[task-'A']);\n  for(int count:frequencies)if(count==maximum)ties++;\n  return Math.max(tasks.length,(maximum-1)*(n+1)+ties);\n }\n}",
+    "verdict": "73 / 73 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:43"
+  },
+  {
+    "title": "611. Valid Triangle Number",
+    "url": "https://leetcode.com/problems/valid-triangle-number/submissions/2208964926/",
+    "row": "17 hours ago\n611. Valid Triangle Number\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int triangleNumber(int[] nums) {\n  Arrays.sort(nums);int total=0;\n  for(int largest=nums.length-1;largest>=2;largest--){\n   int left=0,right=largest-1;\n   while(left<right){\n    if(nums[left]+nums[right]>nums[largest]){total+=right-left;right--;}\n    else left++;\n   }\n  }\n  return total;\n }\n}",
+    "verdict": "241 / 241 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:42"
+  }
+]

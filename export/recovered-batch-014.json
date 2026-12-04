@@ -1,0 +1,66 @@
+[
+  {
+    "title": "390. Elimination Game",
+    "url": "https://leetcode.com/problems/elimination-game/submissions/2208954201/",
+    "row": "Yesterday\n390. Elimination Game\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int lastRemaining(int n) {\n  int first=1,step=1;boolean left=true;\n  while(n>1){\n   if(left || (n&1)!=0)first+=step;\n   n>>=1;step<<=1;left=!left;\n  }\n  return first;\n }\n}",
+    "verdict": "3377 / 3377 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:50"
+  },
+  {
+    "title": "388. Longest Absolute File Path",
+    "url": "https://leetcode.com/problems/longest-absolute-file-path/submissions/2208954110/",
+    "row": "Yesterday\n388. Longest Absolute File Path\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int lengthLongestPath(String input) {\n  int[] lengths=new int[16];\n  int i=0,best=0,n=input.length();\n  while(i<n){\n   int depth=0;\n   while(i<n && input.charAt(i)=='\\t'){depth++;i++;}\n   int start=i;boolean file=false;\n   while(i<n && input.charAt(i)!='\\n'){if(input.charAt(i)=='.')file=true;i++;}\n   if(depth+1>=lengths.length)lengths=Arrays.copyOf(lengths,Math.max(lengths.length*2,depth+2));\n   int total=lengths[depth]+i-start;\n   if(file)best=Math.max(best,total);\n   else lengths[depth+1]=total+1;\n   i++;\n  }\n  return best;\n }\n}",
+    "verdict": "26 / 26 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:50"
+  },
+  {
+    "title": "715. Range Module",
+    "url": "https://leetcode.com/problems/range-module/submissions/2208954087/",
+    "row": "Yesterday\n715. Range Module\nHard\nAccepted\n1",
+    "code": "import java.util.*;class RangeModule{int[] L=new int[1<<15],R=new int[1<<15];int sz;int f(int[] A,int x){int lo=0,hi=sz;while(lo<hi){int m=(lo+hi)>>>1;if(A[m]>=x)hi=m;else lo=m+1;}return lo;}void rep(int i,int j,int a,int b,int c,int d){int p=a<b?1:0,q=c<d?1:0,t=p+q;System.arraycopy(L,j,L,i+t,sz-j);System.arraycopy(R,j,R,i+t,sz-j);if(p>0){L[i]=a;R[i]=b;}if(q>0){L[i+p]=c;R[i+p]=d;}sz+=t-(j-i);}public RangeModule(){}public void addRange(int left,int right){int i=f(R,left),j=f(L,right+1);if(i<j){left=Math.min(left,L[i]);right=Math.max(right,R[j-1]);}rep(i,j,left,right,0,0);}public boolean queryRange(int left,int right){int i=f(L,left+1)-1;return i>=0&&R[i]>=right;}public void removeRange(int left,int right){int i=f(R,left+1),j=f(L,right);if(i<j)rep(i,j,L[i],left,right,R[j-1]);}}",
+    "verdict": "56 / 56 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:50"
+  },
+  {
+    "title": "386. Lexicographical Numbers",
+    "url": "https://leetcode.com/problems/lexicographical-numbers/submissions/2208953998/",
+    "row": "Yesterday\n386. Lexicographical Numbers\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<Integer> lexicalOrder(int n) {\n  List<Integer> result=new ArrayList<>(n);\n  int current=1;\n  for(int i=0;i<n;i++){\n   result.add(current);\n   if(current<=n/10)current*=10;\n   else{\n    while(current%10==9 || current>=n)current/=10;\n    current++;\n   }\n  }\n  return result;\n }\n}",
+    "verdict": "27 / 27 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:49"
+  },
+  {
+    "title": "385. Mini Parser",
+    "url": "https://leetcode.com/problems/mini-parser/submissions/2208953901/",
+    "row": "Yesterday\n385. Mini Parser\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public NestedInteger deserialize(String s) {\n  if(s.charAt(0)!='[')return new NestedInteger(Integer.parseInt(s));\n  Deque<NestedInteger> stack=new ArrayDeque<>();\n  NestedInteger root=null;\n  for(int i=0;i<s.length();i++){\n   char c=s.charAt(i);\n   if(c=='['){\n    NestedInteger list=new NestedInteger();\n    if(stack.isEmpty())root=list;else stack.peek().add(list);\n    stack.push(list);\n   }else if(c==']')stack.pop();\n   else if(c!=','){\n    int sign=1,value=0;\n    if(c=='-'){sign=-1;i++;}\n    while(i<s.length() && s.charAt(i)>='0' && s.charAt(i)<='9'){\n     value=value*10+s.charAt(i)-'0';i++;\n    }\n    stack.peek().add(new NestedInteger(sign*value));i--;\n   }\n  }\n  return root;\n }\n}",
+    "verdict": "58 / 58 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:49"
+  },
+  {
+    "title": "384. Shuffle an Array",
+    "url": "https://leetcode.com/problems/shuffle-an-array/submissions/2208953783/",
+    "row": "Yesterday\n384. Shuffle an Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private final int[] original;\n private final java.util.Random random=new java.util.Random();\n public Solution(int[] nums){original=nums.clone();}\n public int[] reset(){return original.clone();}\n public int[] shuffle(){\n  int[] result=original.clone();\n  for(int i=result.length-1;i>0;i--){\n   int j=random.nextInt(i+1),temp=result[i];\n   result[i]=result[j];result[j]=temp;\n  }\n  return result;\n }\n}",
+    "verdict": "8 / 8 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:48"
+  },
+  {
+    "title": "382. Linked List Random Node",
+    "url": "https://leetcode.com/problems/linked-list-random-node/submissions/2208953680/",
+    "row": "Yesterday\n382. Linked List Random Node\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private final ListNode head;\n private final java.util.Random random=new java.util.Random();\n public Solution(ListNode head){this.head=head;}\n public int getRandom(){\n  int chosen=head.val,count=0;\n  for(ListNode node=head;node!=null;node=node.next)\n   if(random.nextInt(++count)==0)chosen=node.val;\n  return chosen;\n }\n}",
+    "verdict": "8 / 8 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:48"
+  },
+  {
+    "title": "380. Insert Delete GetRandom O(1)",
+    "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/submissions/2208953579/",
+    "row": "Yesterday\n380. Insert Delete GetRandom O(1)\nMed.\nAccepted\n1",
+    "code": "class RandomizedSet {\n private final Map<Integer,Integer> positions=new HashMap<>();\n private int[] values=new int[4];\n private int size;\n private final java.util.Random random=new java.util.Random();\n public RandomizedSet() {}\n public boolean insert(int val){\n  if(positions.containsKey(val))return false;\n  if(size==values.length)values=Arrays.copyOf(values,size*2);\n  positions.put(val,size);values[size++]=val;return true;\n }\n public boolean remove(int val){\n  Integer index=positions.remove(val);\n  if(index==null)return false;\n  int last=values[--size];\n  if(index!=size){values[index]=last;positions.put(last,index);}\n  if(values.length>4 && size<=values.length/4)values=Arrays.copyOf(values,values.length/2);\n  return true;\n }\n public int getRandom(){return values[random.nextInt(size)];}\n}",
+    "verdict": "21 / 21 testcases passed",
+    "submitted": "submitted at Dec 03, 2026 23:47"
+  }
+]

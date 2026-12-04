@@ -1,0 +1,397 @@
+[
+  {
+    "title": "784. Letter Case Permutation",
+    "url": "https://leetcode.com/problems/letter-case-permutation/submissions/2209169233/",
+    "code": "class Solution {\n    public List<String> letterCasePermutation(String s) {\n        char[] chars=s.toCharArray();\n        int letters=0;\n        for(char c:chars) if(c>'9') letters++;\n        List<String> result=new ArrayList<>(1<<letters);\n        generate(chars,0,result);\n        return result;\n    }\n    private void generate(char[] chars,int pos,List<String> result) {\n        while(pos<chars.length && chars[pos]<='9') pos++;\n        if(pos==chars.length) { result.add(new String(chars)); return; }\n        generate(chars,pos+1,result);\n        chars[pos]^=32;\n        generate(chars,pos+1,result);\n        chars[pos]^=32;\n    }\n}"
+  },
+  {
+    "row": "10 hours ago\n781. Rabbits in Forest\nMed.\nAccepted\n1",
+    "title": "781. Rabbits in Forest",
+    "url": "https://leetcode.com/problems/rabbits-in-forest/submissions/2209168885/",
+    "code": "class Solution {\n    public int numRabbits(int[] answers) {\n        int[] remaining = new int[1000];\n        int total=0;\n        for(int a:answers) {\n            if(remaining[a]==0) { total+=a+1; remaining[a]=a; }\n            else remaining[a]--;\n        }\n        return total;\n    }\n}"
+  },
+  {
+    "row": "10 hours ago\n779. K-th Symbol in Grammar\nMed.\nAccepted\n1",
+    "title": "779. K-th Symbol in Grammar",
+    "url": "https://leetcode.com/problems/k-th-symbol-in-grammar/submissions/2209168560/",
+    "code": "class Solution { public int kthGrammar(int n, int k) { return Integer.bitCount(k-1) & 1; } }",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:30"
+  },
+  {
+    "row": "10 hours ago\n777. Swap Adjacent in LR String\nMed.\nAccepted\n1",
+    "title": "777. Swap Adjacent in LR String",
+    "url": "https://leetcode.com/problems/swap-adjacent-in-lr-string/submissions/2209168214/",
+    "code": "class Solution {\n    public boolean canTransform(String start, String result) {\n        int n=start.length(),i=0,j=0;\n        while(true) {\n            while(i<n && start.charAt(i)=='X') i++;\n            while(j<n && result.charAt(j)=='X') j++;\n            if(i==n || j==n) return i==n && j==n;\n            char c=start.charAt(i);\n            if(c!=result.charAt(j) || (c=='L' && i<j) || (c=='R' && i>j)) return false;\n            i++; j++;\n        }\n    }\n}",
+    "verdict": "99 / 99 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:30"
+  },
+  {
+    "row": "10 hours ago\n775. Global and Local Inversions\nMed.\nAccepted\n1",
+    "title": "775. Global and Local Inversions",
+    "url": "https://leetcode.com/problems/global-and-local-inversions/submissions/2209167820/",
+    "code": "class Solution {\n    public boolean isIdealPermutation(int[] nums) {\n        for (int i=0;i<nums.length;i++)\n            if (Math.abs(nums[i]-i)>1) return false;\n        return true;\n    }\n}",
+    "verdict": "226 / 226 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:29"
+  },
+  {
+    "row": "10 hours ago\n769. Max Chunks To Make Sorted\nMed.\nAccepted\n1",
+    "title": "769. Max Chunks To Make Sorted",
+    "url": "https://leetcode.com/problems/max-chunks-to-make-sorted/submissions/2209167443/",
+    "code": "class Solution {\n    public int maxChunksToSorted(int[] arr) {\n        int max=0,chunks=0;\n        for(int i=0;i<arr.length;i++) {\n            max=Math.max(max,arr[i]);\n            if(max==i) chunks++;\n        }\n        return chunks;\n    }\n}",
+    "verdict": "53 / 53 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:28"
+  },
+  {
+    "row": "10 hours ago\n767. Reorganize String\nMed.\nAccepted\n1",
+    "title": "767. Reorganize String",
+    "url": "https://leetcode.com/problems/reorganize-string/submissions/2209167013/",
+    "code": "class Solution {\n    public String reorganizeString(String s) {\n        int[] count=new int[26];\n        for (int i=0;i<s.length();i++) count[s.charAt(i)-'a']++;\n        int most=0;\n        for (int i=1;i<26;i++) if(count[i]>count[most]) most=i;\n        if(count[most]>(s.length()+1)/2) return \"\";\n        char[] result=new char[s.length()];\n        int p=0;\n        while(count[most]>0) {\n            result[p]=(char)('a'+most); p+=2; count[most]--;\n        }\n        for(int c=0;c<26;c++) while(count[c]>0) {\n            if(p>=result.length) p=1;\n            result[p]=(char)('a'+c); p+=2; count[c]--;\n        }\n        return new String(result);\n    }\n}",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:28"
+  },
+  {
+    "row": "10 hours ago\n764. Largest Plus Sign\nMed.\nAccepted\n1",
+    "title": "764. Largest Plus Sign",
+    "url": "https://leetcode.com/problems/largest-plus-sign/submissions/2209166313/",
+    "code": "class Solution {\n    public int orderOfLargestPlusSign(int n, int[][] mines) {\n        short[] dp = new short[n*n];\n        java.util.Arrays.fill(dp,(short)n);\n        for (int[] m:mines) dp[m[0]*n+m[1]]=0;\n        for (int r=0;r<n;r++) {\n            int count=0,base=r*n;\n            for (int c=0;c<n;c++) {\n                count=dp[base+c]==0?0:count+1;\n                dp[base+c]=(short)count;\n            }\n            count=0;\n            for (int c=n-1;c>=0;c--) {\n                count=dp[base+c]==0?0:count+1;\n                dp[base+c]=(short)Math.min(dp[base+c],count);\n            }\n        }\n        int best=0;\n        for (int c=0;c<n;c++) {\n            int count=0;\n            for (int r=0;r<n;r++) {\n                int i=r*n+c;\n                count=dp[i]==0?0:count+1;\n                dp[i]=(short)Math.min(dp[i],count);\n            }\n            count=0;\n            for (int r=n-1;r>=0;r--) {\n                int i=r*n+c;\n                count=dp[i]==0?0:count+1;\n                best=Math.max(best,Math.min(dp[i],count));\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "57 / 57 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:26"
+  },
+  {
+    "row": "10 hours ago\n763. Partition Labels\nMed.\nAccepted\n1",
+    "title": "763. Partition Labels",
+    "url": "https://leetcode.com/problems/partition-labels/submissions/2209165908/",
+    "code": "class Solution {\n    public List<Integer> partitionLabels(String s) {\n        int[] last = new int[26];\n        for (int i=0;i<s.length();i++) last[s.charAt(i)-'a']=i;\n        List<Integer> result = new ArrayList<>();\n        int start=0,end=0;\n        for (int i=0;i<s.length();i++) {\n            end=Math.max(end,last[s.charAt(i)-'a']);\n            if (i==end) { result.add(i-start+1); start=i+1; }\n        }\n        return result;\n    }\n}",
+    "verdict": "118 / 118 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:26"
+  },
+  {
+    "row": "10 hours ago\n756. Pyramid Transition Matrix\nMed.\nAccepted\n1",
+    "title": "756. Pyramid Transition Matrix",
+    "url": "https://leetcode.com/problems/pyramid-transition-matrix/submissions/2209165577/",
+    "code": "class Solution {\n    private int[] choices = new int[64];\n    private Set<Integer> failed = new HashSet<>();\n    public boolean pyramidTransition(String bottom, List<String> allowed) {\n        for (String s : allowed)\n            choices[(s.charAt(0)-'A') | ((s.charAt(1)-'A')<<3)] |= 1 << (s.charAt(2)-'A');\n        int row = 0;\n        for (int i=0;i<bottom.length();i++) row |= (bottom.charAt(i)-'A') << (3*i);\n        return solve(row,bottom.length());\n    }\n    private boolean solve(int row,int len) {\n        if (len==1) return true;\n        int key = row | (1 << (3*len));\n        if (failed.contains(key)) return false;\n        if (build(row,len,0,0)) return true;\n        failed.add(key);\n        return false;\n    }\n    private boolean build(int row,int len,int pos,int next) {\n        if (pos==len-1) return solve(next,len-1);\n        int mask=choices[(row >>> (3*pos)) & 63];\n        while (mask!=0) {\n            int bit=mask & -mask;\n            mask-=bit;\n            int color=Integer.numberOfTrailingZeros(bit);\n            if (pos>0 && choices[((next >>> (3*(pos-1))) & 7) | (color<<3)]==0) continue;\n            if (build(row,len,pos+1,next | (color << (3*pos)))) return true;\n        }\n        return false;\n    }\n}",
+    "verdict": "67 / 67 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:25"
+  },
+  {
+    "row": "10 hours ago\n754. Reach a Number\nMed.\nAccepted\n1",
+    "title": "754. Reach a Number",
+    "url": "https://leetcode.com/problems/reach-a-number/submissions/2209164663/",
+    "code": "class Solution {\n    public int reachNumber(int target) {\n        long t = Math.abs((long) target);\n        int moves = (int) Math.ceil((Math.sqrt(8.0 * t + 1) - 1) / 2);\n        long sum = (long) moves * (moves + 1) / 2;\n        while (sum < t || ((sum - t) & 1) != 0) sum += ++moves;\n        return moves;\n    }\n}",
+    "verdict": "73 / 73 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:24"
+  },
+  {
+    "row": "10 hours ago\n752. Open the Lock\nMed.\nAccepted\n1",
+    "title": "752. Open the Lock",
+    "url": "https://leetcode.com/problems/open-the-lock/submissions/2209164039/",
+    "code": "class Solution {\n    public int openLock(String[] deadends, String target) {\n        boolean[] seen = new boolean[10000];\n        for (String dead : deadends) seen[Integer.parseInt(dead)] = true;\n        int goal = Integer.parseInt(target);\n        if (seen[0] || seen[goal]) return -1;\n        int[] queue = new int[10000];\n        int head = 0, tail = 1, steps = 0;\n        seen[0] = true;\n        while (head < tail) {\n            int end = tail;\n            while (head < end) {\n                int state = queue[head++];\n                if (state == goal) return steps;\n                for (int place = 1; place <= 1000; place *= 10) {\n                    int digit = state / place % 10;\n                    int up = state + (digit == 9 ? -9 : 1) * place;\n                    int down = state + (digit == 0 ? 9 : -1) * place;\n                    if (!seen[up]) { seen[up] = true; queue[tail++] = up; }\n                    if (!seen[down]) { seen[down] = true; queue[tail++] = down; }\n                }\n            }\n            steps++;\n        }\n        return -1;\n    }\n}",
+    "verdict": "49 / 49 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:23"
+  },
+  {
+    "row": "10 hours ago\n743. Network Delay Time\nMed.\nAccepted\n1",
+    "title": "743. Network Delay Time",
+    "url": "https://leetcode.com/problems/network-delay-time/submissions/2209162535/",
+    "code": "class Solution {\n public int networkDelayTime(int[][] times,int n,int k) {\n  int[] head=new int[n+1],next=new int[times.length],distance=new int[n+1];\n  Arrays.fill(head,-1);Arrays.fill(distance,Integer.MAX_VALUE);\n  for(int i=0;i<times.length;i++){next[i]=head[times[i][0]];head[times[i][0]]=i;}\n  boolean[] done=new boolean[n+1];distance[k]=0;int answer=0;\n  for(int step=0;step<n;step++){\n   int node=-1;\n   for(int i=1;i<=n;i++)\n    if(!done[i] && (node==-1 || distance[i]<distance[node]))node=i;\n   if(distance[node]==Integer.MAX_VALUE)return -1;\n   done[node]=true;answer=distance[node];\n   for(int edge=head[node];edge!=-1;edge=next[edge]){\n    int target=times[edge][1];\n    distance[target]=Math.min(distance[target],distance[node]+times[edge][2]);\n   }\n  }\n  return answer;\n }\n}",
+    "verdict": "56 / 56 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:20"
+  },
+  {
+    "row": "10 hours ago\n740. Delete and Earn\nMed.\nAccepted\n1",
+    "title": "740. Delete and Earn",
+    "url": "https://leetcode.com/problems/delete-and-earn/submissions/2209162153/",
+    "code": "class Solution {\n public int deleteAndEarn(int[] nums) {\n  int maximum=0;\n  for(int value:nums)maximum=Math.max(maximum,value);\n  int[] points=new int[maximum+1];\n  for(int value:nums)points[value]+=value;\n  int previous=0,beforePrevious=0;\n  for(int value=1;value<=maximum;value++){\n   int best=Math.max(previous,beforePrevious+points[value]);\n   beforePrevious=previous;previous=best;\n  }\n  return previous;\n }\n}",
+    "verdict": "52 / 52 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:19"
+  },
+  {
+    "row": "10 hours ago\n739. Daily Temperatures\nMed.\nAccepted\n1",
+    "title": "739. Daily Temperatures",
+    "url": "https://leetcode.com/problems/daily-temperatures/submissions/2209161598/",
+    "code": "class Solution {\n public int[] dailyTemperatures(int[] temperatures) {\n  int n=temperatures.length,hottest=0;\n  int[] answer=new int[n];\n  for(int i=n-1;i>=0;i--){\n   if(temperatures[i]>=hottest){hottest=temperatures[i];continue;}\n   int next=i+1;\n   while(temperatures[next]<=temperatures[i])next+=answer[next];\n   answer[i]=next-i;\n  }\n  return answer;\n }\n}",
+    "verdict": "48 / 48 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:18"
+  },
+  {
+    "row": "10 hours ago\n738. Monotone Increasing Digits\nMed.\nAccepted\n1",
+    "title": "738. Monotone Increasing Digits",
+    "url": "https://leetcode.com/problems/monotone-increasing-digits/submissions/2209161258/",
+    "code": "class Solution {\n public int monotoneIncreasingDigits(int n) {\n  for(long place=10;place<=n;place*=10)\n   if((n/place)%10>(n/(place/10))%10)n=(int)((n/place)*place-1);\n  return n;\n }\n}",
+    "verdict": "308 / 308 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 07:18"
+  },
+  {
+    "row": "16 hours ago\n729. My Calendar I\nMed.\nAccepted\n1",
+    "title": "729. My Calendar I",
+    "url": "https://leetcode.com/problems/my-calendar-i/submissions/2208971795/",
+    "code": "class MyCalendar {\n private final TreeMap<Integer,Integer> events=new TreeMap<>();\n public MyCalendar() {}\n public boolean book(int startTime,int endTime){\n  Map.Entry<Integer,Integer> before=events.floorEntry(startTime);\n  if(before!=null && before.getValue()>startTime)return false;\n  Integer next=events.ceilingKey(startTime);\n  if(next!=null && next<endTime)return false;\n  events.put(startTime,endTime);return true;\n }\n}",
+    "verdict": "107 / 107 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:12"
+  },
+  {
+    "row": "16 hours ago\n735. Asteroid Collision\nMed.\nAccepted\n1",
+    "title": "735. Asteroid Collision",
+    "url": "https://leetcode.com/problems/asteroid-collision/submissions/2208972032/",
+    "code": "class Solution {\n public int[] asteroidCollision(int[] asteroids) {\n  int size=0;\n  for(int asteroid:asteroids){\n   boolean alive=true;\n   while(alive && asteroid<0 && size>0 && asteroids[size-1]>0){\n    int sum=asteroids[size-1]+asteroid;\n    if(sum<=0)size--;\n    if(sum>=0)alive=false;\n   }\n   if(alive)asteroids[size++]=asteroid;\n  }\n  return Arrays.copyOf(asteroids,size);\n }\n}",
+    "verdict": "276 / 276 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:13"
+  },
+  {
+    "row": "16 hours ago\n731. My Calendar II\nMed.\nAccepted\n1",
+    "title": "731. My Calendar II",
+    "url": "https://leetcode.com/problems/my-calendar-ii/submissions/2208971932/",
+    "code": "class MyCalendarTwo {\n private final TreeMap<Integer,Integer> segments=new TreeMap<>();\n public MyCalendarTwo(){segments.put(0,0);}\n public boolean book(int startTime,int endTime){\n  int atStart=segments.floorEntry(startTime).getValue();\n  if(atStart==2)return false;\n  for(int count:segments.subMap(startTime,false,endTime,false).values())\n   if(count==2)return false;\n  int atEnd=segments.floorEntry(endTime).getValue();\n  segments.put(startTime,atStart);segments.putIfAbsent(endTime,atEnd);\n  for(Map.Entry<Integer,Integer> entry:segments.subMap(startTime,true,endTime,false).entrySet())\n   entry.setValue(entry.getValue()+1);\n  return true;\n }\n}",
+    "verdict": "97 / 97 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:13"
+  },
+  {
+    "row": "16 hours ago\n725. Split Linked List in Parts\nMed.\nAccepted\n1",
+    "title": "725. Split Linked List in Parts",
+    "url": "https://leetcode.com/problems/split-linked-list-in-parts/submissions/2208971593/",
+    "code": "class Solution {\n public ListNode[] splitListToParts(ListNode head,int k) {\n  int length=0;for(ListNode node=head;node!=null;node=node.next)length++;\n  int base=length/k,extra=length%k;\n  ListNode[] parts=new ListNode[k];ListNode current=head;\n  for(int i=0;i<k;i++){\n   parts[i]=current;int size=base+(i<extra?1:0);\n   for(int j=1;j<size;j++)current=current.next;\n   if(current!=null){ListNode next=current.next;current.next=null;current=next;}\n  }\n  return parts;\n }\n}",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:11"
+  },
+  {
+    "row": "16 hours ago\n718. Maximum Length of Repeated Subarray\nMed.\nAccepted\n1",
+    "title": "718. Maximum Length of Repeated Subarray",
+    "url": "https://leetcode.com/problems/maximum-length-of-repeated-subarray/submissions/2208971079/",
+    "code": "class Solution {\n public int findLength(int[] nums1,int[] nums2) {\n  int best=0,n=nums1.length,m=nums2.length;\n  for(int offset=1-m;offset<n;offset++){\n   int i=Math.max(0,offset),j=Math.max(0,-offset),overlap=Math.min(n-i,m-j);\n   if(overlap<=best)continue;\n   int run=0;\n   for(int k=0;k<overlap;k++){\n    run=nums1[i+k]==nums2[j+k]?run+1:0;\n    best=Math.max(best,run);\n   }\n  }\n  return best;\n }\n}",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:09"
+  },
+  {
+    "row": "16 hours ago\n722. Remove Comments\nMed.\nAccepted\n1",
+    "title": "722. Remove Comments",
+    "url": "https://leetcode.com/problems/remove-comments/submissions/2208971477/",
+    "code": "class Solution {\n public List<String> removeComments(String[] source) {\n  List<String> result=new ArrayList<>();\n  StringBuilder line=new StringBuilder();boolean block=false;\n  for(String text:source){\n   for(int i=0;i<text.length();i++){\n    char c=text.charAt(i);\n    if(block){\n     if(c=='*' && i+1<text.length() && text.charAt(i+1)=='/'){block=false;i++;}\n    }else if(c=='/' && i+1<text.length() && text.charAt(i+1)=='/')break;\n    else if(c=='/' && i+1<text.length() && text.charAt(i+1)=='*'){block=true;i++;}\n    else line.append(c);\n   }\n   if(!block && line.length()>0){result.add(line.toString());line.setLength(0);}\n  }\n  return result;\n }\n}",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:11"
+  },
+  {
+    "row": "16 hours ago\n720. Longest Word in Dictionary\nMed.\nAccepted\n1",
+    "title": "720. Longest Word in Dictionary",
+    "url": "https://leetcode.com/problems/longest-word-in-dictionary/submissions/2208971205/",
+    "code": "class Solution {\n public String longestWord(String[] words) {\n  Arrays.sort(words);\n  Set<String> buildable=new HashSet<>();buildable.add(\"\");\n  String best=\"\";\n  for(String word:words)\n   if(buildable.contains(word.substring(0,word.length()-1))){\n    buildable.add(word);\n    if(word.length()>best.length())best=word;\n   }\n  return best;\n }\n}",
+    "verdict": "59 / 59 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:09"
+  },
+  {
+    "row": "16 hours ago\n721. Accounts Merge\nMed.\nAccepted\n1",
+    "title": "721. Accounts Merge",
+    "url": "https://leetcode.com/problems/accounts-merge/submissions/2208971337/",
+    "code": "class Solution {\n public List<List<String>> accountsMerge(List<List<String>> accounts) {\n  int[] parent=new int[accounts.size()];Arrays.fill(parent,-1);\n  Map<String,Integer> owners=new HashMap<>();\n  for(int i=0;i<accounts.size();i++){\n   List<String> account=accounts.get(i);\n   for(int j=1;j<account.size();j++){\n    Integer owner=owners.putIfAbsent(account.get(j),i);\n    if(owner==null)continue;\n    int a=find(parent,i),b=find(parent,owner);\n    if(a==b)continue;\n    if(parent[a]>parent[b]){int temp=a;a=b;b=temp;}\n    parent[a]+=parent[b];parent[b]=a;\n   }\n  }\n  Map<Integer,List<String>> groups=new HashMap<>();\n  for(Map.Entry<String,Integer> entry:owners.entrySet())\n   groups.computeIfAbsent(find(parent,entry.getValue()),key->new ArrayList<>()).add(entry.getKey());\n  List<List<String>> result=new ArrayList<>(groups.size());\n  for(Map.Entry<Integer,List<String>> entry:groups.entrySet()){\n   List<String> emails=entry.getValue();Collections.sort(emails);\n   emails.add(0,accounts.get(entry.getKey()).get(0));result.add(emails);\n  }\n  return result;\n }\n private int find(int[] parent,int x){\n  if(parent[x]<0)return x;\n  return parent[x]=find(parent,parent[x]);\n }\n}",
+    "verdict": "53 / 53 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:10"
+  },
+  {
+    "row": "16 hours ago\n714. Best Time to Buy and Sell Stock with Transaction Fee\nMed.\nAccepted\n1",
+    "title": "714. Best Time to Buy and Sell Stock with Transaction Fee",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/submissions/2208970863/",
+    "code": "class Solution {\n public int maxProfit(int[] prices,int fee) {\n  int cash=0,holding=-prices[0];\n  for(int i=1;i<prices.length;i++){\n   int previousCash=cash;\n   cash=Math.max(cash,holding+prices[i]-fee);\n   holding=Math.max(holding,previousCash-prices[i]);\n  }\n  return cash;\n }\n}",
+    "verdict": "45 / 45 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:08"
+  },
+  {
+    "row": "16 hours ago\n712. Minimum ASCII Delete Sum for Two Strings\nMed.\nAccepted\n1",
+    "title": "712. Minimum ASCII Delete Sum for Two Strings",
+    "url": "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/submissions/2208970610/",
+    "code": "class Solution {\n public int minimumDeleteSum(String s1,String s2) {\n  if(s1.length()<s2.length()){String temp=s1;s1=s2;s2=temp;}\n  int n=s2.length();int[] dp=new int[n+1];\n  for(int j=1;j<=n;j++)dp[j]=dp[j-1]+s2.charAt(j-1);\n  for(int i=0;i<s1.length();i++){\n   int diagonal=dp[0];dp[0]+=s1.charAt(i);\n   for(int j=1;j<=n;j++){\n    int previous=dp[j];\n    dp[j]=s1.charAt(i)==s2.charAt(j-1)?diagonal:\n     Math.min(dp[j]+s1.charAt(i),dp[j-1]+s2.charAt(j-1));\n    diagonal=previous;\n   }\n  }\n  return dp[n];\n }\n}",
+    "verdict": "94 / 94 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:07"
+  },
+  {
+    "row": "16 hours ago\n707. Design Linked List\nMed.\nAccepted\n1",
+    "title": "707. Design Linked List",
+    "url": "https://leetcode.com/problems/design-linked-list/submissions/2208970447/",
+    "code": "class MyLinkedList {\n private static class Node {int value;Node next,prev;Node(int value){this.value=value;}}\n private final Node sentinel=new Node(0);\n private int size;\n public MyLinkedList(){sentinel.next=sentinel;sentinel.prev=sentinel;}\n private Node at(int index){\n  Node node;\n  if(index<size/2){node=sentinel.next;for(int i=0;i<index;i++)node=node.next;}\n  else{node=sentinel;for(int i=size;i>index;i--)node=node.prev;}\n  return node;\n }\n public int get(int index){return index<0 || index>=size?-1:at(index).value;}\n public void addAtHead(int val){addBefore(sentinel.next,val);}\n public void addAtTail(int val){addBefore(sentinel,val);}\n public void addAtIndex(int index,int val){\n  if(index>size)return;\n  addBefore(at(Math.max(0,index)),val);\n }\n private void addBefore(Node next,int value){\n  Node node=new Node(value);node.prev=next.prev;node.next=next;\n  next.prev.next=node;next.prev=node;size++;\n }\n public void deleteAtIndex(int index){\n  if(index<0 || index>=size)return;\n  Node node=at(index);node.prev.next=node.next;node.next.prev=node.prev;size--;\n }\n}",
+    "verdict": "53 / 53 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:06"
+  },
+  {
+    "row": "17 hours ago\n692. Top K Frequent Words\nMed.\nAccepted\n1",
+    "title": "692. Top K Frequent Words",
+    "url": "https://leetcode.com/problems/top-k-frequent-words/submissions/2208969848/",
+    "code": "class Solution {\n public List<String> topKFrequent(String[] words,int k) {\n  Map<String,Integer> counts=new HashMap<>();\n  for(String word:words)counts.merge(word,1,Integer::sum);\n  PriorityQueue<String> heap=new PriorityQueue<>((a,b)->{\n   int comparison=Integer.compare(counts.get(a),counts.get(b));\n   return comparison!=0?comparison:b.compareTo(a);\n  });\n  for(String word:counts.keySet()){\n   heap.offer(word);if(heap.size()>k)heap.poll();\n  }\n  List<String> result=new ArrayList<>(k);\n  while(!heap.isEmpty())result.add(heap.poll());\n  Collections.reverse(result);return result;\n }\n}",
+    "verdict": "113 / 113 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:03"
+  },
+  {
+    "row": "17 hours ago\n695. Max Area of Island\nMed.\nAccepted\n1",
+    "title": "695. Max Area of Island",
+    "url": "https://leetcode.com/problems/max-area-of-island/submissions/2208969988/",
+    "code": "class Solution {\n public int maxAreaOfIsland(int[][] grid) {\n  int m=grid.length,n=grid[0].length,best=0;\n  int[] stack=new int[m*n],dr={-1,1,0,0},dc={0,0,-1,1};\n  for(int r=0;r<m;r++)for(int c=0;c<n;c++){\n   if(grid[r][c]==0)continue;\n   int size=1,area=0;stack[0]=r*n+c;grid[r][c]=0;\n   while(size>0){\n    int id=stack[--size],row=id/n,col=id%n;area++;\n    for(int d=0;d<4;d++){\n     int nr=row+dr[d],nc=col+dc[d];\n     if(nr>=0 && nr<m && nc>=0 && nc<n && grid[nr][nc]==1){\n      grid[nr][nc]=0;stack[size++]=nr*n+nc;\n     }\n    }\n   }\n   best=Math.max(best,area);\n  }\n  return best;\n }\n}",
+    "verdict": "728 / 728 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:04"
+  },
+  {
+    "row": "16 hours ago\n701. Insert into a Binary Search Tree\nMed.\nAccepted\n1",
+    "title": "701. Insert into a Binary Search Tree",
+    "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/submissions/2208970315/",
+    "code": "class Solution {\n public TreeNode insertIntoBST(TreeNode root,int val) {\n  if(root==null)return new TreeNode(val);\n  TreeNode current=root;\n  while(true){\n   if(val<current.val){\n    if(current.left==null){current.left=new TreeNode(val);break;}\n    current=current.left;\n   }else{\n    if(current.right==null){current.right=new TreeNode(val);break;}\n    current=current.right;\n   }\n  }\n  return root;\n }\n}",
+    "verdict": "36 / 36 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:06"
+  },
+  {
+    "row": "17 hours ago\n698. Partition to K Equal Sum Subsets\nMed.\nAccepted\n1",
+    "title": "698. Partition to K Equal Sum Subsets",
+    "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/submissions/2208970214/",
+    "code": "class Solution {\n public boolean canPartitionKSubsets(int[] nums,int k) {\n  int total=0;for(int value:nums)total+=value;\n  if(total%k!=0)return false;\n  Arrays.sort(nums);int target=total/k;\n  if(nums[nums.length-1]>target)return false;\n  return search(nums,0,0,target,new boolean[1<<nums.length]);\n }\n private boolean search(int[] nums,int used,int current,int target,boolean[] failed){\n  if(used==failed.length-1)return true;\n  if(failed[used])return false;\n  int previous=-1;\n  for(int i=nums.length-1;i>=0;i--){\n   int bit=1<<i;\n   if((used&bit)!=0 || nums[i]==previous || current+nums[i]>target)continue;\n   int next=current+nums[i];\n   if(search(nums,used|bit,next==target?0:next,target,failed))return true;\n   previous=nums[i];\n   if(current==0)break;\n  }\n  failed[used]=true;return false;\n }\n}",
+    "verdict": "164 / 164 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:05"
+  },
+  {
+    "row": "17 hours ago\n690. Employee Importance\nMed.\nAccepted\n1",
+    "title": "690. Employee Importance",
+    "url": "https://leetcode.com/problems/employee-importance/submissions/2208969703/",
+    "code": "class Solution {\n public int getImportance(List<Employee> employees,int id) {\n  Employee[] byId=new Employee[2001];\n  for(Employee employee:employees)byId[employee.id]=employee;\n  int[] stack=new int[employees.size()];int size=1,total=0;stack[0]=id;\n  while(size>0){\n   Employee employee=byId[stack[--size]];\n   total+=employee.importance;\n   for(int subordinate:employee.subordinates)stack[size++]=subordinate;\n  }\n  return total;\n }\n}",
+    "verdict": "102 / 102 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:03"
+  },
+  {
+    "row": "17 hours ago\n687. Longest Univalue Path\nMed.\nAccepted\n1",
+    "title": "687. Longest Univalue Path",
+    "url": "https://leetcode.com/problems/longest-univalue-path/submissions/2208969383/",
+    "code": "class Solution {\n private int best;\n public int longestUnivaluePath(TreeNode root){best=0;length(root);return best;}\n private int length(TreeNode node){\n  if(node==null)return 0;\n  int left=length(node.left),right=length(node.right);\n  left=node.left!=null && node.left.val==node.val?left+1:0;\n  right=node.right!=null && node.right.val==node.val?right+1:0;\n  best=Math.max(best,left+right);return Math.max(left,right);\n }\n}",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:01"
+  },
+  {
+    "row": "17 hours ago\n688. Knight Probability in Chessboard\nMed.\nAccepted\n1",
+    "title": "688. Knight Probability in Chessboard",
+    "url": "https://leetcode.com/problems/knight-probability-in-chessboard/submissions/2208969553/",
+    "code": "class Solution {\n public double knightProbability(int n,int k,int row,int column) {\n  double[] previous=new double[n*n],current=new double[n*n];\n  Arrays.fill(previous,1.0);\n  int[] dr={-2,-2,-1,-1,1,1,2,2},dc={-1,1,-2,2,-2,2,-1,1};\n  for(int move=0;move<k;move++){\n   for(int r=0;r<n;r++)for(int c=0;c<n;c++){\n    double probability=0;\n    for(int d=0;d<8;d++){\n     int nr=r+dr[d],nc=c+dc[d];\n     if(nr>=0 && nr<n && nc>=0 && nc<n)probability+=previous[nr*n+nc];\n    }\n    current[r*n+c]=probability/8;\n   }\n   double[] temp=previous;previous=current;current=temp;\n  }\n  return previous[row*n+column];\n }\n}",
+    "verdict": "22 / 22 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:02"
+  },
+  {
+    "row": "17 hours ago\n684. Redundant Connection\nMed.\nAccepted\n1",
+    "title": "684. Redundant Connection",
+    "url": "https://leetcode.com/problems/redundant-connection/submissions/2208969033/",
+    "code": "class Solution {\n public int[] findRedundantConnection(int[][] edges) {\n  int[] parent=new int[edges.length+1];Arrays.fill(parent,-1);\n  for(int[] edge:edges){\n   int a=find(parent,edge[0]),b=find(parent,edge[1]);\n   if(a==b)return edge;\n   if(parent[a]>parent[b]){int temp=a;a=b;b=temp;}\n   parent[a]+=parent[b];parent[b]=a;\n  }\n  return new int[0];\n }\n private int find(int[] parent,int x){\n  int root=x;\n  while(parent[root]>=0)root=parent[root];\n  while(x!=root){int next=parent[x];parent[x]=root;x=next;}\n  return root;\n }\n}",
+    "verdict": "40 / 40 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:00"
+  },
+  {
+    "row": "17 hours ago\n678. Valid Parenthesis String\nMed.\nAccepted\n1",
+    "title": "678. Valid Parenthesis String",
+    "url": "https://leetcode.com/problems/valid-parenthesis-string/submissions/2208968898/",
+    "code": "class Solution {\n public boolean checkValidString(String s) {\n  int minimum=0,maximum=0;\n  for(int i=0;i<s.length();i++){\n   char c=s.charAt(i);\n   if(c=='('){minimum++;maximum++;}\n   else if(c==')'){minimum--;maximum--;}\n   else{minimum--;maximum++;}\n   if(maximum<0)return false;\n   minimum=Math.max(0,minimum);\n  }\n  return minimum==0;\n }\n}",
+    "verdict": "85 / 85 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:59"
+  },
+  {
+    "row": "17 hours ago\n676. Implement Magic Dictionary\nMed.\nAccepted\n1",
+    "title": "676. Implement Magic Dictionary",
+    "url": "https://leetcode.com/problems/implement-magic-dictionary/submissions/2208968532/",
+    "code": "class MagicDictionary {\n private final Map<Integer,List<String>> words=new HashMap<>();\n public MagicDictionary() {}\n public void buildDict(String[] dictionary){\n  words.clear();\n  for(String word:dictionary)words.computeIfAbsent(word.length(),key->new ArrayList<>()).add(word);\n }\n public boolean search(String searchWord){\n  List<String> candidates=words.get(searchWord.length());\n  if(candidates==null)return false;\n  for(String candidate:candidates){\n   int differences=0;\n   for(int i=0;i<searchWord.length() && differences<=1;i++)\n    if(candidate.charAt(i)!=searchWord.charAt(i))differences++;\n   if(differences==1)return true;\n  }\n  return false;\n }\n}",
+    "verdict": "83 / 83 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:58"
+  },
+  {
+    "row": "17 hours ago\n677. Map Sum Pairs\nMed.\nAccepted\n1",
+    "title": "677. Map Sum Pairs",
+    "url": "https://leetcode.com/problems/map-sum-pairs/submissions/2208968672/",
+    "code": "class MapSum {\n private static class Node {\n  char letter;int value,total;Node child,sibling;\n  Node(char letter){this.letter=letter;}\n }\n private final Node root=new Node(' ');\n public MapSum() {}\n public void insert(String key,int val){update(root,key,0,val);}\n private int update(Node node,String key,int index,int value){\n  int delta;\n  if(index==key.length()){delta=value-node.value;node.value=value;}\n  else{\n   char c=key.charAt(index);Node child=node.child;\n   while(child!=null && child.letter!=c)child=child.sibling;\n   if(child==null){child=new Node(c);child.sibling=node.child;node.child=child;}\n   delta=update(child,key,index+1,value);\n  }\n  node.total+=delta;return delta;\n }\n public int sum(String prefix){\n  Node node=root;\n  for(int i=0;i<prefix.length();i++){\n   node=node.child;\n   while(node!=null && node.letter!=prefix.charAt(i))node=node.sibling;\n   if(node==null)return 0;\n  }\n  return node.total;\n }\n}",
+    "verdict": "35 / 35 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:58"
+  },
+  {
+    "row": "17 hours ago\n673. Number of Longest Increasing Subsequence\nMed.\nAccepted\n1",
+    "title": "673. Number of Longest Increasing Subsequence",
+    "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/submissions/2208968401/",
+    "code": "class Solution {\n public int findNumberOfLIS(int[] nums) {\n  int[] sorted=nums.clone();Arrays.sort(sorted);\n  int unique=0;\n  for(int value:sorted)if(unique==0 || sorted[unique-1]!=value)sorted[unique++]=value;\n  int[] lengths=new int[unique+1],counts=new int[unique+1];\n  for(int value:nums){\n   int lo=0,hi=unique;\n   while(lo<hi){int mid=(lo+hi)>>>1;if(sorted[mid]<value)lo=mid+1;else hi=mid;}\n   int rank=lo+1,best=0,ways=0;\n   for(int i=rank-1;i>0;i-=i&-i){\n    if(lengths[i]>best){best=lengths[i];ways=counts[i];}\n    else if(lengths[i]==best)ways+=counts[i];\n   }\n   if(best==0)ways=1;\n   for(int i=rank;i<=unique;i+=i&-i){\n    if(best+1>lengths[i]){lengths[i]=best+1;counts[i]=ways;}\n    else if(best+1==lengths[i])counts[i]+=ways;\n   }\n  }\n  int best=0,ways=0;\n  for(int i=unique;i>0;i-=i&-i){\n   if(lengths[i]>best){best=lengths[i];ways=counts[i];}\n   else if(lengths[i]==best)ways+=counts[i];\n  }\n  return ways;\n }\n}",
+    "verdict": "223 / 223 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:57"
+  },
+  {
+    "row": "17 hours ago\n670. Maximum Swap\nMed.\nAccepted\n1",
+    "title": "670. Maximum Swap",
+    "url": "https://leetcode.com/problems/maximum-swap/submissions/2208968075/",
+    "code": "class Solution {\n public int maximumSwap(int num) {\n  char[] digits=Integer.toString(num).toCharArray();\n  int max=digits.length-1,left=-1,right=-1;\n  for(int i=digits.length-2;i>=0;i--){\n   if(digits[i]>digits[max])max=i;\n   else if(digits[i]<digits[max]){left=i;right=max;}\n  }\n  if(left<0)return num;\n  char temp=digits[left];digits[left]=digits[right];digits[right]=temp;\n  int result=0;for(char digit:digits)result=result*10+digit-'0';\n  return result;\n }\n}",
+    "verdict": "113 / 113 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:56"
+  },
+  {
+    "row": "17 hours ago\n672. Bulb Switcher II\nMed.\nAccepted\n1",
+    "title": "672. Bulb Switcher II",
+    "url": "https://leetcode.com/problems/bulb-switcher-ii/submissions/2208968234/",
+    "code": "class Solution {\n public int flipLights(int n,int presses) {\n  n=Math.min(n,6);long states=0;\n  for(int buttons=0;buttons<16;buttons++){\n   int count=Integer.bitCount(buttons);\n   if(count>presses || ((presses-count)&1)!=0)continue;\n   int state=0;\n   for(int bulb=1;bulb<=n;bulb++){\n    int flipped=buttons&1;\n    if(bulb%2==0)flipped^=(buttons>>>1)&1;\n    else flipped^=(buttons>>>2)&1;\n    if(bulb%3==1)flipped^=(buttons>>>3)&1;\n    state|=flipped<<(bulb-1);\n   }\n   states|=1L<<state;\n  }\n  return Long.bitCount(states);\n }\n}",
+    "verdict": "80 / 80 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:56"
+  },
+  {
+    "row": "17 hours ago\n669. Trim a Binary Search Tree\nMed.\nAccepted\n1",
+    "title": "669. Trim a Binary Search Tree",
+    "url": "https://leetcode.com/problems/trim-a-binary-search-tree/submissions/2208967955/",
+    "code": "class Solution {\n public TreeNode trimBST(TreeNode root,int low,int high) {\n  while(root!=null && (root.val<low || root.val>high))\n   root=root.val<low?root.right:root.left;\n  if(root==null)return null;\n  for(TreeNode node=root;node!=null;node=node.left)\n   while(node.left!=null && node.left.val<low)node.left=node.left.right;\n  for(TreeNode node=root;node!=null;node=node.right)\n   while(node.right!=null && node.right.val>high)node.right=node.right.left;\n  return root;\n }\n}",
+    "verdict": "78 / 78 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:55"
+  },
+  {
+    "row": "17 hours ago\n662. Maximum Width of Binary Tree\nMed.\nAccepted\n1",
+    "title": "662. Maximum Width of Binary Tree",
+    "url": "https://leetcode.com/problems/maximum-width-of-binary-tree/submissions/2208967603/",
+    "code": "class Solution {\n private static class Entry {\n  TreeNode node;long position;\n  Entry(TreeNode node,long position){this.node=node;this.position=position;}\n }\n public int widthOfBinaryTree(TreeNode root) {\n  Deque<Entry> queue=new ArrayDeque<>();queue.offer(new Entry(root,0));\n  long best=1;\n  while(!queue.isEmpty()){\n   int size=queue.size();long base=queue.peek().position,last=0;\n   for(int i=0;i<size;i++){\n    Entry entry=queue.poll();last=entry.position-base;\n    if(entry.node.left!=null)queue.offer(new Entry(entry.node.left,2*last));\n    if(entry.node.right!=null)queue.offer(new Entry(entry.node.right,2*last+1));\n   }\n   best=Math.max(best,last+1);\n  }\n  return (int)best;\n }\n}",
+    "verdict": "117 / 117 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:53"
+  },
+  {
+    "row": "17 hours ago\n659. Split Array into Consecutive Subsequences\nMed.\nAccepted\n1",
+    "title": "659. Split Array into Consecutive Subsequences",
+    "url": "https://leetcode.com/problems/split-array-into-consecutive-subsequences/submissions/2208967486/",
+    "code": "class Solution {\n public boolean isPossible(int[] nums) {\n  int one=0,two=0,longer=0,previous=0,index=0;\n  while(index<nums.length){\n   int value=nums[index],start=index;\n   while(index<nums.length && nums[index]==value)index++;\n   int count=index-start;\n   if(start==0 || value!=previous+1){\n    if(one!=0 || two!=0)return false;\n    one=count;two=0;longer=0;\n   }else{\n    if(count<one+two)return false;\n    int newLonger=two+Math.min(longer,count-one-two);\n    int newOne=Math.max(0,count-one-two-longer);\n    two=one;one=newOne;longer=newLonger;\n   }\n   previous=value;\n  }\n  return one==0 && two==0;\n }\n}",
+    "verdict": "187 / 187 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:53"
+  },
+  {
+    "row": "17 hours ago\n665. Non-decreasing Array\nMed.\nAccepted\n1",
+    "title": "665. Non-decreasing Array",
+    "url": "https://leetcode.com/problems/non-decreasing-array/submissions/2208967710/",
+    "code": "class Solution {\n public boolean checkPossibility(int[] nums) {\n  int previous=nums[0];boolean changed=false;\n  for(int i=1;i<nums.length;i++){\n   if(nums[i]>=previous){previous=nums[i];continue;}\n   if(changed)return false;\n   changed=true;\n   if(i==1 || nums[i]>=nums[i-2])previous=nums[i];\n  }\n  return true;\n }\n}",
+    "verdict": "335 / 335 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:54"
+  },
+  {
+    "row": "17 hours ago\n667. Beautiful Arrangement II\nMed.\nAccepted\n1",
+    "title": "667. Beautiful Arrangement II",
+    "url": "https://leetcode.com/problems/beautiful-arrangement-ii/submissions/2208967839/",
+    "code": "class Solution {\n public int[] constructArray(int n,int k) {\n  int[] result=new int[n];int low=1,high=k+1,index=0;\n  while(low<=high){\n   result[index]=((index&1)==0)?low++:high--;index++;\n  }\n  for(int value=k+2;value<=n;value++)result[index++]=value;\n  return result;\n }\n}",
+    "verdict": "70 / 70 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:54"
+  },
+  {
+    "row": "17 hours ago\n658. Find K Closest Elements\nMed.\nAccepted\n1",
+    "title": "658. Find K Closest Elements",
+    "url": "https://leetcode.com/problems/find-k-closest-elements/submissions/2208967275/",
+    "code": "class Solution {\n public List<Integer> findClosestElements(int[] arr,int k,int x) {\n  int lo=0,hi=arr.length-k;\n  while(lo<hi){\n   int mid=(lo+hi)>>>1;\n   if((long)x-arr[mid]>(long)arr[mid+k]-x)lo=mid+1;else hi=mid;\n  }\n  List<Integer> result=new ArrayList<>(k);\n  for(int i=lo;i<lo+k;i++)result.add(arr[i]);\n  return result;\n }\n}",
+    "verdict": "70 / 70 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:52"
+  },
+  {
+    "row": "17 hours ago\n654. Maximum Binary Tree\nMed.\nAccepted\n1",
+    "title": "654. Maximum Binary Tree",
+    "url": "https://leetcode.com/problems/maximum-binary-tree/submissions/2208967018/",
+    "code": "class Solution {\n public TreeNode constructMaximumBinaryTree(int[] nums) {\n  TreeNode[] stack=new TreeNode[nums.length];int size=0;\n  for(int value:nums){\n   TreeNode node=new TreeNode(value);\n   while(size>0 && stack[size-1].val<value)node.left=stack[--size];\n   if(size>0)stack[size-1].right=node;\n   stack[size++]=node;\n  }\n  return stack[0];\n }\n}",
+    "verdict": "107 / 107 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:51"
+  },
+  {
+    "row": "17 hours ago\n652. Find Duplicate Subtrees\nMed.\nAccepted\n1",
+    "title": "652. Find Duplicate Subtrees",
+    "url": "https://leetcode.com/problems/find-duplicate-subtrees/submissions/2208966882/",
+    "code": "class Solution {\n public List<TreeNode> findDuplicateSubtrees(TreeNode root) {\n  List<TreeNode> result=new ArrayList<>();\n  identify(root,new HashMap<>(),new int[5001],result);return result;\n }\n private int identify(TreeNode node,Map<Long,Integer> ids,int[] counts,List<TreeNode> result){\n  if(node==null)return 0;\n  int left=identify(node.left,ids,counts,result),right=identify(node.right,ids,counts,result);\n  long key=((long)(node.val+200)<<26)|((long)left<<13)|right;\n  Integer id=ids.get(key);\n  if(id==null){id=ids.size()+1;ids.put(key,id);}\n  if(++counts[id]==2)result.add(node);\n  return id;\n }\n}",
+    "verdict": "175 / 175 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:50"
+  },
+  {
+    "row": "17 hours ago\n655. Print Binary Tree\nMed.\nAccepted\n1",
+    "title": "655. Print Binary Tree",
+    "url": "https://leetcode.com/problems/print-binary-tree/submissions/2208967143/",
+    "code": "class Solution {\n public List<List<String>> printTree(TreeNode root) {\n  int rows=height(root),columns=(1<<rows)-1;\n  List<List<String>> result=new ArrayList<>(rows);\n  for(int r=0;r<rows;r++)result.add(new ArrayList<>(Collections.nCopies(columns,\"\")));\n  fill(root,0,0,columns-1,result);return result;\n }\n private int height(TreeNode node){return node==null?0:1+Math.max(height(node.left),height(node.right));}\n private void fill(TreeNode node,int row,int left,int right,List<List<String>> result){\n  if(node==null)return;\n  int mid=(left+right)>>>1;\n  result.get(row).set(mid,Integer.toString(node.val));\n  fill(node.left,row+1,left,mid-1,result);\n  fill(node.right,row+1,mid+1,right,result);\n }\n}",
+    "verdict": "73 / 73 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:51"
+  }
+]

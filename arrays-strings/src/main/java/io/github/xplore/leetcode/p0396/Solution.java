@@ -1,0 +1,17 @@
+package io.github.xplore.leetcode.p0396;
+
+import java.util.*;
+import java.math.*;
+
+public class Solution {
+ public int maxRotateFunction(int[] nums) {
+  long sum=0,score=0;
+  for(int i=0;i<nums.length;i++){sum+=nums[i];score+=(long)i*nums[i];}
+  long best=score;
+  for(int i=nums.length-1;i>0;i--){
+   score+=sum-(long)nums.length*nums[i];
+   best=Math.max(best,score);
+  }
+  return (int)best;
+ }
+}

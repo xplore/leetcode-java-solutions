@@ -1,0 +1,66 @@
+[
+  {
+    "title": "540. Single Element in a Sorted Array",
+    "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/submissions/2208962652/",
+    "row": "17 hours ago\n540. Single Element in a Sorted Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int singleNonDuplicate(int[] nums) {\n  int lo=0,hi=nums.length-1;\n  while(lo<hi){\n   int mid=(lo+hi)>>>1;mid&=~1;\n   if(nums[mid]==nums[mid+1])lo=mid+2;else hi=mid;\n  }\n  return nums[lo];\n }\n}",
+    "verdict": "18 / 18 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:32"
+  },
+  {
+    "title": "539. Minimum Time Difference",
+    "url": "https://leetcode.com/problems/minimum-time-difference/submissions/2208962488/",
+    "row": "17 hours ago\n539. Minimum Time Difference\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findMinDifference(List<String> timePoints) {\n  if(timePoints.size()>1440)return 0;\n  long[] seen=new long[23];\n  for(String time:timePoints){\n   int minute=((time.charAt(0)-'0')*10+time.charAt(1)-'0')*60\n    +(time.charAt(3)-'0')*10+time.charAt(4)-'0';\n   long bit=1L<<(minute&63);\n   if((seen[minute>>>6]&bit)!=0)return 0;\n   seen[minute>>>6]|=bit;\n  }\n  int first=-1,previous=-1,best=1440;\n  for(int minute=0;minute<1440;minute++)\n   if((seen[minute>>>6]&(1L<<(minute&63)))!=0){\n    if(first<0)first=minute;else best=Math.min(best,minute-previous);\n    previous=minute;\n   }\n  return Math.min(best,1440-previous+first);\n }\n}",
+    "verdict": "116 / 116 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:31"
+  },
+  {
+    "title": "538. Convert BST to Greater Tree",
+    "url": "https://leetcode.com/problems/convert-bst-to-greater-tree/submissions/2208962370/",
+    "row": "17 hours ago\n538. Convert BST to Greater Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public TreeNode convertBST(TreeNode root) {\n  TreeNode current=root;int sum=0;\n  while(current!=null){\n   if(current.right==null){\n    sum+=current.val;current.val=sum;current=current.left;\n   }else{\n    TreeNode next=current.right;\n    while(next.left!=null && next.left!=current)next=next.left;\n    if(next.left==null){next.left=current;current=current.right;}\n    else{\n     next.left=null;sum+=current.val;current.val=sum;current=current.left;\n    }\n   }\n  }\n  return root;\n }\n}",
+    "verdict": "215 / 215 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:31"
+  },
+  {
+    "title": "537. Complex Number Multiplication",
+    "url": "https://leetcode.com/problems/complex-number-multiplication/submissions/2208962245/",
+    "row": "17 hours ago\n537. Complex Number Multiplication\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String complexNumberMultiply(String num1,String num2) {\n  int p=num1.indexOf('+'),q=num2.indexOf('+');\n  int a=parse(num1,0,p),b=parse(num1,p+1,num1.length()-1);\n  int c=parse(num2,0,q),d=parse(num2,q+1,num2.length()-1);\n  return (a*c-b*d)+\"+\"+(a*d+b*c)+\"i\";\n }\n private int parse(String s,int start,int end){\n  int sign=1,value=0;\n  if(s.charAt(start)=='-'){sign=-1;start++;}\n  while(start<end)value=value*10+s.charAt(start++)-'0';\n  return sign*value;\n }\n}",
+    "verdict": "56 / 56 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:30"
+  },
+  {
+    "title": "532. K-diff Pairs in an Array",
+    "url": "https://leetcode.com/problems/k-diff-pairs-in-an-array/submissions/2208962135/",
+    "row": "17 hours ago\n532. K-diff Pairs in an Array\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findPairs(int[] nums,int k) {\n  Arrays.sort(nums);int count=0,right=1;\n  for(int left=0;left<nums.length;left++){\n   if(left>0 && nums[left]==nums[left-1])continue;\n   right=Math.max(right,left+1);\n   while(right<nums.length && (long)nums[right]-nums[left]<k)right++;\n   if(right<nums.length && (long)nums[right]-nums[left]==k)count++;\n  }\n  return count;\n }\n}",
+    "verdict": "60 / 60 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:30"
+  },
+  {
+    "title": "529. Minesweeper",
+    "url": "https://leetcode.com/problems/minesweeper/submissions/2208962015/",
+    "row": "17 hours ago\n529. Minesweeper\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public char[][] updateBoard(char[][] board,int[] click) {\n  int m=board.length,n=board[0].length;\n  if(board[click[0]][click[1]]=='M'){board[click[0]][click[1]]='X';return board;}\n  int[] queue=new int[m*n];int head=0,tail=1;\n  queue[0]=click[0]*n+click[1];board[click[0]][click[1]]='B';\n  while(head<tail){\n   int id=queue[head++],row=id/n,col=id%n,mines=0;\n   int r0=Math.max(0,row-1),r1=Math.min(m-1,row+1);\n   int c0=Math.max(0,col-1),c1=Math.min(n-1,col+1);\n   for(int r=r0;r<=r1;r++)for(int c=c0;c<=c1;c++)if(board[r][c]=='M')mines++;\n   if(mines>0){board[row][col]=(char)('0'+mines);continue;}\n   for(int r=r0;r<=r1;r++)for(int c=c0;c<=c1;c++)\n    if(board[r][c]=='E'){board[r][c]='B';queue[tail++]=r*n+c;}\n  }\n  return board;\n }\n}",
+    "verdict": "54 / 54 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:29"
+  },
+  {
+    "title": "528. Random Pick with Weight",
+    "url": "https://leetcode.com/problems/random-pick-with-weight/submissions/2208961879/",
+    "row": "17 hours ago\n528. Random Pick with Weight\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private final int[] prefix;\n private final java.util.Random random=new java.util.Random();\n public Solution(int[] w){\n  prefix=w.clone();\n  for(int i=1;i<prefix.length;i++)prefix[i]+=prefix[i-1];\n }\n public int pickIndex(){\n  int target=random.nextInt(prefix[prefix.length-1])+1,lo=0,hi=prefix.length-1;\n  while(lo<hi){\n   int mid=(lo+hi)>>>1;\n   if(prefix[mid]<target)lo=mid+1;else hi=mid;\n  }\n  return lo;\n }\n}",
+    "verdict": "57 / 57 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:29"
+  },
+  {
+    "title": "526. Beautiful Arrangement",
+    "url": "https://leetcode.com/problems/beautiful-arrangement/submissions/2208961765/",
+    "row": "17 hours ago\n526. Beautiful Arrangement\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int countArrangement(int n) {\n  int[] allowed=new int[n+1];\n  for(int position=1;position<=n;position++)\n   for(int value=1;value<=n;value++)\n    if(position%value==0 || value%position==0)allowed[position]|=1<<(value-1);\n  int[] memo=new int[1<<n];Arrays.fill(memo,-1);memo[0]=1;\n  return count((1<<n)-1,allowed,memo);\n }\n private int count(int available,int[] allowed,int[] memo){\n  if(memo[available]>=0)return memo[available];\n  int choices=available&allowed[Integer.bitCount(available)],total=0;\n  while(choices!=0){\n   int bit=choices&-choices;choices-=bit;\n   total+=count(available^bit,allowed,memo);\n  }\n  return memo[available]=total;\n }\n}",
+    "verdict": "15 / 15 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:28"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "609. Find Duplicate File in System",
+    "url": "https://leetcode.com/problems/find-duplicate-file-in-system/submissions/2208964824/",
+    "row": "17 hours ago\n609. Find Duplicate File in System\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<List<String>> findDuplicate(String[] paths) {\n  Map<String,List<String>> groups=new HashMap<>();\n  for(String line:paths){\n   int space=line.indexOf(' ');String directory=line.substring(0,space);\n   int start=space+1;\n   while(start<line.length()){\n    int open=line.indexOf('(',start),close=line.indexOf(')',open);\n    String content=line.substring(open+1,close);\n    groups.computeIfAbsent(content,key->new ArrayList<>())\n     .add(directory+\"/\"+line.substring(start,open));\n    start=close+2;\n   }\n  }\n  List<List<String>> result=new ArrayList<>();\n  for(List<String> group:groups.values())if(group.size()>1)result.add(group);\n  return result;\n }\n}",
+    "verdict": "162 / 162 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:42"
+  },
+  {
+    "title": "606. Construct String from Binary Tree",
+    "url": "https://leetcode.com/problems/construct-string-from-binary-tree/submissions/2208964628/",
+    "row": "17 hours ago\n606. Construct String from Binary Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String tree2str(TreeNode root) {\n  StringBuilder result=new StringBuilder();\n  append(root,result);return result.toString();\n }\n private void append(TreeNode node,StringBuilder result){\n  result.append(node.val);\n  if(node.left!=null || node.right!=null){\n   result.append('(');\n   if(node.left!=null)append(node.left,result);\n   result.append(')');\n  }\n  if(node.right!=null){\n   result.append('(');append(node.right,result);result.append(')');\n  }\n }\n}",
+    "verdict": "160 / 160 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:41"
+  },
+  {
+    "title": "593. Valid Square",
+    "url": "https://leetcode.com/problems/valid-square/submissions/2208964479/",
+    "row": "17 hours ago\n593. Valid Square\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean validSquare(int[] p1,int[] p2,int[] p3,int[] p4) {\n  long[] distances={distance(p1,p2),distance(p1,p3),distance(p1,p4),\n   distance(p2,p3),distance(p2,p4),distance(p3,p4)};\n  Arrays.sort(distances);\n  return distances[0]>0 && distances[0]==distances[1] && distances[0]==distances[2]\n   && distances[0]==distances[3] && distances[4]==distances[5] && distances[4]==2*distances[0];\n }\n private long distance(int[] a,int[] b){\n  long dx=(long)a[0]-b[0],dy=(long)a[1]-b[1];return dx*dx+dy*dy;\n }\n}",
+    "verdict": "257 / 257 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:40"
+  },
+  {
+    "title": "592. Fraction Addition and Subtraction",
+    "url": "https://leetcode.com/problems/fraction-addition-and-subtraction/submissions/2208964369/",
+    "row": "17 hours ago\n592. Fraction Addition and Subtraction\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String fractionAddition(String expression) {\n  long numerator=0,denominator=1;int index=0,n=expression.length();\n  while(index<n){\n   int sign=1;\n   if(expression.charAt(index)=='+' || expression.charAt(index)=='-')\n    sign=expression.charAt(index++)=='-'?-1:1;\n   long a=0,b=0;\n   while(expression.charAt(index)!='/')a=a*10+expression.charAt(index++)-'0';\n   index++;\n   while(index<n && expression.charAt(index)>='0' && expression.charAt(index)<='9')\n    b=b*10+expression.charAt(index++)-'0';\n   numerator=numerator*b+sign*a*denominator;denominator*=b;\n   long divisor=gcd(Math.abs(numerator),denominator);\n   numerator/=divisor;denominator/=divisor;\n  }\n  return numerator+\"/\"+denominator;\n }\n private long gcd(long a,long b){\n  while(b!=0){long remainder=a%b;a=b;b=remainder;}return a;\n }\n}",
+    "verdict": "105 / 105 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:40"
+  },
+  {
+    "title": "583. Delete Operation for Two Strings",
+    "url": "https://leetcode.com/problems/delete-operation-for-two-strings/submissions/2208964229/",
+    "row": "17 hours ago\n583. Delete Operation for Two Strings\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int minDistance(String word1,String word2) {\n  if(word1.length()<word2.length()){String temp=word1;word1=word2;word2=temp;}\n  int n=word2.length();short[] dp=new short[n+1];\n  for(int i=0;i<word1.length();i++){\n   int diagonal=0;\n   for(int j=1;j<=n;j++){\n    int previous=dp[j];\n    dp[j]=(short)(word1.charAt(i)==word2.charAt(j-1)?diagonal+1:Math.max(dp[j],dp[j-1]));\n    diagonal=previous;\n   }\n  }\n  return word1.length()+n-2*dp[n];\n }\n}",
+    "verdict": "1306 / 1306 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:39"
+  },
+  {
+    "title": "581. Shortest Unsorted Continuous Subarray",
+    "url": "https://leetcode.com/problems/shortest-unsorted-continuous-subarray/submissions/2208964116/",
+    "row": "17 hours ago\n581. Shortest Unsorted Continuous Subarray\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findUnsortedSubarray(int[] nums) {\n  int n=nums.length,left=0,right=-1,max=nums[0],min=nums[n-1];\n  for(int i=0;i<n;i++){\n   max=Math.max(max,nums[i]);\n   if(nums[i]<max)right=i;\n   int j=n-1-i;min=Math.min(min,nums[j]);\n   if(nums[j]>min)left=j;\n  }\n  return right-left+1;\n }\n}",
+    "verdict": "307 / 307 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:39"
+  },
+  {
+    "title": "576. Out of Boundary Paths",
+    "url": "https://leetcode.com/problems/out-of-boundary-paths/submissions/2208963987/",
+    "row": "17 hours ago\n576. Out of Boundary Paths\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findPaths(int m,int n,int maxMove,int startRow,int startColumn) {\n  int[] previous=new int[m*n],current=new int[m*n];\n  final int mod=1000000007;\n  for(int move=1;move<=maxMove;move++){\n   for(int r=0;r<m;r++)for(int c=0;c<n;c++){\n    int id=r*n+c;\n    long count=(r==0?1:previous[id-n])+(long)(r==m-1?1:previous[id+n]);\n    count+=(c==0?1:previous[id-1])+(long)(c==n-1?1:previous[id+1]);\n    current[id]=(int)(count%mod);\n   }\n   int[] temp=previous;previous=current;current=temp;\n  }\n  return previous[startRow*n+startColumn];\n }\n}",
+    "verdict": "94 / 94 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:38"
+  },
+  {
+    "title": "567. Permutation in String",
+    "url": "https://leetcode.com/problems/permutation-in-string/submissions/2208963845/",
+    "row": "17 hours ago\n567. Permutation in String\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean checkInclusion(String s1,String s2) {\n  if(s1.length()>s2.length())return false;\n  int[] needed=new int[26];\n  for(int i=0;i<s1.length();i++)needed[s1.charAt(i)-'a']++;\n  int missing=s1.length();\n  for(int i=0;i<s2.length();i++){\n   if(needed[s2.charAt(i)-'a']-->0)missing--;\n   if(i>=s1.length() && ++needed[s2.charAt(i-s1.length())-'a']>0)missing++;\n   if(missing==0)return true;\n  }\n  return false;\n }\n}",
+    "verdict": "111 / 111 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:37"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "713. Subarray Product Less Than K",
+    "url": "https://leetcode.com/problems/subarray-product-less-than-k/submissions/2208970737/",
+    "row": "16 hours ago\n713. Subarray Product Less Than K\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int numSubarrayProductLessThanK(int[] nums,int k) {\n  if(k<=1)return 0;\n  long product=1;int left=0,total=0;\n  for(int right=0;right<nums.length;right++){\n   product*=nums[right];\n   while(product>=k)product/=nums[left++];\n   total+=right-left+1;\n  }\n  return total;\n }\n}",
+    "verdict": "562 / 562 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:07"
+  },
+  {
+    "title": "686. Repeated String Match",
+    "url": "https://leetcode.com/problems/repeated-string-match/submissions/2208969224/",
+    "row": "17 hours ago\n686. Repeated String Match\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int repeatedStringMatch(String a,String b) {\n  int n=a.length(),m=b.length();int[] prefix=new int[m];\n  for(int i=1,j=0;i<m;i++){\n   while(j>0 && b.charAt(i)!=b.charAt(j))j=prefix[j-1];\n   if(b.charAt(i)==b.charAt(j))j++;\n   prefix[i]=j;\n  }\n  for(int i=0,j=0;i<n+m-1;i++){\n   char c=a.charAt(i%n);\n   while(j>0 && c!=b.charAt(j))j=prefix[j-1];\n   if(c==b.charAt(j))j++;\n   if(j==m)return (i+n)/n;\n  }\n  return -1;\n }\n}",
+    "verdict": "64 / 64 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 01:01"
+  },
+  {
+    "title": "650. 2 Keys Keyboard",
+    "url": "https://leetcode.com/problems/2-keys-keyboard/submissions/2208966723/",
+    "row": "17 hours ago\n650. 2 Keys Keyboard\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int minSteps(int n) {\n  int steps=0;\n  for(int factor=2;factor*factor<=n;factor++)\n   while(n%factor==0){steps+=factor;n/=factor;}\n  return steps+(n>1?n:0);\n }\n}",
+    "verdict": "126 / 126 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:50"
+  },
+  {
+    "title": "649. Dota2 Senate",
+    "url": "https://leetcode.com/problems/dota2-senate/submissions/2208966607/",
+    "row": "17 hours ago\n649. Dota2 Senate\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public String predictPartyVictory(String senate) {\n  int n=senate.length(),rCount=0;\n  for(int i=0;i<n;i++)if(senate.charAt(i)=='R')rCount++;\n  if(rCount==0)return \"Dire\";\n  if(rCount==n)return \"Radiant\";\n  int[] radiant=new int[n],dire=new int[n];\n  int rh=0,rt=0,dh=0,dt=0;\n  for(int i=0;i<n;i++)if(senate.charAt(i)=='R')radiant[rt++]=i;else dire[dt++]=i;\n  while(rh<rt && dh<dt){\n   int r=radiant[rh++],d=dire[dh++];\n   if(r<d)radiant[rt++]=r+n;else dire[dt++]=d+n;\n  }\n  return rh<rt?\"Radiant\":\"Dire\";\n }\n}",
+    "verdict": "83 / 83 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:49"
+  },
+  {
+    "title": "648. Replace Words",
+    "url": "https://leetcode.com/problems/replace-words/submissions/2208966462/",
+    "row": "17 hours ago\n648. Replace Words\nMed.\nAccepted\n1",
+    "code": "class Solution {\n private static class Node {\n  char letter;boolean terminal;Node child,sibling;\n  Node(char letter){this.letter=letter;}\n }\n public String replaceWords(List<String> dictionary,String sentence) {\n  Node root=new Node(' ');\n  for(String word:dictionary){\n   Node node=root;\n   for(int i=0;i<word.length() && !node.terminal;i++){\n    char c=word.charAt(i);Node child=node.child;\n    while(child!=null && child.letter!=c)child=child.sibling;\n    if(child==null){child=new Node(c);child.sibling=node.child;node.child=child;}\n    node=child;\n   }\n   node.terminal=true;node.child=null;\n  }\n  StringBuilder result=new StringBuilder(sentence.length());\n  int start=0;\n  while(start<sentence.length()){\n   int end=sentence.indexOf(' ',start);if(end<0)end=sentence.length();\n   Node node=root;int cut=end;\n   for(int i=start;i<end;i++){\n    Node child=node.child;char c=sentence.charAt(i);\n    while(child!=null && child.letter!=c)child=child.sibling;\n    if(child==null)break;\n    node=child;\n    if(node.terminal){cut=i+1;break;}\n   }\n   if(start>0)result.append(' ');\n   result.append(sentence,start,cut);start=end+1;\n  }\n  return result.toString();\n }\n}",
+    "verdict": "130 / 130 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:49"
+  },
+  {
+    "title": "647. Palindromic Substrings",
+    "url": "https://leetcode.com/problems/palindromic-substrings/submissions/2208966327/",
+    "row": "17 hours ago\n647. Palindromic Substrings\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int countSubstrings(String s) {\n  int n=s.length(),total=0,left=0,right=-1;\n  int[] radius=new int[n];\n  for(int i=0;i<n;i++){\n   int length=i>right?1:Math.min(radius[left+right-i],right-i+1);\n   while(i-length>=0 && i+length<n && s.charAt(i-length)==s.charAt(i+length))length++;\n   radius[i]=length;total+=length;\n   if(i+length-1>right){left=i-length+1;right=i+length-1;}\n  }\n  left=0;right=-1;\n  for(int i=0;i<n;i++){\n   int length=i>right?0:Math.min(radius[left+right-i+1],right-i+1);\n   while(i-length-1>=0 && i+length<n && s.charAt(i-length-1)==s.charAt(i+length))length++;\n   radius[i]=length;total+=length;\n   if(i+length-1>right){left=i-length;right=i+length-1;}\n  }\n  return total;\n }\n}",
+    "verdict": "132 / 132 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:48"
+  },
+  {
+    "title": "646. Maximum Length of Pair Chain",
+    "url": "https://leetcode.com/problems/maximum-length-of-pair-chain/submissions/2208966185/",
+    "row": "17 hours ago\n646. Maximum Length of Pair Chain\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findLongestChain(int[][] pairs) {\n  Arrays.sort(pairs,(a,b)->Integer.compare(a[1],b[1]));\n  int end=Integer.MIN_VALUE,count=0;\n  for(int[] pair:pairs)if(pair[0]>end){count++;end=pair[1];}\n  return count;\n }\n}",
+    "verdict": "206 / 206 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:47"
+  },
+  {
+    "title": "641. Design Circular Deque",
+    "url": "https://leetcode.com/problems/design-circular-deque/submissions/2208966061/",
+    "row": "17 hours ago\n641. Design Circular Deque\nMed.\nAccepted\n1",
+    "code": "class MyCircularDeque {\n private final int[] data;\n private int head,size;\n public MyCircularDeque(int k){data=new int[k];}\n public boolean insertFront(int value){\n  if(isFull())return false;\n  head=(head+data.length-1)%data.length;data[head]=value;size++;return true;\n }\n public boolean insertLast(int value){\n  if(isFull())return false;\n  data[(head+size)%data.length]=value;size++;return true;\n }\n public boolean deleteFront(){\n  if(isEmpty())return false;\n  head=(head+1)%data.length;size--;return true;\n }\n public boolean deleteLast(){if(isEmpty())return false;size--;return true;}\n public int getFront(){return isEmpty()?-1:data[head];}\n public int getRear(){return isEmpty()?-1:data[(head+size-1)%data.length];}\n public boolean isEmpty(){return size==0;}\n public boolean isFull(){return size==data.length;}\n}",
+    "verdict": "54 / 54 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:47"
+  }
+]

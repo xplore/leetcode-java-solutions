@@ -1,0 +1,66 @@
+[
+  {
+    "title": "467. Unique Substrings in Wraparound String",
+    "url": "https://leetcode.com/problems/unique-substrings-in-wraparound-string/submissions/2208958915/",
+    "row": "17 hours ago\n467. Unique Substrings in Wraparound String\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findSubstringInWraproundString(String s) {\n  int[] longest=new int[26];int run=0,total=0;\n  for(int i=0;i<s.length();i++){\n   if(i>0 && (s.charAt(i)-s.charAt(i-1)+26)%26==1)run++;\n   else run=1;\n   int c=s.charAt(i)-'a';\n   if(run>longest[c]){total+=run-longest[c];longest[c]=run;}\n  }\n  return total;\n }\n}",
+    "verdict": "82 / 82 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:15"
+  },
+  {
+    "title": "464. Can I Win",
+    "url": "https://leetcode.com/problems/can-i-win/submissions/2208958827/",
+    "row": "17 hours ago\n464. Can I Win\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean canIWin(int maxChoosableInteger,int desiredTotal) {\n  if(desiredTotal<=maxChoosableInteger)return true;\n  int sum=maxChoosableInteger*(maxChoosableInteger+1)/2;\n  if(sum<desiredTotal)return false;\n  if(sum==desiredTotal)return (maxChoosableInteger&1)!=0;\n  return win(0,desiredTotal,maxChoosableInteger,new byte[1<<maxChoosableInteger]);\n }\n private boolean win(int used,int remaining,int max,byte[] memo){\n  if(memo[used]!=0)return memo[used]>0;\n  for(int value=max;value>=1;value--){\n   int bit=1<<(value-1);\n   if((used&bit)==0 && (value>=remaining || !win(used|bit,remaining-value,max,memo))){\n    memo[used]=1;return true;\n   }\n  }\n  memo[used]=-1;return false;\n }\n}",
+    "verdict": "58 / 58 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:14"
+  },
+  {
+    "title": "462. Minimum Moves to Equal Array Elements II",
+    "url": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/submissions/2208958725/",
+    "row": "17 hours ago\n462. Minimum Moves to Equal Array Elements II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int minMoves2(int[] nums) {\n  int lo=0,hi=nums.length-1,target=nums.length/2;\n  java.util.Random random=new java.util.Random();\n  while(lo<hi){\n   int pivot=nums[lo+random.nextInt(hi-lo+1)],lt=lo,i=lo,gt=hi;\n   while(i<=gt){\n    if(nums[i]<pivot)swap(nums,i++,lt++);\n    else if(nums[i]>pivot)swap(nums,i,gt--);\n    else i++;\n   }\n   if(target<lt)hi=lt-1;\n   else if(target>gt)lo=gt+1;\n   else break;\n  }\n  long moves=0;int median=nums[target];\n  for(int value:nums)moves+=Math.abs((long)value-median);\n  return (int)moves;\n }\n private void swap(int[] a,int i,int j){int t=a[i];a[i]=a[j];a[j]=t;}\n}",
+    "verdict": "33 / 33 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:13"
+  },
+  {
+    "title": "457. Circular Array Loop",
+    "url": "https://leetcode.com/problems/circular-array-loop/submissions/2208958594/",
+    "row": "17 hours ago\n457. Circular Array Loop\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean circularArrayLoop(int[] nums) {\n  for(int start=0;start<nums.length;start++){\n   if(nums[start]==0)continue;\n   boolean forward=nums[start]>0;\n   int slow=start,fast=start;\n   while(true){\n    slow=advance(nums,slow,forward);\n    fast=advance(nums,fast,forward);\n    if(fast!=-1)fast=advance(nums,fast,forward);\n    if(slow==-1 || fast==-1)break;\n    if(slow==fast)return true;\n   }\n   int current=start;\n   while(nums[current]!=0 && (nums[current]>0)==forward){\n    int next=((current+nums[current])%nums.length+nums.length)%nums.length;\n    nums[current]=0;current=next;\n   }\n  }\n  return false;\n }\n private int advance(int[] nums,int index,boolean forward){\n  if(index<0 || nums[index]==0 || (nums[index]>0)!=forward)return -1;\n  int next=((index+nums[index])%nums.length+nums.length)%nums.length;\n  return next==index?-1:next;\n }\n}",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:13"
+  },
+  {
+    "title": "456. 132 Pattern",
+    "url": "https://leetcode.com/problems/132-pattern/submissions/2208958467/",
+    "row": "17 hours ago\n456. 132 Pattern\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public boolean find132pattern(int[] nums) {\n  int top=nums.length,middle=Integer.MIN_VALUE;\n  for(int i=nums.length-1;i>=0;i--){\n   int value=nums[i];\n   if(value<middle)return true;\n   while(top<nums.length && value>nums[top])middle=nums[top++];\n   nums[--top]=value;\n  }\n  return false;\n }\n}",
+    "verdict": "111 / 111 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:12"
+  },
+  {
+    "title": "454. 4Sum II",
+    "url": "https://leetcode.com/problems/4sum-ii/submissions/2208958359/",
+    "row": "17 hours ago\n454. 4Sum II\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int fourSumCount(int[] nums1,int[] nums2,int[] nums3,int[] nums4) {\n  Map<Integer,Integer> counts=new HashMap<>();\n  for(int a:nums1)for(int b:nums2)counts.merge(a+b,1,Integer::sum);\n  int result=0;\n  for(int c:nums3)for(int d:nums4)result+=counts.getOrDefault(-c-d,0);\n  return result;\n }\n}",
+    "verdict": "133 / 133 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:12"
+  },
+  {
+    "title": "453. Minimum Moves to Equal Array Elements",
+    "url": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements/submissions/2208958261/",
+    "row": "17 hours ago\n453. Minimum Moves to Equal Array Elements\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int minMoves(int[] nums) {\n  int min=nums[0];long sum=0;\n  for(int value:nums){min=Math.min(min,value);sum+=value;}\n  return (int)(sum-(long)min*nums.length);\n }\n}",
+    "verdict": "87 / 87 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:11"
+  },
+  {
+    "title": "452. Minimum Number of Arrows to Burst Balloons",
+    "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/submissions/2208958144/",
+    "row": "17 hours ago\n452. Minimum Number of Arrows to Burst Balloons\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int findMinArrowShots(int[][] points) {\n  Arrays.sort(points,(a,b)->Integer.compare(a[1],b[1]));\n  int arrows=1,end=points[0][1];\n  for(int i=1;i<points.length;i++)\n   if(points[i][0]>end){arrows++;end=points[i][1];}\n  return arrows;\n }\n}",
+    "verdict": "51 / 51 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:11"
+  }
+]

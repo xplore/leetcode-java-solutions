@@ -1,0 +1,66 @@
+[
+  {
+    "title": "437. Path Sum III",
+    "url": "https://leetcode.com/problems/path-sum-iii/submissions/2208956921/",
+    "row": "18 hours ago\n437. Path Sum III\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int pathSum(TreeNode root,int targetSum) {\n  Map<Long,Integer> frequencies=new HashMap<>();frequencies.put(0L,1);\n  return count(root,0L,targetSum,frequencies);\n }\n private int count(TreeNode node,long sum,int target,Map<Long,Integer> frequencies){\n  if(node==null)return 0;\n  sum+=node.val;\n  int result=frequencies.getOrDefault(sum-target,0);\n  frequencies.put(sum,frequencies.getOrDefault(sum,0)+1);\n  result+=count(node.left,sum,target,frequencies)+count(node.right,sum,target,frequencies);\n  int remaining=frequencies.get(sum)-1;\n  if(remaining==0)frequencies.remove(sum);else frequencies.put(sum,remaining);\n  return result;\n }\n}",
+    "verdict": "130 / 130 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:05"
+  },
+  {
+    "title": "436. Find Right Interval",
+    "url": "https://leetcode.com/problems/find-right-interval/submissions/2208956803/",
+    "row": "18 hours ago\n436. Find Right Interval\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int[] findRightInterval(int[][] intervals) {\n  int n=intervals.length;long[] starts=new long[n];\n  for(int i=0;i<n;i++)starts[i]=((long)intervals[i][0]<<32)|(i&0xffffffffL);\n  Arrays.sort(starts);int[] answer=new int[n];\n  for(int i=0;i<n;i++){\n   int lo=0,hi=n;\n   while(lo<hi){\n    int mid=(lo+hi)>>>1;\n    if((starts[mid]>>32)<intervals[i][1])lo=mid+1;else hi=mid;\n   }\n   answer[i]=lo==n?-1:(int)starts[lo];\n  }\n  return answer;\n }\n}",
+    "verdict": "21 / 21 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:04"
+  },
+  {
+    "title": "435. Non-overlapping Intervals",
+    "url": "https://leetcode.com/problems/non-overlapping-intervals/submissions/2208956677/",
+    "row": "18 hours ago\n435. Non-overlapping Intervals\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int eraseOverlapIntervals(int[][] intervals) {\n  Arrays.sort(intervals,(a,b)->Integer.compare(a[1],b[1]));\n  int end=intervals[0][1],removed=0;\n  for(int i=1;i<intervals.length;i++){\n   if(intervals[i][0]<end)removed++;\n   else end=intervals[i][1];\n  }\n  return removed;\n }\n}",
+    "verdict": "60 / 60 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:04"
+  },
+  {
+    "title": "433. Minimum Genetic Mutation",
+    "url": "https://leetcode.com/problems/minimum-genetic-mutation/submissions/2208956547/",
+    "row": "18 hours ago\n433. Minimum Genetic Mutation\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int minMutation(String startGene,String endGene,String[] bank) {\n  if(startGene.equals(endGene))return 0;\n  int n=bank.length,target=-1;\n  for(int i=0;i<n;i++)if(bank[i].equals(endGene))target=i;\n  if(target<0)return -1;\n  int[] queue=new int[n+1],distance=new int[n];\n  Arrays.fill(distance,-1);\n  int head=0,tail=1;queue[0]=-1;\n  while(head<tail){\n   int index=queue[head++];\n   String current=index<0?startGene:bank[index];\n   int nextDistance=index<0?1:distance[index]+1;\n   for(int i=0;i<n;i++){\n    if(distance[i]>=0)continue;\n    int differences=0;\n    for(int j=0;j<8 && differences<=1;j++)if(current.charAt(j)!=bank[i].charAt(j))differences++;\n    if(differences!=1)continue;\n    if(i==target)return nextDistance;\n    distance[i]=nextDistance;queue[tail++]=i;\n   }\n  }\n  return -1;\n }\n}",
+    "verdict": "20 / 20 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:03"
+  },
+  {
+    "title": "430. Flatten a Multilevel Doubly Linked List",
+    "url": "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/submissions/2208956427/",
+    "row": "18 hours ago\n430. Flatten a Multilevel Doubly Linked List\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public Node flatten(Node head) {\n  for(Node current=head;current!=null;current=current.next){\n   if(current.child==null)continue;\n   Node child=current.child,tail=child;\n   while(tail.next!=null)tail=tail.next;\n   tail.next=current.next;\n   if(current.next!=null)current.next.prev=tail;\n   current.next=child;child.prev=current;current.child=null;\n  }\n  return head;\n }\n}",
+    "verdict": "26 / 26 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:03"
+  },
+  {
+    "title": "429. N-ary Tree Level Order Traversal",
+    "url": "https://leetcode.com/problems/n-ary-tree-level-order-traversal/submissions/2208956284/",
+    "row": "18 hours ago\n429. N-ary Tree Level Order Traversal\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public List<List<Integer>> levelOrder(Node root) {\n  List<List<Integer>> result=new ArrayList<>();\n  if(root==null)return result;\n  Deque<Node> queue=new ArrayDeque<>();queue.offer(root);\n  while(!queue.isEmpty()){\n   int size=queue.size();List<Integer> level=new ArrayList<>(size);\n   for(int i=0;i<size;i++){\n    Node node=queue.poll();level.add(node.val);\n    if(node.children!=null)for(Node child:node.children)queue.offer(child);\n   }\n   result.add(level);\n  }\n  return result;\n }\n}",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:02"
+  },
+  {
+    "title": "427. Construct Quad Tree",
+    "url": "https://leetcode.com/problems/construct-quad-tree/submissions/2208956171/",
+    "row": "18 hours ago\n427. Construct Quad Tree\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public Node construct(int[][] grid){return build(grid,0,0,grid.length);}\n private Node build(int[][] grid,int row,int col,int size){\n  int value=grid[row][col];boolean uniform=true;\n  for(int r=row;r<row+size && uniform;r++)\n   for(int c=col;c<col+size;c++)\n    if(grid[r][c]!=value){uniform=false;break;}\n  Node node=new Node(value==1,uniform);\n  if(!uniform){\n   int half=size/2;\n   node.topLeft=build(grid,row,col,half);\n   node.topRight=build(grid,row,col+half,half);\n   node.bottomLeft=build(grid,row+half,col,half);\n   node.bottomRight=build(grid,row+half,col+half,half);\n  }\n  return node;\n }\n}",
+    "verdict": "24 / 24 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:01"
+  },
+  {
+    "title": "424. Longest Repeating Character Replacement",
+    "url": "https://leetcode.com/problems/longest-repeating-character-replacement/submissions/2208955968/",
+    "row": "18 hours ago\n424. Longest Repeating Character Replacement\nMed.\nAccepted\n1",
+    "code": "class Solution {\n public int characterReplacement(String s,int k) {\n  int[] counts=new int[26];int left=0,maxFrequency=0;\n  for(int right=0;right<s.length();right++){\n   maxFrequency=Math.max(maxFrequency,++counts[s.charAt(right)-'A']);\n   if(right-left+1-maxFrequency>k)counts[s.charAt(left++)-'A']--;\n  }\n  return s.length()-left;\n }\n}",
+    "verdict": "54 / 54 testcases passed",
+    "submitted": "submitted at Dec 04, 2026 00:00"
+  }
+]
