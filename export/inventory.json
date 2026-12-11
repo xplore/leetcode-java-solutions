@@ -2138,5 +2138,105 @@
     "title": "1203. Sort Items by Groups Respecting Dependencies",
     "problemUrl": "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "719. Find K-th Smallest Pair Distance",
+    "problemUrl": "https://leetcode.com/problems/find-k-th-smallest-pair-distance/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "726. Number of Atoms",
+    "problemUrl": "https://leetcode.com/problems/number-of-atoms/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "730. Count Different Palindromic Subsequences",
+    "problemUrl": "https://leetcode.com/problems/count-different-palindromic-subsequences/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "732. My Calendar III",
+    "problemUrl": "https://leetcode.com/problems/my-calendar-iii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "736. Parse Lisp Expression",
+    "problemUrl": "https://leetcode.com/problems/parse-lisp-expression/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "741. Cherry Pickup",
+    "problemUrl": "https://leetcode.com/problems/cherry-pickup/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "745. Prefix and Suffix Search",
+    "problemUrl": "https://leetcode.com/problems/prefix-and-suffix-search/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "749. Contain Virus",
+    "problemUrl": "https://leetcode.com/problems/contain-virus/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "753. Cracking the Safe",
+    "problemUrl": "https://leetcode.com/problems/cracking-the-safe/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "757. Set Intersection Size At Least Two",
+    "problemUrl": "https://leetcode.com/problems/set-intersection-size-at-least-two/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "761. Special Binary String",
+    "problemUrl": "https://leetcode.com/problems/special-binary-string/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "765. Couples Holding Hands",
+    "problemUrl": "https://leetcode.com/problems/couples-holding-hands/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "768. Max Chunks To Make Sorted II",
+    "problemUrl": "https://leetcode.com/problems/max-chunks-to-make-sorted-ii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "770. Basic Calculator IV",
+    "problemUrl": "https://leetcode.com/problems/basic-calculator-iv/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "773. Sliding Puzzle",
+    "problemUrl": "https://leetcode.com/problems/sliding-puzzle/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "778. Swim in Rising Water",
+    "problemUrl": "https://leetcode.com/problems/swim-in-rising-water/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "780. Reaching Points",
+    "problemUrl": "https://leetcode.com/problems/reaching-points/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "782. Transform to Chessboard",
+    "problemUrl": "https://leetcode.com/problems/transform-to-chessboard/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "793. Preimage Size of Factorial Zeroes Function",
+    "problemUrl": "https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "798. Smallest Rotation with Highest Score",
+    "problemUrl": "https://leetcode.com/problems/smallest-rotation-with-highest-score/",
+    "difficulty": "Hard"
   }
 ]

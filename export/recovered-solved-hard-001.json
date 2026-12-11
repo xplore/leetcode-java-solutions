@@ -1,0 +1,82 @@
+[
+  {
+    "title": "719. Find K-th Smallest Pair Distance",
+    "url": "https://leetcode.com/problems/find-k-th-smallest-pair-distance/submissions/2214989217/",
+    "row": "719. Find K-th Smallest Pair Distance\nHard\nAccepted",
+    "code": "class Solution {\n    public int smallestDistancePair(int[] nums, int k) {\n        java.util.Arrays.sort(nums);\n        int n = nums.length, lo = 0, hi = nums[n - 1] - nums[0];\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1, count = 0;\n            for (int left = 0, right = 1; right < n; right++) {\n                while (nums[right] - nums[left] > mid) left++;\n                count += right - left;\n            }\n            if (count >= k) hi = mid; else lo = mid + 1;\n        }\n        return lo;\n    }\n}",
+    "verdict": "21 / 21 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24"
+  },
+  {
+    "title": "726. Number of Atoms",
+    "url": "https://leetcode.com/problems/number-of-atoms/submissions/2214989317/",
+    "row": "726. Number of Atoms\nHard\nAccepted",
+    "code": "class Solution {\n    public String countOfAtoms(String formula) {\n        char[] s = formula.toCharArray();\n        java.util.Map<String, Integer> counts = new java.util.HashMap<>();\n        int[] multipliers = new int[s.length + 1];\n        multipliers[0] = 1;\n        int top = 0, number = 0, place = 1;\n        for (int i = s.length - 1; i >= 0; i--) {\n            char c = s[i];\n            if (c >= '0' && c <= '9') {\n                number += (c - '0') * place;\n                place *= 10;\n                continue;\n            }\n            int count = place == 1 ? 1 : number;\n            number = 0;\n            place = 1;\n            if (c == ')') {\n                multipliers[top + 1] = multipliers[top] * count;\n                top++;\n            } else if (c == '(') {\n                top--;\n            } else {\n                int end = i + 1;\n                while (s[i] >= 'a' && s[i] <= 'z') i--;\n                counts.merge(new String(s, i, end - i), multipliers[top] * count, Integer::sum);\n            }\n        }\n        String[] names = counts.keySet().toArray(new String[0]);\n        java.util.Arrays.sort(names);\n        StringBuilder result = new StringBuilder();\n        for (String name : names) {\n            result.append(name);\n            int count = counts.get(name);\n            if (count > 1) result.append(count);\n        }\n        return result.toString();\n    }\n}",
+    "verdict": "39 / 39 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24"
+  },
+  {
+    "title": "730. Count Different Palindromic Subsequences",
+    "url": "https://leetcode.com/problems/count-different-palindromic-subsequences/submissions/2214989399/",
+    "row": "730. Count Different Palindromic Subsequences\nHard\nAccepted",
+    "code": "class Solution {\n    public int countPalindromicSubsequences(String s) {\n        final int mod = 1_000_000_007;\n        char[] c = s.toCharArray();\n        int n = c.length;\n        int[] next = new int[n], prev = new int[n], last = new int[4];\n        java.util.Arrays.fill(last, -1);\n        for (int i = 0; i < n; i++) { prev[i] = last[c[i] - 'a']; last[c[i] - 'a'] = i; }\n        java.util.Arrays.fill(last, n);\n        for (int i = n - 1; i >= 0; i--) { next[i] = last[c[i] - 'a']; last[c[i] - 'a'] = i; }\n        int[][] dp = new int[n][n];\n        for (int i = n - 1; i >= 0; i--) {\n            dp[i][i] = 1;\n            for (int j = i + 1; j < n; j++) {\n                long value;\n                if (c[i] != c[j]) {\n                    value = (long) dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];\n                } else {\n                    int inner = i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0;\n                    int lo = next[i], hi = prev[j];\n                    if (lo > hi) value = 2L * inner + 2;\n                    else if (lo == hi) value = 2L * inner + 1;\n                    else value = 2L * inner - (lo + 1 <= hi - 1 ? dp[lo + 1][hi - 1] : 0);\n                }\n                value %= mod;\n                dp[i][j] = (int) (value < 0 ? value + mod : value);\n            }\n        }\n        return dp[0][n - 1];\n    }\n}",
+    "verdict": "367 / 367 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24"
+  },
+  {
+    "title": "732. My Calendar III",
+    "url": "https://leetcode.com/problems/my-calendar-iii/submissions/2214989480/",
+    "row": "732. My Calendar III\nHard\nAccepted",
+    "code": "class MyCalendarThree {\n    private static final int CAPACITY = 1 << 16, LIMIT = 1_000_000_000;\n    private final int[] left = new int[CAPACITY], right = new int[CAPACITY];\n    private final int[] best = new int[CAPACITY], covered = new int[CAPACITY];\n    private int size = 2; // node 0 is an empty sentinel, node 1 is the root\n\n    public MyCalendarThree() {\n    }\n\n    public int book(int startTime, int endTime) {\n        add(1, 0, LIMIT, startTime, endTime - 1);\n        return best[1];\n    }\n\n    private void add(int node, int lo, int hi, int start, int end) {\n        if (start <= lo && hi <= end) {\n            covered[node]++;\n            best[node]++;\n            return;\n        }\n        int mid = (lo + hi) >>> 1;\n        if (start <= mid) {\n            if (left[node] == 0) left[node] = size++;\n            add(left[node], lo, mid, start, end);\n        }\n        if (end > mid) {\n            if (right[node] == 0) right[node] = size++;\n            add(right[node], mid + 1, hi, start, end);\n        }\n        best[node] = covered[node] + Math.max(best[left[node]], best[right[node]]);\n    }\n}",
+    "verdict": "98 / 98 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24"
+  },
+  {
+    "title": "736. Parse Lisp Expression",
+    "url": "https://leetcode.com/problems/parse-lisp-expression/submissions/2214989557/",
+    "row": "736. Parse Lisp Expression\nHard\nAccepted",
+    "code": "class Solution {\n    private char[] s;\n    private int pos;\n    private final java.util.ArrayList<java.util.HashMap<String, Integer>> scopes = new java.util.ArrayList<>();\n\n    public int evaluate(String expression) {\n        s = expression.toCharArray();\n        pos = 0;\n        return eval();\n    }\n\n    private int eval() {\n        if (s[pos] != '(') return isNumberStart() ? number() : lookup(token());\n        pos++;\n        String op = token();\n        pos++;\n        int result;\n        if (op.equals(\"add\")) {\n            int a = eval(); pos++;\n            result = a + eval();\n        } else if (op.equals(\"mult\")) {\n            int a = eval(); pos++;\n            result = a * eval();\n        } else {\n            java.util.HashMap<String, Integer> scope = new java.util.HashMap<>();\n            scopes.add(scope);\n            while (true) {\n                if (s[pos] == '(' || isNumberStart()) { result = eval(); break; }\n                String name = token();\n                if (s[pos] == ')') { result = lookup(name); break; }\n                pos++;\n                scope.put(name, eval());\n                pos++;\n            }\n            scopes.remove(scopes.size() - 1);\n        }\n        pos++;\n        return result;\n    }\n\n    private boolean isNumberStart() {\n        return s[pos] == '-' || (s[pos] >= '0' && s[pos] <= '9');\n    }\n\n    private int number() {\n        boolean negative = s[pos] == '-';\n        if (negative) pos++;\n        int value = 0;\n        while (pos < s.length && s[pos] >= '0' && s[pos] <= '9') value = value * 10 + (s[pos++] - '0');\n        return negative ? -value : value;\n    }\n\n    private String token() {\n        int start = pos;\n        while (s[pos] != ' ' && s[pos] != ')') pos++;\n        return new String(s, start, pos - start);\n    }\n\n    private int lookup(String name) {\n        for (int i = scopes.size() - 1; i >= 0; i--) {\n            Integer value = scopes.get(i).get(name);\n            if (value != null) return value;\n        }\n        throw new IllegalStateException(\"Unbound variable \" + name);\n    }\n}",
+    "verdict": "66 / 66 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25"
+  },
+  {
+    "title": "741. Cherry Pickup",
+    "url": "https://leetcode.com/problems/cherry-pickup/submissions/2214989638/",
+    "row": "741. Cherry Pickup\nHard\nAccepted",
+    "code": "class Solution {\n    public int cherryPickup(int[][] grid) {\n        final int none = Integer.MIN_VALUE / 2;\n        int n = grid.length;\n        int[][] dp = new int[n][n];\n        for (int[] row : dp) java.util.Arrays.fill(row, none);\n        dp[0][0] = grid[0][0];\n        for (int t = 1; t <= 2 * n - 2; t++) {\n            int lo = Math.max(0, t - n + 1), hi = Math.min(n - 1, t);\n            for (int r1 = hi; r1 >= lo; r1--) {\n                for (int r2 = hi; r2 >= r1; r2--) {\n                    int a = grid[r1][t - r1], b = grid[r2][t - r2];\n                    if (a < 0 || b < 0) { dp[r1][r2] = none; continue; }\n                    int prev = dp[r1][r2];\n                    if (r1 > 0) prev = Math.max(prev, dp[r1 - 1][r2]);\n                    if (r2 > 0) prev = Math.max(prev, dp[r1][r2 - 1]);\n                    if (r1 > 0 && r2 > 0) prev = Math.max(prev, dp[r1 - 1][r2 - 1]);\n                    dp[r1][r2] = prev < 0 ? none : prev + a + (r1 == r2 ? 0 : b);\n                }\n            }\n        }\n        return Math.max(0, dp[n - 1][n - 1]);\n    }\n}",
+    "verdict": "60 / 60 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25"
+  },
+  {
+    "title": "745. Prefix and Suffix Search",
+    "url": "https://leetcode.com/problems/prefix-and-suffix-search/submissions/2214989710/",
+    "row": "745. Prefix and Suffix Search\nHard\nAccepted",
+    "code": "class WordFilter {\n    private final java.util.HashMap<String, Integer> index;\n\n    public WordFilter(String[] words) {\n        java.util.HashMap<String, Integer> latest = new java.util.HashMap<>(words.length * 2);\n        for (int i = 0; i < words.length; i++) latest.put(words[i], i);\n        index = new java.util.HashMap<>(latest.size() * 64);\n        StringBuilder key = new StringBuilder(16);\n        for (java.util.Map.Entry<String, Integer> entry : latest.entrySet()) {\n            String word = entry.getKey();\n            int length = word.length(), position = entry.getValue();\n            for (int p = 1; p <= length; p++) {\n                for (int q = 0; q < length; q++) {\n                    key.setLength(0);\n                    key.append(word, 0, p).append('#').append(word, q, length);\n                    index.merge(key.toString(), position, Math::max);\n                }\n            }\n        }\n    }\n\n    public int f(String pref, String suff) {\n        return index.getOrDefault(pref + '#' + suff, -1);\n    }\n}",
+    "verdict": "17 / 17 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25"
+  },
+  {
+    "title": "749. Contain Virus",
+    "url": "https://leetcode.com/problems/contain-virus/submissions/2214989790/",
+    "row": "749. Contain Virus\nHard\nAccepted",
+    "code": "class Solution {\n    public int containVirus(int[][] isInfected) {\n        int m = isInfected.length, n = isInfected[0].length, cells = m * n;\n        int[] seen = new int[cells], frontierMark = new int[cells], stack = new int[cells];\n        int[] dr = {1, -1, 0, 0}, dc = {0, 0, 1, -1};\n        int round = 0, regionId = 0, total = 0;\n        while (true) {\n            round++;\n            java.util.ArrayList<int[]> regions = new java.util.ArrayList<>(), frontiers = new java.util.ArrayList<>();\n            java.util.ArrayList<Integer> walls = new java.util.ArrayList<>();\n            int[] frontierBuffer = new int[cells];\n            int best = -1;\n            for (int start = 0; start < cells; start++) {\n                if (isInfected[start / n][start % n] != 1 || seen[start] == round) continue;\n                regionId++;\n                int top = 0, size = 0, frontierSize = 0, wallCount = 0;\n                int[] region = new int[cells];\n                stack[top++] = start;\n                seen[start] = round;\n                while (top > 0) {\n                    int cell = stack[--top], r = cell / n, c = cell % n;\n                    region[size++] = cell;\n                    for (int d = 0; d < 4; d++) {\n                        int nr = r + dr[d], nc = c + dc[d];\n                        if (nr < 0 || nr >= m || nc < 0 || nc >= n) continue;\n                        int next = nr * n + nc, value = isInfected[nr][nc];\n                        if (value == 0) {\n                            wallCount++;\n                            if (frontierMark[next] != regionId) { frontierMark[next] = regionId; frontierBuffer[frontierSize++] = next; }\n                        } else if (value == 1 && seen[next] != round) {\n                            seen[next] = round;\n                            stack[top++] = next;\n                        }\n                    }\n                }\n                regions.add(java.util.Arrays.copyOf(region, size));\n                frontiers.add(java.util.Arrays.copyOf(frontierBuffer, frontierSize));\n                walls.add(wallCount);\n                if (best < 0 || frontierSize > frontiers.get(best).length) best = regions.size() - 1;\n            }\n            if (best < 0 || frontiers.get(best).length == 0) return total;\n            total += walls.get(best);\n            for (int cell : regions.get(best)) isInfected[cell / n][cell % n] = -1;\n            for (int i = 0; i < frontiers.size(); i++) {\n                if (i == best) continue;\n                for (int cell : frontiers.get(i)) isInfected[cell / n][cell % n] = 1;\n            }\n        }\n    }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25"
+  },
+  {
+    "title": "753. Cracking the Safe",
+    "url": "https://leetcode.com/problems/cracking-the-safe/submissions/2214989855/",
+    "row": "753. Cracking the Safe\nHard\nAccepted",
+    "code": "class Solution {\n    public String crackSafe(int n, int k) {\n        int mod = 1;\n        for (int i = 1; i < n; i++) mod *= k;\n        int total = mod * k;\n        boolean[] visited = new boolean[total];\n        StringBuilder answer = new StringBuilder(total + n - 1);\n        for (int i = 0; i < n; i++) answer.append('0');\n        visited[0] = true;\n        for (int code = 0, step = 1; step < total; step++) {\n            int base = (code % mod) * k;\n            for (int digit = k - 1; digit >= 0; digit--) {\n                if (!visited[base + digit]) {\n                    code = base + digit;\n                    visited[code] = true;\n                    answer.append((char) ('0' + digit));\n                    break;\n                }\n            }\n        }\n        return answer.toString();\n    }\n}",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25"
+  },
+  {
+    "title": "757. Set Intersection Size At Least Two",
+    "url": "https://leetcode.com/problems/set-intersection-size-at-least-two/submissions/2214989940/",
+    "row": "757. Set Intersection Size At Least Two\nHard\nAccepted",
+    "code": "class Solution {\n    public int intersectionSizeTwo(int[][] intervals) {\n        java.util.Arrays.sort(intervals, (x, y) -> x[1] != y[1] ? Integer.compare(x[1], y[1]) : Integer.compare(y[0], x[0]));\n        int largest = -1, second = -1, size = 0;\n        for (int[] interval : intervals) {\n            int start = interval[0], end = interval[1];\n            if (start > largest) {\n                size += 2;\n                second = end - 1;\n                largest = end;\n            } else if (start > second) {\n                size++;\n                second = largest;\n                largest = end;\n            }\n        }\n        return size;\n    }\n}",
+    "verdict": "118 / 118 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:26"
+  }
+]

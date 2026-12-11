@@ -1,0 +1,82 @@
+[
+  {
+    "title": "761. Special Binary String",
+    "url": "https://leetcode.com/problems/special-binary-string/submissions/2214994322/",
+    "row": "761. Special Binary String\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public String makeLargestSpecial(String s) {\n        int n = s.length();\n        List<String> parts = new ArrayList<>();\n        int bal = 0, start = 0;\n        for (int i = 0; i < n; i++) {\n            bal += s.charAt(i) == '1' ? 1 : -1;\n            if (bal == 0) {\n                parts.add(\"1\" + makeLargestSpecial(s.substring(start + 1, i)) + \"0\");\n                start = i + 1;\n            }\n        }\n        if (parts.size() > 1) {\n            Collections.sort(parts, Collections.reverseOrder());\n        }\n        StringBuilder sb = new StringBuilder(n);\n        for (String p : parts) {\n            sb.append(p);\n        }\n        return sb.toString();\n    }\n}",
+    "verdict": "87 / 87 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:37"
+  },
+  {
+    "title": "765. Couples Holding Hands",
+    "url": "https://leetcode.com/problems/couples-holding-hands/submissions/2214994474/",
+    "row": "765. Couples Holding Hands\nHard\nAccepted",
+    "code": "class Solution {\n    private int[] parent;\n\n    public int minSwapsCouples(int[] row) {\n        int n = row.length >> 1;\n        parent = new int[n];\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n        int components = n;\n        for (int i = 0; i < n; i++) {\n            int a = find(row[2 * i] >> 1);\n            int b = find(row[2 * i + 1] >> 1);\n            if (a != b) {\n                parent[a] = b;\n                components--;\n            }\n        }\n        return n - components;\n    }\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n}",
+    "verdict": "56 / 56 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:37"
+  },
+  {
+    "title": "768. Max Chunks To Make Sorted II",
+    "url": "https://leetcode.com/problems/max-chunks-to-make-sorted-ii/submissions/2214995172/",
+    "row": "768. Max Chunks To Make Sorted II\nHard\nAccepted",
+    "code": "class Solution {\n    public int maxChunksToSorted(int[] arr) {\n        int[] stack = new int[arr.length];\n        int top = 0;\n        for (int x : arr) {\n            if (top == 0 || x >= stack[top - 1]) {\n                stack[top++] = x;\n            } else {\n                int max = stack[--top];\n                while (top > 0 && stack[top - 1] > x) {\n                    top--;\n                }\n                stack[top++] = max;\n            }\n        }\n        return top;\n    }\n}",
+    "verdict": "139 / 139 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:39"
+  },
+  {
+    "title": "770. Basic Calculator IV",
+    "url": "https://leetcode.com/problems/basic-calculator-iv/submissions/2214995329/",
+    "row": "770. Basic Calculator IV\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    private final Map<String, Integer> vals = new HashMap<>();\n    private String s;\n    private int pos;\n\n    public List<String> basicCalculatorIV(String expression, String[] evalvars, int[] evalints) {\n        for (int i = 0; i < evalvars.length; i++) {\n            vals.put(evalvars[i], evalints[i]);\n        }\n        s = expression;\n        pos = 0;\n        Map<String, Integer> result = expr();\n        List<String> keys = new ArrayList<>();\n        for (Map.Entry<String, Integer> e : result.entrySet()) {\n            if (e.getValue() != 0) {\n                keys.add(e.getKey());\n            }\n        }\n        keys.sort((a, b) -> {\n            int da = degree(a);\n            int db = degree(b);\n            if (da != db) {\n                return db - da;\n            }\n            return a.compareTo(b);\n        });\n        List<String> ans = new ArrayList<>(keys.size());\n        for (String k : keys) {\n            int c = result.get(k);\n            ans.add(k.isEmpty() ? String.valueOf(c) : c + \"*\" + k);\n        }\n        return ans;\n    }\n\n    private int degree(String key) {\n        if (key.isEmpty()) {\n            return 0;\n        }\n        int d = 1;\n        for (int i = 0; i < key.length(); i++) {\n            if (key.charAt(i) == '*') {\n                d++;\n            }\n        }\n        return d;\n    }\n\n    private void skip() {\n        while (pos < s.length() && s.charAt(pos) == ' ') {\n            pos++;\n        }\n    }\n\n    private Map<String, Integer> expr() {\n        Map<String, Integer> res = term();\n        while (true) {\n            skip();\n            if (pos >= s.length()) {\n                break;\n            }\n            char c = s.charAt(pos);\n            if (c != '+' && c != '-') {\n                break;\n            }\n            pos++;\n            Map<String, Integer> rhs = term();\n            int sign = c == '+' ? 1 : -1;\n            for (Map.Entry<String, Integer> e : rhs.entrySet()) {\n                res.merge(e.getKey(), sign * e.getValue(), Integer::sum);\n            }\n        }\n        return res;\n    }\n\n    private Map<String, Integer> term() {\n        Map<String, Integer> res = factor();\n        while (true) {\n            skip();\n            if (pos >= s.length() || s.charAt(pos) != '*') {\n                break;\n            }\n            pos++;\n            res = multiply(res, factor());\n        }\n        return res;\n    }\n\n    private Map<String, Integer> factor() {\n        skip();\n        Map<String, Integer> res = new HashMap<>();\n        char c = s.charAt(pos);\n        if (c == '(') {\n            pos++;\n            res = expr();\n            skip();\n            pos++;\n            return res;\n        }\n        int start = pos;\n        if (Character.isDigit(c)) {\n            while (pos < s.length() && Character.isDigit(s.charAt(pos))) {\n                pos++;\n            }\n            res.put(\"\", Integer.parseInt(s.substring(start, pos)));\n        } else {\n            while (pos < s.length() && Character.isLetter(s.charAt(pos))) {\n                pos++;\n            }\n            String name = s.substring(start, pos);\n            Integer v = vals.get(name);\n            if (v != null) {\n                res.put(\"\", v);\n            } else {\n                res.put(name, 1);\n            }\n        }\n        return res;\n    }\n\n    private Map<String, Integer> multiply(Map<String, Integer> a, Map<String, Integer> b) {\n        Map<String, Integer> res = new HashMap<>();\n        for (Map.Entry<String, Integer> ea : a.entrySet()) {\n            for (Map.Entry<String, Integer> eb : b.entrySet()) {\n                res.merge(mergeKeys(ea.getKey(), eb.getKey()), ea.getValue() * eb.getValue(), Integer::sum);\n            }\n        }\n        return res;\n    }\n\n    private String mergeKeys(String a, String b) {\n        if (a.isEmpty()) {\n            return b;\n        }\n        if (b.isEmpty()) {\n            return a;\n        }\n        String[] x = a.split(\"\\\\*\");\n        String[] y = b.split(\"\\\\*\");\n        StringBuilder sb = new StringBuilder(a.length() + b.length() + 1);\n        int i = 0, j = 0;\n        while (i < x.length || j < y.length) {\n            String t;\n            if (j >= y.length || (i < x.length && x[i].compareTo(y[j]) <= 0)) {\n                t = x[i++];\n            } else {\n                t = y[j++];\n            }\n            if (sb.length() > 0) {\n                sb.append('*');\n            }\n            sb.append(t);\n        }\n        return sb.toString();\n    }\n}",
+    "verdict": "158 / 158 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40"
+  },
+  {
+    "title": "773. Sliding Puzzle",
+    "url": "https://leetcode.com/problems/sliding-puzzle/submissions/2214995414/",
+    "row": "773. Sliding Puzzle\nHard\nAccepted",
+    "code": "class Solution {\n    private static final int[][] NEIGHBORS = {{1, 3}, {0, 2, 4}, {1, 5}, {0, 4}, {1, 3, 5}, {2, 4}};\n\n    public int slidingPuzzle(int[][] board) {\n        int start = 0;\n        for (int i = 0; i < 6; i++) {\n            start |= board[i / 3][i % 3] << (3 * i);\n        }\n        int target = 1 | (2 << 3) | (3 << 6) | (4 << 9) | (5 << 12);\n        if (start == target) {\n            return 0;\n        }\n        boolean[] seen = new boolean[1 << 18];\n        int[] queue = new int[720];\n        int head = 0, tail = 0;\n        queue[tail++] = start;\n        seen[start] = true;\n        int steps = 0;\n        while (head < tail) {\n            steps++;\n            for (int size = tail - head; size > 0; size--) {\n                int state = queue[head++];\n                int zero = 0;\n                while (((state >> (3 * zero)) & 7) != 0) {\n                    zero++;\n                }\n                for (int nb : NEIGHBORS[zero]) {\n                    int v = (state >> (3 * nb)) & 7;\n                    int next = (state & ~(7 << (3 * nb))) | (v << (3 * zero));\n                    if (next == target) {\n                        return steps;\n                    }\n                    if (!seen[next]) {\n                        seen[next] = true;\n                        queue[tail++] = next;\n                    }\n                }\n            }\n        }\n        return -1;\n    }\n}",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40"
+  },
+  {
+    "title": "778. Swim in Rising Water",
+    "url": "https://leetcode.com/problems/swim-in-rising-water/submissions/2214995522/",
+    "row": "778. Swim in Rising Water\nHard\nAccepted",
+    "code": "class Solution {\n    private int[] parent;\n\n    public int swimInWater(int[][] grid) {\n        int n = grid.length;\n        int total = n * n;\n        if (total == 1) {\n            return grid[0][0];\n        }\n        int[] cellAt = new int[total];\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                cellAt[grid[i][j]] = i * n + j;\n            }\n        }\n        parent = new int[total];\n        for (int i = 0; i < total; i++) {\n            parent[i] = i;\n        }\n        boolean[] active = new boolean[total];\n        int last = total - 1;\n        for (int t = 0; t < total; t++) {\n            int c = cellAt[t];\n            active[c] = true;\n            int r = c / n, col = c % n;\n            if (r > 0 && active[c - n]) {\n                union(c, c - n);\n            }\n            if (r < n - 1 && active[c + n]) {\n                union(c, c + n);\n            }\n            if (col > 0 && active[c - 1]) {\n                union(c, c - 1);\n            }\n            if (col < n - 1 && active[c + 1]) {\n                union(c, c + 1);\n            }\n            if (active[0] && active[last] && find(0) == find(last)) {\n                return t;\n            }\n        }\n        return total - 1;\n    }\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n\n    private void union(int a, int b) {\n        a = find(a);\n        b = find(b);\n        if (a != b) {\n            parent[a] = b;\n        }\n    }\n}",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40"
+  },
+  {
+    "title": "780. Reaching Points",
+    "url": "https://leetcode.com/problems/reaching-points/submissions/2214995607/",
+    "row": "780. Reaching Points\nHard\nAccepted",
+    "code": "class Solution {\n    public boolean reachingPoints(int sx, int sy, int tx, int ty) {\n        while (tx > sx && ty > sy && tx != ty) {\n            if (tx > ty) {\n                tx %= ty;\n            } else {\n                ty %= tx;\n            }\n        }\n        if (tx == sx && ty == sy) {\n            return true;\n        }\n        if (tx == sx) {\n            return ty > sy && (ty - sy) % tx == 0;\n        }\n        if (ty == sy) {\n            return tx > sx && (tx - sx) % ty == 0;\n        }\n        return false;\n    }\n}",
+    "verdict": "197 / 197 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40"
+  },
+  {
+    "title": "782. Transform to Chessboard",
+    "url": "https://leetcode.com/problems/transform-to-chessboard/submissions/2214995697/",
+    "row": "782. Transform to Chessboard\nHard\nAccepted",
+    "code": "class Solution {\n    public int movesToChessboard(int[][] board) {\n        int n = board.length;\n        int rowSum = 0, colSum = 0, rowSwap = 0, colSwap = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                if ((board[0][0] ^ board[i][0] ^ board[0][j] ^ board[i][j]) == 1) {\n                    return -1;\n                }\n            }\n        }\n        for (int i = 0; i < n; i++) {\n            rowSum += board[0][i];\n            colSum += board[i][0];\n            if (board[i][0] == i % 2) {\n                rowSwap++;\n            }\n            if (board[0][i] == i % 2) {\n                colSwap++;\n            }\n        }\n        if (rowSum != n / 2 && rowSum != (n + 1) / 2) {\n            return -1;\n        }\n        if (colSum != n / 2 && colSum != (n + 1) / 2) {\n            return -1;\n        }\n        if ((n & 1) == 1) {\n            if ((colSwap & 1) == 1) {\n                colSwap = n - colSwap;\n            }\n            if ((rowSwap & 1) == 1) {\n                rowSwap = n - rowSwap;\n            }\n        } else {\n            colSwap = Math.min(n - colSwap, colSwap);\n            rowSwap = Math.min(n - rowSwap, rowSwap);\n        }\n        return (colSwap + rowSwap) / 2;\n    }\n}",
+    "verdict": "127 / 127 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:41"
+  },
+  {
+    "title": "793. Preimage Size of Factorial Zeroes Function",
+    "url": "https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/submissions/2214995767/",
+    "row": "793. Preimage Size of Factorial Zeroes Function\nHard\nAccepted",
+    "code": "class Solution {\n    public int preimageSizeFZF(int k) {\n        long lo = 0, hi = 5L * k + 5;\n        while (lo < hi) {\n            long mid = (lo + hi) >>> 1;\n            if (zeros(mid) >= k) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n        return zeros(lo) == k ? 5 : 0;\n    }\n\n    private long zeros(long x) {\n        long count = 0;\n        while (x > 0) {\n            x /= 5;\n            count += x;\n        }\n        return count;\n    }\n}",
+    "verdict": "44 / 44 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:41"
+  },
+  {
+    "title": "798. Smallest Rotation with Highest Score",
+    "url": "https://leetcode.com/problems/smallest-rotation-with-highest-score/submissions/2214995847/",
+    "row": "798. Smallest Rotation with Highest Score\nHard\nAccepted",
+    "code": "class Solution {\n    public int bestRotation(int[] nums) {\n        int n = nums.length;\n        int[] diff = new int[n];\n        for (int i = 0; i < n; i++) {\n            int low = (i + 1) % n;\n            int high = (i - nums[i] + n + 1) % n;\n            diff[low]++;\n            diff[high]--;\n            if (low >= high) {\n                diff[0]++;\n            }\n        }\n        int best = 0, bestScore = Integer.MIN_VALUE, score = 0;\n        for (int k = 0; k < n; k++) {\n            score += diff[k];\n            if (score > bestScore) {\n                bestScore = score;\n                best = k;\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "44 / 44 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:41"
+  }
+]

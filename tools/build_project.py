@@ -9,7 +9,7 @@ MODULES = ['arrays-strings', 'dynamic-programming', 'graphs', 'trees', 'linked-l
 def write(path, text):
     path = ROOT / path
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding='utf-8')
+    path.write_text(text, encoding='utf-8', newline='\n')
 
 def clean(code):
     return re.sub(r'/\*.*?\*/|//[^\n]*', '', code, flags=re.S)

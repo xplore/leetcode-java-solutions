@@ -4764,6 +4764,18 @@
     "sha256": "66f5de805aa03cb08adf6017b1746d257f1e875226825ef01426a17ebb2d6d62"
   },
   {
+    "id": 719,
+    "title": "719. Find K-th Smallest Pair Distance",
+    "module": "math-search",
+    "class": "io.github.xplore.leetcode.p0719.Solution",
+    "source": "math-search/src/main/java/io/github/xplore/leetcode/p0719/Solution.java",
+    "original": "submissions/p0719/Solution.java",
+    "submission": "https://leetcode.com/problems/find-k-th-smallest-pair-distance/submissions/2214989217/",
+    "verdict": "21 / 21 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24",
+    "sha256": "781d8da4442578c515f7cc43339f14b42e0cfce62e3b8adec2e91a8c34295275"
+  },
+  {
     "id": 720,
     "title": "720. Longest Word in Dictionary",
     "module": "data-structures",
@@ -4812,6 +4824,18 @@
     "sha256": "265bfe905723fb45615bbafd5b2ab78becfd213d849c04812834d3800f98e61c"
   },
   {
+    "id": 726,
+    "title": "726. Number of Atoms",
+    "module": "math-search",
+    "class": "io.github.xplore.leetcode.p0726.Solution",
+    "source": "math-search/src/main/java/io/github/xplore/leetcode/p0726/Solution.java",
+    "original": "submissions/p0726/Solution.java",
+    "submission": "https://leetcode.com/problems/number-of-atoms/submissions/2214989317/",
+    "verdict": "39 / 39 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24",
+    "sha256": "8de60e30364120c381fa4132e00a8f9e79de8c5298610d8e61581b6c526e2fde"
+  },
+  {
     "id": 729,
     "title": "729. My Calendar I",
     "module": "data-structures",
@@ -4822,6 +4846,18 @@
     "verdict": "107 / 107 testcases passed",
     "submitted": "submitted at\u00a0Dec 04, 2026 01:12",
     "sha256": "15307f1714c52619a042cf13e5ff10b75388cd009a9ff28f1faab8d50b24804c"
+  },
+  {
+    "id": 730,
+    "title": "730. Count Different Palindromic Subsequences",
+    "module": "dynamic-programming",
+    "class": "io.github.xplore.leetcode.p0730.Solution",
+    "source": "dynamic-programming/src/main/java/io/github/xplore/leetcode/p0730/Solution.java",
+    "original": "submissions/p0730/Solution.java",
+    "submission": "https://leetcode.com/problems/count-different-palindromic-subsequences/submissions/2214989399/",
+    "verdict": "367 / 367 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24",
+    "sha256": "958558c4ab85892173094741d0b213ea5c42bb2776352a8176038a3a0f197c20"
   },
   {
     "id": 731,
@@ -4836,6 +4872,18 @@
     "sha256": "9bd6925768a8ffd2728bd5c97f4860dbbfd89259e665c4366fb4ada301afea69"
   },
   {
+    "id": 732,
+    "title": "732. My Calendar III",
+    "module": "data-structures",
+    "class": "io.github.xplore.leetcode.p0732.MyCalendarThree",
+    "source": "data-structures/src/main/java/io/github/xplore/leetcode/p0732/MyCalendarThree.java",
+    "original": "submissions/p0732/MyCalendarThree.java",
+    "submission": "https://leetcode.com/problems/my-calendar-iii/submissions/2214989480/",
+    "verdict": "98 / 98 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:24",
+    "sha256": "fbe22b3698a6e91b6c6f34e0e5ff955a23acf7917fe3fe14a8710e04c5e2e209"
+  },
+  {
     "id": 735,
     "title": "735. Asteroid Collision",
     "module": "arrays-strings",
@@ -4846,6 +4894,18 @@
     "verdict": "276 / 276 testcases passed",
     "submitted": "submitted at\u00a0Dec 04, 2026 01:13",
     "sha256": "7f00d274a73f0f721fd4b8a6fbb1eef2e448de243fc9bf9572cfcad3b2b483aa"
+  },
+  {
+    "id": 736,
+    "title": "736. Parse Lisp Expression",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0736.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0736/Solution.java",
+    "original": "submissions/p0736/Solution.java",
+    "submission": "https://leetcode.com/problems/parse-lisp-expression/submissions/2214989557/",
+    "verdict": "66 / 66 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25",
+    "sha256": "c19704e2eac00ef775c5aeba170df5ddf554591f3896d04b3eee0664bdd12e2f"
   },
   {
     "id": 738,
@@ -4884,6 +4944,18 @@
     "sha256": "16f94ab3f007c47a850077a02a53dc7fa69dc25e05c9818e52e851a59c5385ed"
   },
   {
+    "id": 741,
+    "title": "741. Cherry Pickup",
+    "module": "dynamic-programming",
+    "class": "io.github.xplore.leetcode.p0741.Solution",
+    "source": "dynamic-programming/src/main/java/io/github/xplore/leetcode/p0741/Solution.java",
+    "original": "submissions/p0741/Solution.java",
+    "submission": "https://leetcode.com/problems/cherry-pickup/submissions/2214989638/",
+    "verdict": "60 / 60 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25",
+    "sha256": "75f6a05d96f0cecd3e6cd1a7a4d3f6b88831b39bf9113c6ae3b5c12fb37a9794"
+  },
+  {
     "id": 743,
     "title": "743. Network Delay Time",
     "module": "graphs",
@@ -4896,6 +4968,30 @@
     "sha256": "f86fc5ce2cacd248b3e7bbe87194573b20de3c188587aa124d26580c06fc1b79"
   },
   {
+    "id": 745,
+    "title": "745. Prefix and Suffix Search",
+    "module": "math-search",
+    "class": "io.github.xplore.leetcode.p0745.WordFilter",
+    "source": "math-search/src/main/java/io/github/xplore/leetcode/p0745/WordFilter.java",
+    "original": "submissions/p0745/WordFilter.java",
+    "submission": "https://leetcode.com/problems/prefix-and-suffix-search/submissions/2214989710/",
+    "verdict": "17 / 17 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25",
+    "sha256": "680ce3db442ef8e3fd353d5cce407be1239e0470fa7054c142d14bec0d26a91c"
+  },
+  {
+    "id": 749,
+    "title": "749. Contain Virus",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0749.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0749/Solution.java",
+    "original": "submissions/p0749/Solution.java",
+    "submission": "https://leetcode.com/problems/contain-virus/submissions/2214989790/",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25",
+    "sha256": "1fdd9b396a25123713b725c93b73702cd6448783889a63d6e6be25230ef8c384"
+  },
+  {
     "id": 752,
     "title": "752. Open the Lock",
     "module": "graphs",
@@ -4906,6 +5002,18 @@
     "verdict": "49 / 49 testcases passed",
     "submitted": "submitted at\u00a0Dec 04, 2026 07:23",
     "sha256": "5819ae2badc1497e0583d71ba11dd4d03fed51668419fe6d81cdd306795b895f"
+  },
+  {
+    "id": 753,
+    "title": "753. Cracking the Safe",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0753.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0753/Solution.java",
+    "original": "submissions/p0753/Solution.java",
+    "submission": "https://leetcode.com/problems/cracking-the-safe/submissions/2214989855/",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:25",
+    "sha256": "1448320d82c2591868c5ccedca679718c04aa1a34d072dbb64b98bf1cd8537a8"
   },
   {
     "id": 754,
@@ -4932,6 +5040,30 @@
     "sha256": "f8785ad4b5ffb637f1d9e9380f7c0e4804cf8e33a4d89a8cfa9f4541e8660841"
   },
   {
+    "id": 757,
+    "title": "757. Set Intersection Size At Least Two",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0757.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0757/Solution.java",
+    "original": "submissions/p0757/Solution.java",
+    "submission": "https://leetcode.com/problems/set-intersection-size-at-least-two/submissions/2214989940/",
+    "verdict": "118 / 118 testcases passed",
+    "submitted": "submitted at Dec 11, 2026 19:26",
+    "sha256": "aa31025ad5a3cfc64ed9af5f2f28cd75e4d46129842effe7828ebb85b216d998"
+  },
+  {
+    "id": 761,
+    "title": "761. Special Binary String",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0761.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0761/Solution.java",
+    "original": "submissions/p0761/Solution.java",
+    "submission": "https://leetcode.com/problems/special-binary-string/submissions/2214994322/",
+    "verdict": "87 / 87 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:37",
+    "sha256": "853cbc73e75c0e54a144b4ce00ef214772e9adfaa6312779765f38ae97e5f4df"
+  },
+  {
     "id": 763,
     "title": "763. Partition Labels",
     "module": "dynamic-programming",
@@ -4956,6 +5088,18 @@
     "sha256": "8bf11434e8825aff01a9f17c2e8f709b666119f3331640cf73d08756671dddda"
   },
   {
+    "id": 765,
+    "title": "765. Couples Holding Hands",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0765.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0765/Solution.java",
+    "original": "submissions/p0765/Solution.java",
+    "submission": "https://leetcode.com/problems/couples-holding-hands/submissions/2214994474/",
+    "verdict": "56 / 56 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:37",
+    "sha256": "71aa0849eaf95b3c8a9fa095b8cea2d38092072e859e8c6233eb1457604b3dc1"
+  },
+  {
     "id": 767,
     "title": "767. Reorganize String",
     "module": "arrays-strings",
@@ -4968,6 +5112,18 @@
     "sha256": "19a0b2c6d440ef063358091dcba818fb343630e9727a9f6ddf797669b15115f5"
   },
   {
+    "id": 768,
+    "title": "768. Max Chunks To Make Sorted II",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0768.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0768/Solution.java",
+    "original": "submissions/p0768/Solution.java",
+    "submission": "https://leetcode.com/problems/max-chunks-to-make-sorted-ii/submissions/2214995172/",
+    "verdict": "139 / 139 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:39",
+    "sha256": "973a7ce9699fc1c558345c584e164517983c4f150c912851e374cd25739d77ae"
+  },
+  {
     "id": 769,
     "title": "769. Max Chunks To Make Sorted",
     "module": "arrays-strings",
@@ -4978,6 +5134,30 @@
     "verdict": "53 / 53 testcases passed",
     "submitted": "submitted at\u00a0Dec 04, 2026 07:28",
     "sha256": "7045ce88413a6469b1068f26179bd646897d5610018945b4bb1f5e5dab92028b"
+  },
+  {
+    "id": 770,
+    "title": "770. Basic Calculator IV",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0770.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0770/Solution.java",
+    "original": "submissions/p0770/Solution.java",
+    "submission": "https://leetcode.com/problems/basic-calculator-iv/submissions/2214995329/",
+    "verdict": "158 / 158 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40",
+    "sha256": "f68dc8a5afee85c35780aaf7f8b90d74014b1596646b1c44b80f82c93eb1b389"
+  },
+  {
+    "id": 773,
+    "title": "773. Sliding Puzzle",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0773.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0773/Solution.java",
+    "original": "submissions/p0773/Solution.java",
+    "submission": "https://leetcode.com/problems/sliding-puzzle/submissions/2214995414/",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40",
+    "sha256": "e423f4f89c85696641e21cb4a52f2203a46f08f424cab1102da5ea1def3a9cb4"
   },
   {
     "id": 775,
@@ -5004,6 +5184,18 @@
     "sha256": "17fb6a3e092f2f463dde90c7ca5fb47292d05221543a447bf900e9f0b5d4edd7"
   },
   {
+    "id": 778,
+    "title": "778. Swim in Rising Water",
+    "module": "graphs",
+    "class": "io.github.xplore.leetcode.p0778.Solution",
+    "source": "graphs/src/main/java/io/github/xplore/leetcode/p0778/Solution.java",
+    "original": "submissions/p0778/Solution.java",
+    "submission": "https://leetcode.com/problems/swim-in-rising-water/submissions/2214995522/",
+    "verdict": "43 / 43 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40",
+    "sha256": "87cd7bf365ee83b45800241f696330aae1af15810f1a5b1e373c4eaa308fca57"
+  },
+  {
     "id": 779,
     "title": "779. K-th Symbol in Grammar",
     "module": "math-search",
@@ -5014,6 +5206,18 @@
     "verdict": "55 / 55 testcases passed",
     "submitted": "submitted at\u00a0Dec 04, 2026 07:30",
     "sha256": "1aea4f36da0484eaba058383df04c03f856fc95e7242cfe774d63e0a579cdf2a"
+  },
+  {
+    "id": 780,
+    "title": "780. Reaching Points",
+    "module": "math-search",
+    "class": "io.github.xplore.leetcode.p0780.Solution",
+    "source": "math-search/src/main/java/io/github/xplore/leetcode/p0780/Solution.java",
+    "original": "submissions/p0780/Solution.java",
+    "submission": "https://leetcode.com/problems/reaching-points/submissions/2214995607/",
+    "verdict": "197 / 197 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:40",
+    "sha256": "4c4b9a8667f65c11c3cbe5e326b34de4752a39b03b5d4583c78c3315a0f12482"
   },
   {
     "id": 781,
@@ -5028,6 +5232,18 @@
     "sha256": "f077501ee74ae71cff70801fd655045db0ee384fca79aa9b147649c3f81bea6b"
   },
   {
+    "id": 782,
+    "title": "782. Transform to Chessboard",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0782.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0782/Solution.java",
+    "original": "submissions/p0782/Solution.java",
+    "submission": "https://leetcode.com/problems/transform-to-chessboard/submissions/2214995697/",
+    "verdict": "127 / 127 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:41",
+    "sha256": "f8e2633419699e7e088c413ac1a34668fb586b459a2a313d6c047c6ccb7929f0"
+  },
+  {
     "id": 784,
     "title": "784. Letter Case Permutation",
     "module": "graphs",
@@ -5038,6 +5254,30 @@
     "verdict": "63 / 63 testcases passed",
     "submitted": "submitted at Dec 04, 2026 07:32",
     "sha256": "cb32cd1ce1b48189a0a6564acb185a77fb2ec4cf453d48f26cc645f142d9c651"
+  },
+  {
+    "id": 793,
+    "title": "793. Preimage Size of Factorial Zeroes Function",
+    "module": "math-search",
+    "class": "io.github.xplore.leetcode.p0793.Solution",
+    "source": "math-search/src/main/java/io/github/xplore/leetcode/p0793/Solution.java",
+    "original": "submissions/p0793/Solution.java",
+    "submission": "https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/submissions/2214995767/",
+    "verdict": "44 / 44 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:41",
+    "sha256": "380a416804f6da4abae14133143583c82aae90f478d449f0fef62304aeb278c7"
+  },
+  {
+    "id": 798,
+    "title": "798. Smallest Rotation with Highest Score",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0798.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0798/Solution.java",
+    "original": "submissions/p0798/Solution.java",
+    "submission": "https://leetcode.com/problems/smallest-rotation-with-highest-score/submissions/2214995847/",
+    "verdict": "44 / 44 testcases passed",
+    "submitted": "submitted at\u00a0Dec 11, 2026 19:41",
+    "sha256": "b26b0d54f7c68d29c48cdff7011072d3594943f0aac45ab0861f653061327462"
   },
   {
     "id": 895,
