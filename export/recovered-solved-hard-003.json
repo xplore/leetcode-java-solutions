@@ -1,0 +1,82 @@
+[
+  {
+    "title": "801. Minimum Swaps To Make Sequences Increasing",
+    "url": "https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/submissions/2215227411/",
+    "row": "801. Minimum Swaps To Make Sequences Increasing\nHard\nAccepted",
+    "code": "class Solution {\n    public int minSwap(int[] nums1, int[] nums2) {\n        int keep = 0, swap = 1;\n        int INF = Integer.MAX_VALUE / 2;\n        for (int i = 1; i < nums1.length; i++) {\n            int nk = INF, ns = INF;\n            if (nums1[i] > nums1[i - 1] && nums2[i] > nums2[i - 1]) {\n                nk = keep;\n                ns = swap + 1;\n            }\n            if (nums1[i] > nums2[i - 1] && nums2[i] > nums1[i - 1]) {\n                nk = Math.min(nk, swap);\n                ns = Math.min(ns, keep + 1);\n            }\n            keep = nk;\n            swap = ns;\n        }\n        return Math.min(keep, swap);\n    }\n}",
+    "verdict": "117 / 117 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:07"
+  },
+  {
+    "title": "803. Bricks Falling When Hit",
+    "url": "https://leetcode.com/problems/bricks-falling-when-hit/submissions/2215227593/",
+    "row": "803. Bricks Falling When Hit\nHard\nAccepted",
+    "code": "class Solution {\n    private int[] p, sz;\n\n    private int find(int x) {\n        while (p[x] != x) {\n            p[x] = p[p[x]];\n            x = p[x];\n        }\n        return x;\n    }\n\n    private void union(int a, int b) {\n        a = find(a);\n        b = find(b);\n        if (a != b) {\n            p[a] = b;\n            sz[b] += sz[a];\n        }\n    }\n\n    public int[] hitBricks(int[][] grid, int[][] hits) {\n        int m = grid.length, n = grid[0].length, top = m * n;\n        p = new int[top + 1];\n        sz = new int[top + 1];\n        for (int i = 0; i <= top; i++) {\n            p[i] = i;\n            sz[i] = 1;\n        }\n        int[][] g = new int[m][];\n        for (int i = 0; i < m; i++) {\n            g[i] = grid[i].clone();\n        }\n        for (int[] h : hits) {\n            g[h[0]][h[1]]--;\n        }\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                if (g[i][j] == 1) {\n                    int id = i * n + j;\n                    if (i == 0) union(id, top);\n                    if (i > 0 && g[i - 1][j] == 1) union(id, id - n);\n                    if (j > 0 && g[i][j - 1] == 1) union(id, id - 1);\n                }\n            }\n        }\n        int[] res = new int[hits.length];\n        int[] dr = {1, -1, 0, 0};\n        int[] dc = {0, 0, 1, -1};\n        for (int k = hits.length - 1; k >= 0; k--) {\n            int r = hits[k][0], c = hits[k][1];\n            g[r][c]++;\n            if (g[r][c] != 1) {\n                continue;\n            }\n            int before = sz[find(top)];\n            int id = r * n + c;\n            if (r == 0) union(id, top);\n            for (int d = 0; d < 4; d++) {\n                int nr = r + dr[d], nc = c + dc[d];\n                if (nr >= 0 && nr < m && nc >= 0 && nc < n && g[nr][nc] == 1) {\n                    union(id, nr * n + nc);\n                }\n            }\n            int after = sz[find(top)];\n            res[k] = Math.max(0, after - before - 1);\n        }\n        return res;\n    }\n}",
+    "verdict": "40 / 40 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:08"
+  },
+  {
+    "title": "805. Split Array With Same Average",
+    "url": "https://leetcode.com/problems/split-array-with-same-average/submissions/2215227794/",
+    "row": "805. Split Array With Same Average\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean splitArraySameAverage(int[] nums) {\n        int n = nums.length;\n        if (n < 2) return false;\n        int total = 0;\n        for (int x : nums) total += x;\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = nums[i] * n - total;\n        int la = n / 2, lb = n - la;\n        int[] left = Arrays.copyOfRange(a, 0, la);\n        int[] right = Arrays.copyOfRange(a, la, n);\n        int[] ls = sums(left);\n        int[] rs = sums(right);\n        int fullL = (1 << la) - 1;\n        HashSet<Integer> set = new HashSet<>();\n        for (int mask = 1; mask < fullL; mask++) {\n            if (ls[mask] == 0) return true;\n            set.add(ls[mask]);\n        }\n        if (la >= 1 && ls[fullL] == 0 && lb >= 1) return true;\n        int fullR = (1 << lb) - 1;\n        for (int mask = 1; mask <= fullR; mask++) {\n            if (rs[mask] == 0) return true;\n            if (set.contains(-rs[mask])) return true;\n        }\n        return false;\n    }\n\n    private int[] sums(int[] v) {\n        int[] s = new int[1 << v.length];\n        for (int mask = 1; mask < s.length; mask++) {\n            int low = Integer.numberOfTrailingZeros(mask);\n            s[mask] = s[mask & (mask - 1)] + v[low];\n        }\n        return s;\n    }\n}",
+    "verdict": "111 / 111 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:08"
+  },
+  {
+    "title": "810. Chalkboard XOR Game",
+    "url": "https://leetcode.com/problems/chalkboard-xor-game/submissions/2215228028/",
+    "row": "810. Chalkboard XOR Game\nHard\nAccepted",
+    "code": "class Solution {\n    public boolean xorGame(int[] nums) {\n        if (nums.length % 2 == 0) return true;\n        int x = 0;\n        for (int v : nums) x ^= v;\n        return x == 0;\n    }\n}",
+    "verdict": "168 / 168 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:08"
+  },
+  {
+    "title": "815. Bus Routes",
+    "url": "https://leetcode.com/problems/bus-routes/submissions/2215228219/",
+    "row": "815. Bus Routes\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int numBusesToDestination(int[][] routes, int source, int target) {\n        if (source == target) return 0;\n        Map<Integer, List<Integer>> stopToRoutes = new HashMap<>();\n        for (int i = 0; i < routes.length; i++) {\n            for (int s : routes[i]) {\n                stopToRoutes.computeIfAbsent(s, k -> new ArrayList<>()).add(i);\n            }\n        }\n        if (!stopToRoutes.containsKey(source) || !stopToRoutes.containsKey(target)) return -1;\n        boolean[] usedRoute = new boolean[routes.length];\n        Set<Integer> seenStop = new HashSet<>();\n        seenStop.add(source);\n        int[] queue = new int[routes.length];\n        int head = 0, tail = 0;\n        for (int r : stopToRoutes.get(source)) {\n            usedRoute[r] = true;\n            queue[tail++] = r;\n        }\n        int buses = 1;\n        while (head < tail) {\n            int end = tail;\n            while (head < end) {\n                int r = queue[head++];\n                for (int s : routes[r]) {\n                    if (s == target) return buses;\n                    if (!seenStop.add(s)) continue;\n                    for (int nr : stopToRoutes.get(s)) {\n                        if (!usedRoute[nr]) {\n                            usedRoute[nr] = true;\n                            queue[tail++] = nr;\n                        }\n                    }\n                }\n            }\n            buses++;\n        }\n        return -1;\n    }\n}",
+    "verdict": "54 / 54 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:08"
+  },
+  {
+    "title": "818. Race Car",
+    "url": "https://leetcode.com/problems/race-car/submissions/2215228403/",
+    "row": "818. Race Car\nHard\nAccepted",
+    "code": "class Solution {\n    public int racecar(int target) {\n        int[] dp = new int[target + 1];\n        for (int t = 1; t <= target; t++) {\n            int k = 32 - Integer.numberOfLeadingZeros(t);\n            if (t == (1 << k) - 1) {\n                dp[t] = k;\n                continue;\n            }\n            int best = k + 1 + dp[(1 << k) - 1 - t];\n            for (int j = 0; j < k - 1; j++) {\n                int cand = (k - 1) + j + 2 + dp[t - (1 << (k - 1)) + (1 << j)];\n                if (cand < best) best = cand;\n            }\n            dp[t] = best;\n        }\n        return dp[target];\n    }\n}",
+    "verdict": "55 / 55 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:09"
+  },
+  {
+    "title": "827. Making A Large Island",
+    "url": "https://leetcode.com/problems/making-a-large-island/submissions/2215228578/",
+    "row": "827. Making A Large Island\nHard\nAccepted",
+    "code": "class Solution {\n    public int largestIsland(int[][] grid) {\n        int n = grid.length;\n        int[][] label = new int[n][n];\n        int[] size = new int[n * n + 2];\n        int[] stack = new int[n * n];\n        int id = 1, best = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                if (grid[i][j] == 1 && label[i][j] == 0) {\n                    int sp = 0, cnt = 0;\n                    stack[sp++] = i * n + j;\n                    label[i][j] = id;\n                    while (sp > 0) {\n                        int cur = stack[--sp];\n                        cnt++;\n                        int r = cur / n, c = cur % n;\n                        if (r > 0 && grid[r - 1][c] == 1 && label[r - 1][c] == 0) {\n                            label[r - 1][c] = id;\n                            stack[sp++] = cur - n;\n                        }\n                        if (r < n - 1 && grid[r + 1][c] == 1 && label[r + 1][c] == 0) {\n                            label[r + 1][c] = id;\n                            stack[sp++] = cur + n;\n                        }\n                        if (c > 0 && grid[r][c - 1] == 1 && label[r][c - 1] == 0) {\n                            label[r][c - 1] = id;\n                            stack[sp++] = cur - 1;\n                        }\n                        if (c < n - 1 && grid[r][c + 1] == 1 && label[r][c + 1] == 0) {\n                            label[r][c + 1] = id;\n                            stack[sp++] = cur + 1;\n                        }\n                    }\n                    size[id] = cnt;\n                    if (cnt > best) best = cnt;\n                    id++;\n                }\n            }\n        }\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                if (grid[i][j] == 0) {\n                    int a = i > 0 ? label[i - 1][j] : 0;\n                    int b = i < n - 1 ? label[i + 1][j] : 0;\n                    int c = j > 0 ? label[i][j - 1] : 0;\n                    int d = j < n - 1 ? label[i][j + 1] : 0;\n                    int total = 1 + size[a];\n                    if (b != a) total += size[b];\n                    if (c != a && c != b) total += size[c];\n                    if (d != a && d != b && d != c) total += size[d];\n                    if (total > best) best = total;\n                }\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "75 / 75 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:09"
+  },
+  {
+    "title": "828. Count Unique Characters of All Substrings of a Given String",
+    "url": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/submissions/2215228730/",
+    "row": "828. Count Unique Characters of All Substrings of a Given String\nHard\nAccepted",
+    "code": "class Solution {\n    public int uniqueLetterString(String s) {\n        int n = s.length();\n        int[] last = new int[26];\n        int[] prev = new int[26];\n        java.util.Arrays.fill(last, -1);\n        java.util.Arrays.fill(prev, -1);\n        long res = 0;\n        for (int i = 0; i < n; i++) {\n            int c = s.charAt(i) - 'A';\n            if (last[c] >= 0) {\n                res += (long) (last[c] - prev[c]) * (i - last[c]);\n            }\n            prev[c] = last[c];\n            last[c] = i;\n        }\n        for (int c = 0; c < 26; c++) {\n            if (last[c] >= 0) {\n                res += (long) (last[c] - prev[c]) * (n - last[c]);\n            }\n        }\n        return (int) res;\n    }\n}",
+    "verdict": "76 / 76 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:09"
+  },
+  {
+    "title": "829. Consecutive Numbers Sum",
+    "url": "https://leetcode.com/problems/consecutive-numbers-sum/submissions/2215228903/",
+    "row": "829. Consecutive Numbers Sum\nHard\nAccepted",
+    "code": "class Solution {\n    public int consecutiveNumbersSum(int n) {\n        int count = 0;\n        for (long k = 1; k * (k + 1) / 2 <= n; k++) {\n            if ((n - k * (k - 1) / 2) % k == 0) count++;\n        }\n        return count;\n    }\n}",
+    "verdict": "170 / 170 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:09"
+  },
+  {
+    "title": "834. Sum of Distances in Tree",
+    "url": "https://leetcode.com/problems/sum-of-distances-in-tree/submissions/2215229062/",
+    "row": "834. Sum of Distances in Tree\nHard\nAccepted",
+    "code": "class Solution {\n    public int[] sumOfDistancesInTree(int n, int[][] edges) {\n        int[] head = new int[n];\n        java.util.Arrays.fill(head, -1);\n        int[] nxt = new int[2 * (n - 1)];\n        int[] to = new int[2 * (n - 1)];\n        int e = 0;\n        for (int[] ed : edges) {\n            to[e] = ed[1];\n            nxt[e] = head[ed[0]];\n            head[ed[0]] = e++;\n            to[e] = ed[0];\n            nxt[e] = head[ed[1]];\n            head[ed[1]] = e++;\n        }\n        int[] order = new int[n];\n        int[] parent = new int[n];\n        int[] depth = new int[n];\n        parent[0] = -1;\n        int qh = 0, qt = 0;\n        order[qt++] = 0;\n        long sumDepth = 0;\n        while (qh < qt) {\n            int u = order[qh++];\n            sumDepth += depth[u];\n            for (int i = head[u]; i != -1; i = nxt[i]) {\n                int v = to[i];\n                if (v != parent[u]) {\n                    parent[v] = u;\n                    depth[v] = depth[u] + 1;\n                    order[qt++] = v;\n                }\n            }\n        }\n        int[] cnt = new int[n];\n        java.util.Arrays.fill(cnt, 1);\n        for (int i = n - 1; i > 0; i--) {\n            int u = order[i];\n            cnt[parent[u]] += cnt[u];\n        }\n        int[] ans = new int[n];\n        ans[0] = (int) sumDepth;\n        for (int i = 1; i < n; i++) {\n            int u = order[i];\n            ans[u] = ans[parent[u]] - cnt[u] + (n - cnt[u]);\n        }\n        return ans;\n    }\n}",
+    "verdict": "74 / 74 testcases passed",
+    "submitted": "submitted at Dec 12, 2026 07:10"
+  }
+]

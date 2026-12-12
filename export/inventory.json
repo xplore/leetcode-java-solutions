@@ -2238,5 +2238,55 @@
     "title": "798. Smallest Rotation with Highest Score",
     "problemUrl": "https://leetcode.com/problems/smallest-rotation-with-highest-score/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "801. Minimum Swaps To Make Sequences Increasing",
+    "problemUrl": "https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "803. Bricks Falling When Hit",
+    "problemUrl": "https://leetcode.com/problems/bricks-falling-when-hit/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "805. Split Array With Same Average",
+    "problemUrl": "https://leetcode.com/problems/split-array-with-same-average/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "810. Chalkboard XOR Game",
+    "problemUrl": "https://leetcode.com/problems/chalkboard-xor-game/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "815. Bus Routes",
+    "problemUrl": "https://leetcode.com/problems/bus-routes/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "818. Race Car",
+    "problemUrl": "https://leetcode.com/problems/race-car/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "827. Making A Large Island",
+    "problemUrl": "https://leetcode.com/problems/making-a-large-island/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "828. Count Unique Characters of All Substrings of a Given String",
+    "problemUrl": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "829. Consecutive Numbers Sum",
+    "problemUrl": "https://leetcode.com/problems/consecutive-numbers-sum/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "834. Sum of Distances in Tree",
+    "problemUrl": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+    "difficulty": "Hard"
   }
 ]
