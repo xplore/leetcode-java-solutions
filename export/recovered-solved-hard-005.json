@@ -1,0 +1,82 @@
+[
+  {
+    "title": "879. Profitable Schemes",
+    "url": "https://leetcode.com/problems/profitable-schemes/submissions/2216682231/",
+    "row": "879. Profitable Schemes\nHard\nAccepted",
+    "code": "class Solution {\n    public int profitableSchemes(int n, int minProfit, int[] group, int[] profit) {\n        final int MOD = 1_000_000_007;\n        int[][] dp = new int[n + 1][minProfit + 1];\n        dp[0][0] = 1;\n        for (int k = 0; k < group.length; k++) {\n            int g = group[k], p = profit[k];\n            for (int i = n; i >= g; i--) {\n                for (int j = minProfit; j >= 0; j--) {\n                    int v = dp[i - g][j];\n                    if (v == 0) continue;\n                    int nj = Math.min(minProfit, j + p);\n                    int s = dp[i][nj] + v;\n                    if (s >= MOD) s -= MOD;\n                    dp[i][nj] = s;\n                }\n            }\n        }\n        long res = 0;\n        for (int i = 0; i <= n; i++) res += dp[i][minProfit];\n        return (int) (res % MOD);\n    }\n}",
+    "verdict": "45 / 45 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:32"
+  },
+  {
+    "title": "882. Reachable Nodes In Subdivided Graph",
+    "url": "https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/submissions/2216682428/",
+    "row": "882. Reachable Nodes In Subdivided Graph\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int reachableNodes(int[][] edges, int maxMoves, int n) {\n        int m = edges.length;\n        int[] head = new int[n];\n        Arrays.fill(head, -1);\n        int[] nxt = new int[2 * m], to = new int[2 * m], cnt = new int[2 * m];\n        int e = 0;\n        for (int[] ed : edges) {\n            to[e] = ed[1]; cnt[e] = ed[2]; nxt[e] = head[ed[0]]; head[ed[0]] = e++;\n            to[e] = ed[0]; cnt[e] = ed[2]; nxt[e] = head[ed[1]]; head[ed[1]] = e++;\n        }\n        int[] dist = new int[n];\n        Arrays.fill(dist, Integer.MAX_VALUE);\n        dist[0] = 0;\n        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));\n        pq.add(new int[]{0, 0});\n        while (!pq.isEmpty()) {\n            int[] cur = pq.poll();\n            int d = cur[0], u = cur[1];\n            if (d > dist[u]) continue;\n            for (int i = head[u]; i != -1; i = nxt[i]) {\n                long nd = (long) d + cnt[i] + 1;\n                if (nd <= maxMoves && nd < dist[to[i]]) {\n                    dist[to[i]] = (int) nd;\n                    pq.add(new int[]{(int) nd, to[i]});\n                }\n            }\n        }\n        int res = 0;\n        for (int i = 0; i < n; i++) if (dist[i] <= maxMoves) res++;\n        for (int[] ed : edges) {\n            int a = dist[ed[0]] <= maxMoves ? maxMoves - dist[ed[0]] : 0;\n            int b = dist[ed[1]] <= maxMoves ? maxMoves - dist[ed[1]] : 0;\n            res += Math.min(ed[2], a + b);\n        }\n        return res;\n    }\n}",
+    "verdict": "50 / 50 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:33"
+  },
+  {
+    "title": "887. Super Egg Drop",
+    "url": "https://leetcode.com/problems/super-egg-drop/submissions/2216682631/",
+    "row": "887. Super Egg Drop\nHard\nAccepted",
+    "code": "class Solution {\n    public int superEggDrop(int k, int n) {\n        int[] dp = new int[k + 1];\n        int m = 0;\n        while (dp[k] < n) {\n            m++;\n            for (int i = k; i >= 1; i--) dp[i] = dp[i] + dp[i - 1] + 1;\n        }\n        return m;\n    }\n}",
+    "verdict": "121 / 121 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:33"
+  },
+  {
+    "title": "891. Sum of Subsequence Widths",
+    "url": "https://leetcode.com/problems/sum-of-subsequence-widths/submissions/2216682806/",
+    "row": "891. Sum of Subsequence Widths\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int sumSubseqWidths(int[] nums) {\n        final long MOD = 1_000_000_007L;\n        Arrays.sort(nums);\n        int n = nums.length;\n        long pow = 1, res = 0;\n        for (int i = 0; i < n; i++) {\n            res = (res + (long) nums[i] % MOD * pow) % MOD;\n            res = (res - (long) nums[n - 1 - i] % MOD * pow % MOD + MOD) % MOD;\n            pow = pow * 2 % MOD;\n        }\n        return (int) res;\n    }\n}",
+    "verdict": "68 / 68 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:33"
+  },
+  {
+    "title": "899. Orderly Queue",
+    "url": "https://leetcode.com/problems/orderly-queue/submissions/2216682948/",
+    "row": "899. Orderly Queue\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public String orderlyQueue(String s, int k) {\n        if (k > 1) {\n            char[] c = s.toCharArray();\n            Arrays.sort(c);\n            return new String(c);\n        }\n        int n = s.length();\n        int i = 0, j = 1, l = 0;\n        while (i < n && j < n && l < n) {\n            char a = s.charAt((i + l) % n), b = s.charAt((j + l) % n);\n            if (a == b) { l++; continue; }\n            if (a > b) i += l + 1; else j += l + 1;\n            if (i == j) j++;\n            l = 0;\n        }\n        int st = Math.min(i, j);\n        return s.substring(st) + s.substring(0, st);\n    }\n}",
+    "verdict": "113 / 113 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:34"
+  },
+  {
+    "title": "913. Cat and Mouse",
+    "url": "https://leetcode.com/problems/cat-and-mouse/submissions/2216683172/",
+    "row": "913. Cat and Mouse\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int catMouseGame(int[][] graph) {\n        int n = graph.length;\n        // state: mouse, cat, turn (0 mouse, 1 cat); result 0 unknown, 1 mouse win, 2 cat win\n        int[][][] res = new int[n][n][2];\n        int[][][] deg = new int[n][n][2];\n        for (int m = 0; m < n; m++) {\n            for (int c = 0; c < n; c++) {\n                deg[m][c][0] = graph[m].length;\n                int d = graph[c].length;\n                for (int x : graph[c]) if (x == 0) { d--; break; }\n                deg[m][c][1] = d;\n            }\n        }\n        int[] queue = new int[n * n * 2];\n        int qh = 0, qt = 0;\n        for (int c = 1; c < n; c++) {\n            for (int t = 0; t < 2; t++) {\n                res[0][c][t] = 1;\n                queue[qt++] = (0 * n + c) * 2 + t;\n                res[c][c][t] = 2;\n                queue[qt++] = (c * n + c) * 2 + t;\n            }\n        }\n        while (qh < qt) {\n            int s = queue[qh++];\n            int t = s & 1, mc = s >> 1;\n            int m = mc / n, c = mc % n;\n            int r = res[m][c][t];\n            if (t == 0) {\n                // previous turn was cat's: cat moved from pc to c\n                for (int pc : graph[c]) {\n                    if (pc == 0 || res[m][pc][1] != 0) continue;\n                    if (r == 2) {\n                        res[m][pc][1] = 2;\n                        queue[qt++] = (m * n + pc) * 2 + 1;\n                    } else if (--deg[m][pc][1] == 0) {\n                        res[m][pc][1] = 1;\n                        queue[qt++] = (m * n + pc) * 2 + 1;\n                    }\n                }\n            } else {\n                for (int pm : graph[m]) {\n                    if (res[pm][c][0] != 0) continue;\n                    if (r == 1) {\n                        res[pm][c][0] = 1;\n                        queue[qt++] = (pm * n + c) * 2;\n                    } else if (--deg[pm][c][0] == 0) {\n                        res[pm][c][0] = 2;\n                        queue[qt++] = (pm * n + c) * 2;\n                    }\n                }\n            }\n        }\n        return res[1][2][0];\n    }\n}",
+    "verdict": "96 / 96 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:34"
+  },
+  {
+    "title": "924. Minimize Malware Spread",
+    "url": "https://leetcode.com/problems/minimize-malware-spread/submissions/2216683317/",
+    "row": "924. Minimize Malware Spread\nHard\nAccepted",
+    "code": "class Solution {\n    private int[] parent, size;\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n\n    public int minMalwareSpread(int[][] graph, int[] initial) {\n        int n = graph.length;\n        parent = new int[n];\n        size = new int[n];\n        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (graph[i][j] == 1) {\n                    int a = find(i), b = find(j);\n                    if (a != b) {\n                        if (size[a] < size[b]) { int t = a; a = b; b = t; }\n                        parent[b] = a;\n                        size[a] += size[b];\n                    }\n                }\n            }\n        }\n        int[] infected = new int[n];\n        for (int v : initial) infected[find(v)]++;\n        int best = Integer.MAX_VALUE, bestSave = -1;\n        for (int v : initial) {\n            int r = find(v);\n            int save = infected[r] == 1 ? size[r] : 0;\n            if (save > bestSave || (save == bestSave && v < best)) {\n                bestSave = save;\n                best = v;\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:34"
+  },
+  {
+    "title": "927. Three Equal Parts",
+    "url": "https://leetcode.com/problems/three-equal-parts/submissions/2216683538/",
+    "row": "927. Three Equal Parts\nHard\nAccepted",
+    "code": "class Solution {\n    public int[] threeEqualParts(int[] arr) {\n        int n = arr.length, ones = 0;\n        for (int v : arr) ones += v;\n        if (ones == 0) return new int[]{0, n - 1};\n        if (ones % 3 != 0) return new int[]{-1, -1};\n        int per = ones / 3;\n        int i1 = -1, i2 = -1, i3 = -1, c = 0;\n        for (int i = 0; i < n; i++) {\n            if (arr[i] == 1) {\n                c++;\n                if (c == 1) i1 = i;\n                else if (c == per + 1) i2 = i;\n                else if (c == 2 * per + 1) i3 = i;\n            }\n        }\n        int len = n - i3;\n        if (i1 + len > i2 || i2 + len > i3) return new int[]{-1, -1};\n        for (int k = 0; k < len; k++) {\n            if (arr[i1 + k] != arr[i2 + k] || arr[i2 + k] != arr[i3 + k]) return new int[]{-1, -1};\n        }\n        return new int[]{i1 + len - 1, i2 + len};\n    }\n}",
+    "verdict": "121 / 121 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:35"
+  },
+  {
+    "title": "928. Minimize Malware Spread II",
+    "url": "https://leetcode.com/problems/minimize-malware-spread-ii/submissions/2216683712/",
+    "row": "928. Minimize Malware Spread II\nHard\nAccepted",
+    "code": "class Solution {\n    private int[] parent, size;\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n\n    public int minMalwareSpread(int[][] graph, int[] initial) {\n        int n = graph.length;\n        boolean[] isInit = new boolean[n];\n        for (int v : initial) isInit[v] = true;\n        parent = new int[n];\n        size = new int[n];\n        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }\n        for (int i = 0; i < n; i++) {\n            if (isInit[i]) continue;\n            for (int j = i + 1; j < n; j++) {\n                if (!isInit[j] && graph[i][j] == 1) {\n                    int a = find(i), b = find(j);\n                    if (a != b) {\n                        if (size[a] < size[b]) { int t = a; a = b; b = t; }\n                        parent[b] = a;\n                        size[a] += size[b];\n                    }\n                }\n            }\n        }\n        int[] owner = new int[n];\n        java.util.Arrays.fill(owner, -1);\n        int[] save = new int[n];\n        for (int v : initial) {\n            for (int u = 0; u < n; u++) {\n                if (isInit[u] || graph[v][u] != 1) continue;\n                int r = find(u);\n                if (owner[r] == -2) continue;\n                if (owner[r] == -1) owner[r] = v;\n                else if (owner[r] != v) owner[r] = -2;\n            }\n        }\n        for (int r = 0; r < n; r++) {\n            if (!isInit[r] && find(r) == r && owner[r] >= 0) save[owner[r]] += size[r];\n        }\n        int best = n, bestSave = -1;\n        for (int v : initial) {\n            if (save[v] > bestSave || (save[v] == bestSave && v < best)) {\n                bestSave = save[v];\n                best = v;\n            }\n        }\n        return best;\n    }\n}",
+    "verdict": "48 / 48 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:35"
+  },
+  {
+    "title": "936. Stamping The Sequence",
+    "url": "https://leetcode.com/problems/stamping-the-sequence/submissions/2216683850/",
+    "row": "936. Stamping The Sequence\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[] movesToStamp(String stamp, String target) {\n        int m = stamp.length(), n = target.length();\n        char[] s = stamp.toCharArray(), t = target.toCharArray();\n        boolean[] done = new boolean[n - m + 1];\n        int[] order = new int[n];\n        int cnt = 0, replaced = 0;\n        boolean progress = true;\n        while (progress && replaced < n) {\n            progress = false;\n            for (int i = 0; i <= n - m; i++) {\n                if (done[i]) continue;\n                int real = 0;\n                boolean ok = true;\n                for (int j = 0; j < m; j++) {\n                    if (t[i + j] == '?') continue;\n                    if (t[i + j] != s[j]) { ok = false; break; }\n                    real++;\n                }\n                if (!ok || real == 0) continue;\n                for (int j = 0; j < m; j++) t[i + j] = '?';\n                done[i] = true;\n                order[cnt++] = i;\n                replaced += real;\n                progress = true;\n            }\n        }\n        if (replaced < n) return new int[0];\n        int[] res = new int[cnt];\n        for (int i = 0; i < cnt; i++) res[i] = order[cnt - 1 - i];\n        return res;\n    }\n}",
+    "verdict": "262 / 262 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:35"
+  }
+]

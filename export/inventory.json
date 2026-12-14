@@ -2288,5 +2288,55 @@
     "title": "834. Sum of Distances in Tree",
     "problemUrl": "https://leetcode.com/problems/sum-of-distances-in-tree/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "839. Similar String Groups",
+    "problemUrl": "https://leetcode.com/problems/similar-string-groups/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "843. Guess the Word",
+    "problemUrl": "https://leetcode.com/problems/guess-the-word/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "847. Shortest Path Visiting All Nodes",
+    "problemUrl": "https://leetcode.com/problems/shortest-path-visiting-all-nodes/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "850. Rectangle Area II",
+    "problemUrl": "https://leetcode.com/problems/rectangle-area-ii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "854. K-Similar Strings",
+    "problemUrl": "https://leetcode.com/problems/k-similar-strings/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "857. Minimum Cost to Hire K Workers",
+    "problemUrl": "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "862. Shortest Subarray with Sum at Least K",
+    "problemUrl": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "864. Shortest Path to Get All Keys",
+    "problemUrl": "https://leetcode.com/problems/shortest-path-to-get-all-keys/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "871. Minimum Number of Refueling Stops",
+    "problemUrl": "https://leetcode.com/problems/minimum-number-of-refueling-stops/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "878. Nth Magical Number",
+    "problemUrl": "https://leetcode.com/problems/nth-magical-number/",
+    "difficulty": "Hard"
   }
 ]
