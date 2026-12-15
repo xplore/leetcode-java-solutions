@@ -5520,6 +5520,54 @@
     "sha256": "bc7ed0bddf5f42986f0355afc2921c7dc9172bb9363b4a2bc34dab0bb189a322"
   },
   {
+    "id": 879,
+    "title": "879. Profitable Schemes",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0879.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0879/Solution.java",
+    "original": "submissions/p0879/Solution.java",
+    "submission": "https://leetcode.com/problems/profitable-schemes/submissions/2216682231/",
+    "verdict": "45 / 45 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:32",
+    "sha256": "9ab63cd3019ad8dbeb0a644c7b2d57b67045f1459d20490f0ba88a9914f1392e"
+  },
+  {
+    "id": 882,
+    "title": "882. Reachable Nodes In Subdivided Graph",
+    "module": "graphs",
+    "class": "io.github.xplore.leetcode.p0882.Solution",
+    "source": "graphs/src/main/java/io/github/xplore/leetcode/p0882/Solution.java",
+    "original": "submissions/p0882/Solution.java",
+    "submission": "https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/submissions/2216682428/",
+    "verdict": "50 / 50 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:33",
+    "sha256": "ba471b537359faf4848ee046bd213f9e7fd87591c8df2436f67427ba926feea0"
+  },
+  {
+    "id": 887,
+    "title": "887. Super Egg Drop",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0887.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0887/Solution.java",
+    "original": "submissions/p0887/Solution.java",
+    "submission": "https://leetcode.com/problems/super-egg-drop/submissions/2216682631/",
+    "verdict": "121 / 121 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:33",
+    "sha256": "a8d228d821d676e2b0920f903c16c6441be278d446b69a7fe7b4842974bdc4af"
+  },
+  {
+    "id": 891,
+    "title": "891. Sum of Subsequence Widths",
+    "module": "dynamic-programming",
+    "class": "io.github.xplore.leetcode.p0891.Solution",
+    "source": "dynamic-programming/src/main/java/io/github/xplore/leetcode/p0891/Solution.java",
+    "original": "submissions/p0891/Solution.java",
+    "submission": "https://leetcode.com/problems/sum-of-subsequence-widths/submissions/2216682806/",
+    "verdict": "68 / 68 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:33",
+    "sha256": "899e947c8f1d8a2fce12d5ab9f0bc51c92e9b35a92e45936d6c0fec7d67e8fca"
+  },
+  {
     "id": 895,
     "title": "895. Maximum Frequency Stack",
     "module": "arrays-strings",
@@ -5530,6 +5578,18 @@
     "verdict": "38 / 38 testcases passed",
     "submitted": "submitted at\u00a0Dec 03, 2026 21:46",
     "sha256": "5e07569dfea5906476b78fb0fc109a3269e9e0a7f982f7a0524887197a86ebb7"
+  },
+  {
+    "id": 899,
+    "title": "899. Orderly Queue",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0899.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0899/Solution.java",
+    "original": "submissions/p0899/Solution.java",
+    "submission": "https://leetcode.com/problems/orderly-queue/submissions/2216682948/",
+    "verdict": "113 / 113 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:34",
+    "sha256": "be07e4a0536a097d01ef9423083937273ab4eaac7b484250e14f13a7e63c5d11"
   },
   {
     "id": 902,
@@ -5568,6 +5628,18 @@
     "sha256": "671eb51601c29f19e08f7eb29dd48397a8620d18a0f5db87ea0a2d85878f05d6"
   },
   {
+    "id": 913,
+    "title": "913. Cat and Mouse",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0913.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0913/Solution.java",
+    "original": "submissions/p0913/Solution.java",
+    "submission": "https://leetcode.com/problems/cat-and-mouse/submissions/2216683172/",
+    "verdict": "96 / 96 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:34",
+    "sha256": "bbb2cbf503cefe62875a0b3e338cf44b1322aa00ff02490dc6595060a8d9b3ea"
+  },
+  {
     "id": 920,
     "title": "920. Number of Music Playlists",
     "module": "dynamic-programming",
@@ -5578,6 +5650,54 @@
     "verdict": "83 / 83 testcases passed",
     "submitted": "submitted at\u00a0Dec 03, 2026 21:54",
     "sha256": "05f20230c61e1cf92996b0556d58dca7fbecc1ad0a12d267a307ee46ad525f4d"
+  },
+  {
+    "id": 924,
+    "title": "924. Minimize Malware Spread",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0924.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0924/Solution.java",
+    "original": "submissions/p0924/Solution.java",
+    "submission": "https://leetcode.com/problems/minimize-malware-spread/submissions/2216683317/",
+    "verdict": "71 / 71 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:34",
+    "sha256": "c888b16fe90210cbccfa7ac1c006d4c118fc8767426c5a6b201c225fbb1958b4"
+  },
+  {
+    "id": 927,
+    "title": "927. Three Equal Parts",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0927.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0927/Solution.java",
+    "original": "submissions/p0927/Solution.java",
+    "submission": "https://leetcode.com/problems/three-equal-parts/submissions/2216683538/",
+    "verdict": "121 / 121 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:35",
+    "sha256": "09a9fdfd0e0a51e7fd3ae451f09e1e195bc21bfcfec535c6a0296c633272a11a"
+  },
+  {
+    "id": 928,
+    "title": "928. Minimize Malware Spread II",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0928.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0928/Solution.java",
+    "original": "submissions/p0928/Solution.java",
+    "submission": "https://leetcode.com/problems/minimize-malware-spread-ii/submissions/2216683712/",
+    "verdict": "48 / 48 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:35",
+    "sha256": "97cd9f4d80f353d959ff7fe93da682f7ff7177c9b707de3b1b21742f14c531ce"
+  },
+  {
+    "id": 936,
+    "title": "936. Stamping The Sequence",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p0936.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p0936/Solution.java",
+    "original": "submissions/p0936/Solution.java",
+    "submission": "https://leetcode.com/problems/stamping-the-sequence/submissions/2216683850/",
+    "verdict": "262 / 262 testcases passed",
+    "submitted": "submitted at\u00a0Dec 14, 2026 07:35",
+    "sha256": "5d10bccaab880fbee8e3fbce61965d4ea8686bf02091cb7a75e3cb08bbca61be"
   },
   {
     "id": 940,

@@ -1,0 +1,82 @@
+[
+  {
+    "title": "943. Find the Shortest Superstring",
+    "url": "https://leetcode.com/problems/find-the-shortest-superstring/submissions/2217463158/",
+    "row": "943. Find the Shortest Superstring\nHard\nAccepted",
+    "code": "class Solution {\n    public String shortestSuperstring(String[] words) {\n        int n = words.length;\n        int[][] ov = new int[n][n];\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                if (i == j) continue;\n                String a = words[i], b = words[j];\n                int m = Math.min(a.length(), b.length());\n                for (int k = m - 1; k > 0; k--) {\n                    if (a.regionMatches(a.length() - k, b, 0, k)) {\n                        ov[i][j] = k;\n                        break;\n                    }\n                }\n            }\n        }\n        int full = 1 << n;\n        int[][] dp = new int[full][n];\n        int[][] par = new int[full][n];\n        for (int mask = 1; mask < full; mask++) {\n            for (int j = 0; j < n; j++) {\n                if ((mask & (1 << j)) == 0) continue;\n                int prev = mask ^ (1 << j);\n                if (prev == 0) {\n                    dp[mask][j] = 0;\n                    par[mask][j] = -1;\n                    continue;\n                }\n                int best = -1, bi = -1;\n                for (int i = 0; i < n; i++) {\n                    if ((prev & (1 << i)) == 0) continue;\n                    int v = dp[prev][i] + ov[i][j];\n                    if (v > best) {\n                        best = v;\n                        bi = i;\n                    }\n                }\n                dp[mask][j] = best;\n                par[mask][j] = bi;\n            }\n        }\n        int mask = full - 1, last = 0;\n        for (int j = 1; j < n; j++) if (dp[mask][j] > dp[mask][last]) last = j;\n        int[] order = new int[n];\n        int idx = n - 1;\n        while (last != -1) {\n            order[idx--] = last;\n            int p = par[mask][last];\n            mask ^= (1 << last);\n            last = p;\n        }\n        StringBuilder sb = new StringBuilder(words[order[0]]);\n        for (int i = 1; i < n; i++) {\n            sb.append(words[order[i]], ov[order[i - 1]][order[i]], words[order[i]].length());\n        }\n        return sb.toString();\n    }\n}",
+    "verdict": "85 / 85 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:32"
+  },
+  {
+    "title": "952. Largest Component Size by Common Factor",
+    "url": "https://leetcode.com/problems/largest-component-size-by-common-factor/submissions/2217463302/",
+    "row": "952. Largest Component Size by Common Factor\nHard\nAccepted",
+    "code": "class Solution {\n    private int[] parent;\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n\n    public int largestComponentSize(int[] nums) {\n        int max = 0;\n        for (int v : nums) if (v > max) max = v;\n        parent = new int[max + 1];\n        for (int i = 0; i <= max; i++) parent[i] = i;\n        for (int v : nums) {\n            int x = v;\n            for (int p = 2; (long) p * p <= x; p++) {\n                if (x % p == 0) {\n                    int a = find(v), b = find(p);\n                    if (a != b) parent[a] = b;\n                    while (x % p == 0) x /= p;\n                }\n            }\n            if (x > 1) {\n                int a = find(v), b = find(x);\n                if (a != b) parent[a] = b;\n            }\n        }\n        int[] count = new int[max + 1];\n        int best = 0;\n        for (int v : nums) {\n            int r = find(v);\n            if (++count[r] > best) best = count[r];\n        }\n        return best;\n    }\n}",
+    "verdict": "109 / 109 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:32"
+  },
+  {
+    "title": "956. Tallest Billboard",
+    "url": "https://leetcode.com/problems/tallest-billboard/submissions/2217463433/",
+    "row": "956. Tallest Billboard\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int tallestBillboard(int[] rods) {\n        int sum = 0;\n        for (int r : rods) sum += r;\n        int half = sum / 2;\n        int[] dp = new int[half + 1];\n        Arrays.fill(dp, -1);\n        dp[0] = 0;\n        int[] tmp = new int[half + 1];\n        for (int r : rods) {\n            System.arraycopy(dp, 0, tmp, 0, half + 1);\n            for (int d = 0; d <= half; d++) {\n                if (dp[d] < 0) continue;\n                int taller = dp[d];\n                if (d + r <= half && tmp[d + r] < taller + r) tmp[d + r] = taller + r;\n                if (r <= d) {\n                    if (tmp[d - r] < taller) tmp[d - r] = taller;\n                } else {\n                    int nd = r - d;\n                    if (nd <= half && tmp[nd] < taller - d + r) tmp[nd] = taller - d + r;\n                }\n            }\n            int[] t = dp;\n            dp = tmp;\n            tmp = t;\n        }\n        return dp[0];\n    }\n}",
+    "verdict": "80 / 80 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:32"
+  },
+  {
+    "title": "960. Delete Columns to Make Sorted III",
+    "url": "https://leetcode.com/problems/delete-columns-to-make-sorted-iii/submissions/2217463609/",
+    "row": "960. Delete Columns to Make Sorted III\nHard\nAccepted",
+    "code": "class Solution {\n    public int minDeletionSize(String[] strs) {\n        int n = strs.length, m = strs[0].length();\n        char[][] g = new char[n][];\n        for (int i = 0; i < n; i++) g[i] = strs[i].toCharArray();\n        int[] dp = new int[m];\n        int best = 0;\n        for (int j = 0; j < m; j++) {\n            dp[j] = 1;\n            for (int i = 0; i < j; i++) {\n                if (dp[i] + 1 <= dp[j]) continue;\n                boolean ok = true;\n                for (int r = 0; r < n; r++) {\n                    if (g[r][i] > g[r][j]) {\n                        ok = false;\n                        break;\n                    }\n                }\n                if (ok) dp[j] = dp[i] + 1;\n            }\n            if (dp[j] > best) best = dp[j];\n        }\n        return m - best;\n    }\n}",
+    "verdict": "132 / 132 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:32"
+  },
+  {
+    "title": "964. Least Operators to Express Number",
+    "url": "https://leetcode.com/problems/least-operators-to-express-number/submissions/2217463748/",
+    "row": "964. Least Operators to Express Number\nHard\nAccepted",
+    "code": "class Solution {\n    public int leastOpsExpressTarget(int x, int target) {\n        long pos = 0, neg = 0;\n        int k = 0;\n        long t = target;\n        while (t > 0) {\n            int cur = (int) (t % x);\n            t /= x;\n            if (k == 0) {\n                pos = cur * 2;\n                neg = (x - cur) * 2;\n            } else {\n                long pos2 = Math.min(cur * k + pos, (cur + 1) * k + neg);\n                long neg2 = Math.min((x - cur) * k + pos, (x - cur - 1) * k + neg);\n                pos = pos2;\n                neg = neg2;\n            }\n            k++;\n        }\n        return (int) (Math.min(pos, k + neg) - 1);\n    }\n}",
+    "verdict": "162 / 162 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:33"
+  },
+  {
+    "title": "968. Binary Tree Cameras",
+    "url": "https://leetcode.com/problems/binary-tree-cameras/submissions/2217463881/",
+    "row": "968. Binary Tree Cameras\nHard\nAccepted",
+    "code": "class Solution {\n    private int cameras;\n\n    // 0: not covered, 1: covered without camera, 2: has camera\n    private int dfs(TreeNode node) {\n        if (node == null) return 1;\n        int l = dfs(node.left);\n        int r = dfs(node.right);\n        if (l == 0 || r == 0) {\n            cameras++;\n            return 2;\n        }\n        return (l == 2 || r == 2) ? 1 : 0;\n    }\n\n    public int minCameraCover(TreeNode root) {\n        cameras = 0;\n        if (dfs(root) == 0) cameras++;\n        return cameras;\n    }\n}",
+    "verdict": "171 / 171 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:33"
+  },
+  {
+    "title": "972. Equal Rational Numbers",
+    "url": "https://leetcode.com/problems/equal-rational-numbers/submissions/2217464023/",
+    "row": "972. Equal Rational Numbers\nHard\nAccepted",
+    "code": "class Solution {\n    private static final long[] POW = {1L, 10L, 100L, 1000L, 10000L, 100000L};\n\n    // returns {numerator, denominator}\n    private long[] parse(String s) {\n        int dot = s.indexOf('.');\n        if (dot < 0) return new long[]{Long.parseLong(s), 1L};\n        long intPart = Long.parseLong(s.substring(0, dot));\n        String frac = s.substring(dot + 1);\n        int open = frac.indexOf('(');\n        String nonRep = open < 0 ? frac : frac.substring(0, open);\n        String rep = open < 0 ? \"\" : frac.substring(open + 1, frac.length() - 1);\n        int a = nonRep.length(), b = rep.length();\n        long num = intPart, den = 1;\n        if (a > 0) {\n            num = intPart * POW[a] + Long.parseLong(nonRep);\n            den = POW[a];\n        }\n        if (b > 0) {\n            long repVal = Long.parseLong(rep);\n            long repDen = POW[b] - 1;\n            // value = (num/den) + repVal / (10^a * repDen)\n            long d2 = den * repDen;\n            num = num * repDen + repVal;\n            den = d2;\n        }\n        return new long[]{num, den};\n    }\n\n    public boolean isRationalEqual(String s, String t) {\n        long[] x = parse(s), y = parse(t);\n        return x[0] * y[1] == y[0] * x[1];\n    }\n}",
+    "verdict": "74 / 74 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:33"
+  },
+  {
+    "title": "975. Odd Even Jump",
+    "url": "https://leetcode.com/problems/odd-even-jump/submissions/2217464166/",
+    "row": "975. Odd Even Jump\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int oddEvenJumps(int[] arr) {\n        int n = arr.length;\n        long[] keys = new long[n];\n        for (int i = 0; i < n; i++) keys[i] = ((long) arr[i] << 20) | i;\n        Arrays.sort(keys);\n        int[] odd = new int[n];\n        int[] even = new int[n];\n        Arrays.fill(odd, -1);\n        Arrays.fill(even, -1);\n        int[] stack = new int[n];\n        int sp = 0;\n        // odd jump: smallest value >= arr[i], smallest index\n        for (int k = 0; k < n; k++) {\n            int i = (int) (keys[k] & 0xFFFFF);\n            while (sp > 0 && stack[sp - 1] < i) odd[stack[--sp]] = i;\n            stack[sp++] = i;\n        }\n        for (int i = 0; i < n; i++) keys[i] = ((long) (100000 - arr[i]) << 20) | i;\n        Arrays.sort(keys);\n        sp = 0;\n        // even jump: largest value <= arr[i], smallest index\n        for (int k = 0; k < n; k++) {\n            int i = (int) (keys[k] & 0xFFFFF);\n            while (sp > 0 && stack[sp - 1] < i) even[stack[--sp]] = i;\n            stack[sp++] = i;\n        }\n        boolean[] higher = new boolean[n];\n        boolean[] lower = new boolean[n];\n        higher[n - 1] = true;\n        lower[n - 1] = true;\n        int ans = 1;\n        for (int i = n - 2; i >= 0; i--) {\n            if (odd[i] >= 0) higher[i] = lower[odd[i]];\n            if (even[i] >= 0) lower[i] = higher[even[i]];\n            if (higher[i]) ans++;\n        }\n        return ans;\n    }\n}",
+    "verdict": "65 / 65 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:33"
+  },
+  {
+    "title": "980. Unique Paths III",
+    "url": "https://leetcode.com/problems/unique-paths-iii/submissions/2217464293/",
+    "row": "980. Unique Paths III\nHard\nAccepted",
+    "code": "class Solution {\n    private int[][] g;\n    private int rows, cols, total, result;\n\n    public int uniquePathsIII(int[][] grid) {\n        g = grid;\n        rows = grid.length;\n        cols = grid[0].length;\n        int sr = 0, sc = 0;\n        total = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j < cols; j++) {\n                if (g[i][j] == 1) {\n                    sr = i;\n                    sc = j;\n                }\n                if (g[i][j] != -1) total++;\n            }\n        }\n        result = 0;\n        dfs(sr, sc, 1);\n        return result;\n    }\n\n    private void dfs(int r, int c, int visited) {\n        if (g[r][c] == 2) {\n            if (visited == total) result++;\n            return;\n        }\n        int old = g[r][c];\n        g[r][c] = -1;\n        if (r > 0 && g[r - 1][c] != -1) dfs(r - 1, c, visited + 1);\n        if (r + 1 < rows && g[r + 1][c] != -1) dfs(r + 1, c, visited + 1);\n        if (c > 0 && g[r][c - 1] != -1) dfs(r, c - 1, visited + 1);\n        if (c + 1 < cols && g[r][c + 1] != -1) dfs(r, c + 1, visited + 1);\n        g[r][c] = old;\n    }\n}",
+    "verdict": "39 / 39 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:33"
+  },
+  {
+    "title": "982. Triples with Bitwise AND Equal To Zero",
+    "url": "https://leetcode.com/problems/triples-with-bitwise-and-equal-to-zero/submissions/2217464408/",
+    "row": "982. Triples with Bitwise AND Equal To Zero\nHard\nAccepted",
+    "code": "class Solution {\n    public int countTriplets(int[] nums) {\n        int[] cnt = new int[1 << 16];\n        for (int a : nums) {\n            for (int b : nums) cnt[a & b]++;\n        }\n        int res = 0;\n        for (int c : nums) {\n            int comp = ~c & 0xFFFF;\n            int sub = comp;\n            while (true) {\n                res += cnt[sub];\n                if (sub == 0) break;\n                sub = (sub - 1) & comp;\n            }\n        }\n        return res;\n    }\n}",
+    "verdict": "28 / 28 testcases passed",
+    "submitted": "submitted at Dec 15, 2026 07:34"
+  }
+]
