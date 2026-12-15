@@ -2338,5 +2338,55 @@
     "title": "878. Nth Magical Number",
     "problemUrl": "https://leetcode.com/problems/nth-magical-number/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "879. Profitable Schemes",
+    "problemUrl": "https://leetcode.com/problems/profitable-schemes/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "882. Reachable Nodes In Subdivided Graph",
+    "problemUrl": "https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "887. Super Egg Drop",
+    "problemUrl": "https://leetcode.com/problems/super-egg-drop/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "891. Sum of Subsequence Widths",
+    "problemUrl": "https://leetcode.com/problems/sum-of-subsequence-widths/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "899. Orderly Queue",
+    "problemUrl": "https://leetcode.com/problems/orderly-queue/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "913. Cat and Mouse",
+    "problemUrl": "https://leetcode.com/problems/cat-and-mouse/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "924. Minimize Malware Spread",
+    "problemUrl": "https://leetcode.com/problems/minimize-malware-spread/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "927. Three Equal Parts",
+    "problemUrl": "https://leetcode.com/problems/three-equal-parts/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "928. Minimize Malware Spread II",
+    "problemUrl": "https://leetcode.com/problems/minimize-malware-spread-ii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "936. Stamping The Sequence",
+    "problemUrl": "https://leetcode.com/problems/stamping-the-sequence/",
+    "difficulty": "Hard"
   }
 ]

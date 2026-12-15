@@ -1,6 +1,6 @@
 # LeetCode Java Solutions
 
-**468 accepted solutions: 321 Medium, 143 Hard, and 4 Easy.**
+**478 accepted solutions: 321 Medium, 153 Hard, and 4 Easy.**
 
 Accepted Java submissions recovered from the December 3–4, 2026 practice sessions, organized as a Java 17 Maven project.
 
