@@ -2388,5 +2388,105 @@
     "title": "936. Stamping The Sequence",
     "problemUrl": "https://leetcode.com/problems/stamping-the-sequence/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "987. Vertical Order Traversal of a Binary Tree",
+    "problemUrl": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "992. Subarrays with K Different Integers",
+    "problemUrl": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "995. Minimum Number of K Consecutive Bit Flips",
+    "problemUrl": "https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "996. Number of Squareful Arrays",
+    "problemUrl": "https://leetcode.com/problems/number-of-squareful-arrays/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1000. Minimum Cost to Merge Stones",
+    "problemUrl": "https://leetcode.com/problems/minimum-cost-to-merge-stones/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1001. Grid Illumination",
+    "problemUrl": "https://leetcode.com/problems/grid-illumination/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1012. Numbers With Repeated Digits",
+    "problemUrl": "https://leetcode.com/problems/numbers-with-repeated-digits/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1028. Recover a Tree From Preorder Traversal",
+    "problemUrl": "https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1032. Stream of Characters",
+    "problemUrl": "https://leetcode.com/problems/stream-of-characters/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1036. Escape a Large Maze",
+    "problemUrl": "https://leetcode.com/problems/escape-a-large-maze/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "943. Find the Shortest Superstring",
+    "problemUrl": "https://leetcode.com/problems/find-the-shortest-superstring/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "952. Largest Component Size by Common Factor",
+    "problemUrl": "https://leetcode.com/problems/largest-component-size-by-common-factor/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "956. Tallest Billboard",
+    "problemUrl": "https://leetcode.com/problems/tallest-billboard/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "960. Delete Columns to Make Sorted III",
+    "problemUrl": "https://leetcode.com/problems/delete-columns-to-make-sorted-iii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "964. Least Operators to Express Number",
+    "problemUrl": "https://leetcode.com/problems/least-operators-to-express-number/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "968. Binary Tree Cameras",
+    "problemUrl": "https://leetcode.com/problems/binary-tree-cameras/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "972. Equal Rational Numbers",
+    "problemUrl": "https://leetcode.com/problems/equal-rational-numbers/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "975. Odd Even Jump",
+    "problemUrl": "https://leetcode.com/problems/odd-even-jump/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "980. Unique Paths III",
+    "problemUrl": "https://leetcode.com/problems/unique-paths-iii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "982. Triples with Bitwise AND Equal To Zero",
+    "problemUrl": "https://leetcode.com/problems/triples-with-bitwise-and-equal-to-zero/",
+    "difficulty": "Hard"
   }
 ]

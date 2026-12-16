@@ -1,8 +1,8 @@
 # LeetCode Java Solutions
 
-**478 accepted solutions: 321 Medium, 153 Hard, and 4 Easy.**
+**498 accepted solutions: 321 Medium, 173 Hard, and 4 Easy.**
 
-Accepted Java submissions recovered from the December 3–4, 2026 practice sessions, organized as a Java 17 Maven project.
+Accepted Java submissions from my LeetCode practice, organized as a Java 17 Maven project.
 
 ## Browse
 
@@ -56,9 +56,9 @@ LeetCode signatures and algorithms are preserved. Buildable copies add a package
 
 `SolBase.rand7()` uses Java's random-number generator as a local substitute for the judge-provided API. The accepted solution using that API is unchanged.
 
-## Provenance and regeneration
+## Build and verification
 
-The `export/` checkpoint files contain recovered source and submission metadata. Run `python3 tools/build_project.py` to regenerate the modules, manifest, and index. Original source hashes are verified by `tools/verify.py`.
+The `export/` files hold the source and submission metadata. Run `python3 tools/build_project.py` to rebuild the modules, manifest, and index. Original source hashes are verified by `tools/verify.py`.
 
 The accepted status records LeetCode's judge result for each original submission. Local regression checks cover selected algorithms and integration edge cases; they do not reproduce LeetCode's private test suite.
 
