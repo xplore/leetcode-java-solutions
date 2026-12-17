@@ -2488,5 +2488,55 @@
     "title": "982. Triples with Bitwise AND Equal To Zero",
     "problemUrl": "https://leetcode.com/problems/triples-with-bitwise-and-equal-to-zero/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "1044. Longest Duplicate Substring",
+    "problemUrl": "https://leetcode.com/problems/longest-duplicate-substring/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1074. Number of Submatrices That Sum to Target",
+    "problemUrl": "https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1092. Shortest Common Supersequence",
+    "problemUrl": "https://leetcode.com/problems/shortest-common-supersequence/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1095. Find in Mountain Array",
+    "problemUrl": "https://leetcode.com/problems/find-in-mountain-array/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1096. Brace Expansion II",
+    "problemUrl": "https://leetcode.com/problems/brace-expansion-ii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1106. Parsing A Boolean Expression",
+    "problemUrl": "https://leetcode.com/problems/parsing-a-boolean-expression/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1125. Smallest Sufficient Team",
+    "problemUrl": "https://leetcode.com/problems/smallest-sufficient-team/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1147. Longest Chunked Palindrome Decomposition",
+    "problemUrl": "https://leetcode.com/problems/longest-chunked-palindrome-decomposition/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1163. Last Substring in Lexicographical Order",
+    "problemUrl": "https://leetcode.com/problems/last-substring-in-lexicographical-order/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1178. Number of Valid Words for Each Puzzle",
+    "problemUrl": "https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/",
+    "difficulty": "Hard"
   }
 ]

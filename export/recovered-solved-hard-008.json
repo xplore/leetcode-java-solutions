@@ -1,0 +1,82 @@
+[
+  {
+    "title": "1044. Longest Duplicate Substring",
+    "url": "https://leetcode.com/problems/longest-duplicate-substring/submissions/2219077537/",
+    "row": "1044. Longest Duplicate Substring\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    private char[] c;\n    private long[] h1, h2, p1, p2;\n    private static final long M1 = 1000000007L, M2 = 998244353L;\n\n    public String longestDupSubstring(String s) {\n        int n = s.length();\n        c = s.toCharArray();\n        Random rnd = new Random();\n        long b1 = 131 + rnd.nextInt(100000), b2 = 137 + rnd.nextInt(100000);\n        h1 = new long[n + 1];\n        h2 = new long[n + 1];\n        p1 = new long[n + 1];\n        p2 = new long[n + 1];\n        p1[0] = 1;\n        p2[0] = 1;\n        for (int i = 0; i < n; i++) {\n            h1[i + 1] = (h1[i] * b1 + c[i]) % M1;\n            h2[i + 1] = (h2[i] * b2 + c[i]) % M2;\n            p1[i + 1] = p1[i] * b1 % M1;\n            p2[i + 1] = p2[i] * b2 % M2;\n        }\n        int lo = 1, hi = n - 1, start = -1, len = 0;\n        while (lo <= hi) {\n            int mid = (lo + hi) >>> 1;\n            int pos = find(mid, n, s);\n            if (pos >= 0) {\n                start = pos;\n                len = mid;\n                lo = mid + 1;\n            } else {\n                hi = mid - 1;\n            }\n        }\n        return start < 0 ? \"\" : s.substring(start, start + len);\n    }\n\n    private int find(int len, int n, String s) {\n        HashMap<Long, Integer> seen = new HashMap<>(n * 2);\n        for (int i = 0; i + len <= n; i++) {\n            long a = ((h1[i + len] - h1[i] * p1[len]) % M1 + M1) % M1;\n            long b = ((h2[i + len] - h2[i] * p2[len]) % M2 + M2) % M2;\n            long key = a * M2 + b;\n            Integer j = seen.get(key);\n            if (j == null) {\n                seen.put(key, i);\n            } else if (s.regionMatches(j, s, i, len)) {\n                return i;\n            }\n        }\n        return -1;\n    }\n}",
+    "verdict": "70 / 70 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:31"
+  },
+  {
+    "title": "1074. Number of Submatrices That Sum to Target",
+    "url": "https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/submissions/2219077727/",
+    "row": "1074. Number of Submatrices That Sum to Target\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int numSubmatrixSumTarget(int[][] matrix, int target) {\n        int m = matrix.length, n = matrix[0].length;\n        int[][] a = matrix;\n        int rows = m, cols = n;\n        if (m > n) {\n            a = new int[n][m];\n            for (int i = 0; i < m; i++) {\n                for (int j = 0; j < n; j++) {\n                    a[j][i] = matrix[i][j];\n                }\n            }\n            rows = n;\n            cols = m;\n        }\n        int ans = 0;\n        int[] col = new int[cols];\n        HashMap<Integer, Integer> map = new HashMap<>();\n        for (int i = 0; i < rows; i++) {\n            Arrays.fill(col, 0);\n            for (int j = i; j < rows; j++) {\n                map.clear();\n                map.put(0, 1);\n                int sum = 0;\n                int[] row = a[j];\n                for (int k = 0; k < cols; k++) {\n                    col[k] += row[k];\n                    sum += col[k];\n                    Integer v = map.get(sum - target);\n                    if (v != null) {\n                        ans += v;\n                    }\n                    map.merge(sum, 1, Integer::sum);\n                }\n            }\n        }\n        return ans;\n    }\n}",
+    "verdict": "40 / 40 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:31"
+  },
+  {
+    "title": "1092. Shortest Common Supersequence",
+    "url": "https://leetcode.com/problems/shortest-common-supersequence/submissions/2219077900/",
+    "row": "1092. Shortest Common Supersequence\nHard\nAccepted",
+    "code": "class Solution {\n    public String shortestCommonSupersequence(String str1, String str2) {\n        int n = str1.length(), m = str2.length();\n        int[][] dp = new int[n + 1][m + 1];\n        for (int i = n - 1; i >= 0; i--) {\n            for (int j = m - 1; j >= 0; j--) {\n                if (str1.charAt(i) == str2.charAt(j)) {\n                    dp[i][j] = dp[i + 1][j + 1] + 1;\n                } else {\n                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);\n                }\n            }\n        }\n        StringBuilder sb = new StringBuilder(n + m - dp[0][0]);\n        int i = 0, j = 0;\n        while (i < n && j < m) {\n            char x = str1.charAt(i), y = str2.charAt(j);\n            if (x == y) {\n                sb.append(x);\n                i++;\n                j++;\n            } else if (dp[i + 1][j] >= dp[i][j + 1]) {\n                sb.append(x);\n                i++;\n            } else {\n                sb.append(y);\n                j++;\n            }\n        }\n        sb.append(str1, i, n);\n        sb.append(str2, j, m);\n        return sb.toString();\n    }\n}",
+    "verdict": "50 / 50 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:32"
+  },
+  {
+    "title": "1095. Find in Mountain Array",
+    "url": "https://leetcode.com/problems/find-in-mountain-array/submissions/2219078047/",
+    "row": "1095. Find in Mountain Array\nHard\nAccepted",
+    "code": "class Solution {\n    public int findInMountainArray(int target, MountainArray mountainArr) {\n        int n = mountainArr.length();\n        int lo = 0, hi = n - 1;\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (mountainArr.get(mid) < mountainArr.get(mid + 1)) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        int peak = lo;\n        lo = 0;\n        hi = peak;\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (mountainArr.get(mid) < target) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        if (mountainArr.get(lo) == target) {\n            return lo;\n        }\n        lo = peak + 1;\n        hi = n - 1;\n        if (lo > hi) {\n            return -1;\n        }\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (mountainArr.get(mid) > target) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return mountainArr.get(lo) == target ? lo : -1;\n    }\n}",
+    "verdict": "81 / 81 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:32"
+  },
+  {
+    "title": "1096. Brace Expansion II",
+    "url": "https://leetcode.com/problems/brace-expansion-ii/submissions/2219078214/",
+    "row": "1096. Brace Expansion II\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    private String s;\n    private int pos;\n\n    public List<String> braceExpansionII(String expression) {\n        s = expression;\n        pos = 0;\n        return new ArrayList<>(parseExpr());\n    }\n\n    private TreeSet<String> parseExpr() {\n        TreeSet<String> res = new TreeSet<>(parseTerm());\n        while (pos < s.length() && s.charAt(pos) == ',') {\n            pos++;\n            res.addAll(parseTerm());\n        }\n        return res;\n    }\n\n    private TreeSet<String> parseTerm() {\n        TreeSet<String> cur = new TreeSet<>();\n        cur.add(\"\");\n        while (pos < s.length()) {\n            char ch = s.charAt(pos);\n            TreeSet<String> f;\n            if (ch == '{') {\n                pos++;\n                f = parseExpr();\n                pos++;\n            } else if (ch >= 'a' && ch <= 'z') {\n                pos++;\n                f = new TreeSet<>();\n                f.add(String.valueOf(ch));\n            } else {\n                break;\n            }\n            TreeSet<String> next = new TreeSet<>();\n            for (String a : cur) {\n                for (String b : f) {\n                    next.add(a + b);\n                }\n            }\n            cur = next;\n        }\n        return cur;\n    }\n}",
+    "verdict": "117 / 117 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:32"
+  },
+  {
+    "title": "1106. Parsing A Boolean Expression",
+    "url": "https://leetcode.com/problems/parsing-a-boolean-expression/submissions/2219078356/",
+    "row": "1106. Parsing A Boolean Expression\nHard\nAccepted",
+    "code": "class Solution {\n    private String s;\n    private int i;\n\n    public boolean parseBoolExpr(String expression) {\n        s = expression;\n        i = 0;\n        return parse();\n    }\n\n    private boolean parse() {\n        char c = s.charAt(i++);\n        if (c == 't') {\n            return true;\n        }\n        if (c == 'f') {\n            return false;\n        }\n        i++;\n        boolean res;\n        if (c == '!') {\n            res = !parse();\n        } else {\n            res = c == '&';\n            while (s.charAt(i) != ')') {\n                if (s.charAt(i) == ',') {\n                    i++;\n                    continue;\n                }\n                boolean v = parse();\n                res = c == '&' ? (res && v) : (res || v);\n            }\n        }\n        i++;\n        return res;\n    }\n}",
+    "verdict": "78 / 78 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:32"
+  },
+  {
+    "title": "1125. Smallest Sufficient Team",
+    "url": "https://leetcode.com/problems/smallest-sufficient-team/submissions/2219078509/",
+    "row": "1125. Smallest Sufficient Team\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[] smallestSufficientTeam(String[] req_skills, List<List<String>> people) {\n        int n = req_skills.length;\n        HashMap<String, Integer> idx = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            idx.put(req_skills[i], i);\n        }\n        int p = people.size();\n        int[] sk = new int[p];\n        for (int i = 0; i < p; i++) {\n            for (String s : people.get(i)) {\n                Integer k = idx.get(s);\n                if (k != null) {\n                    sk[i] |= 1 << k;\n                }\n            }\n        }\n        int full = (1 << n) - 1;\n        long[] dp = new long[full + 1];\n        Arrays.fill(dp, -1L);\n        dp[0] = 0;\n        for (int mask = 0; mask < full; mask++) {\n            if (dp[mask] < 0) {\n                continue;\n            }\n            for (int i = 0; i < p; i++) {\n                int nm = mask | sk[i];\n                if (nm == mask) {\n                    continue;\n                }\n                long t = dp[mask] | (1L << i);\n                if (dp[nm] < 0 || Long.bitCount(t) < Long.bitCount(dp[nm])) {\n                    dp[nm] = t;\n                }\n            }\n        }\n        long best = dp[full];\n        int[] res = new int[Long.bitCount(best)];\n        int k = 0;\n        for (int i = 0; i < p; i++) {\n            if ((best >> i & 1L) != 0) {\n                res[k++] = i;\n            }\n        }\n        return res;\n    }\n}",
+    "verdict": "38 / 38 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:33"
+  },
+  {
+    "title": "1147. Longest Chunked Palindrome Decomposition",
+    "url": "https://leetcode.com/problems/longest-chunked-palindrome-decomposition/submissions/2219078635/",
+    "row": "1147. Longest Chunked Palindrome Decomposition\nHard\nAccepted",
+    "code": "class Solution {\n    public int longestDecomposition(String text) {\n        char[] c = text.toCharArray();\n        int n = c.length;\n        final long mod = 1000000007L, base = 131L;\n        int l = 0, r = n - 1, ans = 0;\n        while (l <= r) {\n            long pre = 0, suf = 0, pw = 1;\n            boolean found = false;\n            for (int k = 1; l + k - 1 < r - k + 1; k++) {\n                pre = (pre * base + c[l + k - 1]) % mod;\n                suf = (suf + c[r - k + 1] * pw) % mod;\n                pw = pw * base % mod;\n                if (pre == suf && text.regionMatches(l, text, r - k + 1, k)) {\n                    ans += 2;\n                    l += k;\n                    r -= k;\n                    found = true;\n                    break;\n                }\n            }\n            if (!found) {\n                ans++;\n                break;\n            }\n        }\n        return ans;\n    }\n}",
+    "verdict": "84 / 84 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:33"
+  },
+  {
+    "title": "1163. Last Substring in Lexicographical Order",
+    "url": "https://leetcode.com/problems/last-substring-in-lexicographical-order/submissions/2219078760/",
+    "row": "1163. Last Substring in Lexicographical Order\nHard\nAccepted",
+    "code": "class Solution {\n    public String lastSubstring(String s) {\n        int n = s.length();\n        int i = 0, j = 1, k = 0;\n        while (j + k < n) {\n            char a = s.charAt(i + k), b = s.charAt(j + k);\n            if (a == b) {\n                k++;\n            } else if (a < b) {\n                i = Math.max(i + k + 1, j);\n                j = i + 1;\n                k = 0;\n            } else {\n                j = j + k + 1;\n                k = 0;\n            }\n        }\n        return s.substring(i);\n    }\n}",
+    "verdict": "37 / 37 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:33"
+  },
+  {
+    "title": "1178. Number of Valid Words for Each Puzzle",
+    "url": "https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/submissions/2219078897/",
+    "row": "1178. Number of Valid Words for Each Puzzle\nHard\nAccepted",
+    "code": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findNumOfValidWords(String[] words, String[] puzzles) {\n        HashMap<Integer, Integer> cnt = new HashMap<>();\n        for (String w : words) {\n            int mask = 0;\n            for (int i = 0; i < w.length(); i++) {\n                mask |= 1 << (w.charAt(i) - 'a');\n            }\n            if (Integer.bitCount(mask) <= 7) {\n                cnt.merge(mask, 1, Integer::sum);\n            }\n        }\n        List<Integer> res = new ArrayList<>(puzzles.length);\n        for (String p : puzzles) {\n            int first = 1 << (p.charAt(0) - 'a');\n            int rest = 0;\n            for (int i = 1; i < p.length(); i++) {\n                rest |= 1 << (p.charAt(i) - 'a');\n            }\n            int total = 0;\n            int sub = rest;\n            while (true) {\n                Integer v = cnt.get(sub | first);\n                if (v != null) {\n                    total += v;\n                }\n                if (sub == 0) {\n                    break;\n                }\n                sub = (sub - 1) & rest;\n            }\n            res.add(total);\n        }\n        return res;\n    }\n}",
+    "verdict": "11 / 11 testcases passed",
+    "submitted": "submitted at Dec 17, 2026 10:33"
+  }
+]
