@@ -6048,6 +6048,18 @@
     "sha256": "13f788b40a84b0bb7682a744d483cd1197d55be33c1b0c6f9307cef16bdbeb19"
   },
   {
+    "id": 1157,
+    "title": "1157. Online Majority Element In Subarray",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p1157.MajorityChecker",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p1157/MajorityChecker.java",
+    "original": "submissions/p1157/MajorityChecker.java",
+    "submission": "https://leetcode.com/problems/online-majority-element-in-subarray/submissions/2219860456/",
+    "verdict": "37 / 37 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:50",
+    "sha256": "4fd01399a046a8009fbec46952855e98b74979219029068aa0108c5a1b2c476d"
+  },
+  {
     "id": 1163,
     "title": "1163. Last Substring in Lexicographical Order",
     "module": "trees",
@@ -6058,6 +6070,18 @@
     "verdict": "37 / 37 testcases passed",
     "submitted": "submitted at\u00a0Dec 17, 2026 10:33",
     "sha256": "5c313eada2b08afa2864fc4ea911109e2f591e84f1f58cda7db33b2e6e203cef"
+  },
+  {
+    "id": 1172,
+    "title": "1172. Dinner Plate Stacks",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p1172.DinnerPlates",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p1172/DinnerPlates.java",
+    "original": "submissions/p1172/DinnerPlates.java",
+    "submission": "https://leetcode.com/problems/dinner-plate-stacks/submissions/2219860603/",
+    "verdict": "20 / 20 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:50",
+    "sha256": "42ce954698fc24c803054a7ee0cfba3a8b0dd731ae7fb0b40d0156ccb0fa6f7a"
   },
   {
     "id": 1178,
@@ -6072,6 +6096,30 @@
     "sha256": "3bbd6fa84b4d1c4f030217ec53cbb810694495655937acb41d02c5197b12d8d6"
   },
   {
+    "id": 1187,
+    "title": "1187. Make Array Strictly Increasing",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p1187.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p1187/Solution.java",
+    "original": "submissions/p1187/Solution.java",
+    "submission": "https://leetcode.com/problems/make-array-strictly-increasing/submissions/2219860728/",
+    "verdict": "22 / 22 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:50",
+    "sha256": "3c5d21fa03c84c4a64bbf0b23dea2742161e6ee4aff8fe111c413e610db239b3"
+  },
+  {
+    "id": 1192,
+    "title": "1192. Critical Connections in a Network",
+    "module": "graphs",
+    "class": "io.github.xplore.leetcode.p1192.Solution",
+    "source": "graphs/src/main/java/io/github/xplore/leetcode/p1192/Solution.java",
+    "original": "submissions/p1192/Solution.java",
+    "submission": "https://leetcode.com/problems/critical-connections-in-a-network/submissions/2219860886/",
+    "verdict": "19 / 19 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:50",
+    "sha256": "968e99dad6106d12b1dbfa77b9d4a08891b0d3a5c286ff089c179b16977171be"
+  },
+  {
     "id": 1203,
     "title": "1203. Sort Items by Groups Respecting Dependencies",
     "module": "graphs",
@@ -6082,6 +6130,78 @@
     "verdict": "18 / 18 testcases passed",
     "submitted": "submitted at\u00a0Dec 03, 2026 20:18",
     "sha256": "2ec3461a4f1d883dc72c9e588621a14bc145a39e9882ef8a29593a96859c78ea"
+  },
+  {
+    "id": 1206,
+    "title": "1206. Design Skiplist",
+    "module": "data-structures",
+    "class": "io.github.xplore.leetcode.p1206.Skiplist",
+    "source": "data-structures/src/main/java/io/github/xplore/leetcode/p1206/Skiplist.java",
+    "original": "submissions/p1206/Skiplist.java",
+    "submission": "https://leetcode.com/problems/design-skiplist/submissions/2219861031/",
+    "verdict": "21 / 21 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:51",
+    "sha256": "6c217d3cc91470bb9ea32a5faabb653b1936dd1409b685a9a304ae93517a1d2e"
+  },
+  {
+    "id": 1210,
+    "title": "1210. Minimum Moves to Reach Target with Rotations",
+    "module": "math-search",
+    "class": "io.github.xplore.leetcode.p1210.Solution",
+    "source": "math-search/src/main/java/io/github/xplore/leetcode/p1210/Solution.java",
+    "original": "submissions/p1210/Solution.java",
+    "submission": "https://leetcode.com/problems/minimum-moves-to-reach-target-with-rotations/submissions/2219861159/",
+    "verdict": "42 / 42 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:51",
+    "sha256": "b59306ed832e4cf43d7641643e5aad1c3b4bf0920e3b9c8cbda005c906a72bd0"
+  },
+  {
+    "id": 1220,
+    "title": "1220. Count Vowels Permutation",
+    "module": "graphs",
+    "class": "io.github.xplore.leetcode.p1220.Solution",
+    "source": "graphs/src/main/java/io/github/xplore/leetcode/p1220/Solution.java",
+    "original": "submissions/p1220/Solution.java",
+    "submission": "https://leetcode.com/problems/count-vowels-permutation/submissions/2219861283/",
+    "verdict": "64 / 64 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:51",
+    "sha256": "dce845b905dd92f60047c8a406bfb325e7e6bce603f79835df8b11cc21e33519"
+  },
+  {
+    "id": 1223,
+    "title": "1223. Dice Roll Simulation",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p1223.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p1223/Solution.java",
+    "original": "submissions/p1223/Solution.java",
+    "submission": "https://leetcode.com/problems/dice-roll-simulation/submissions/2219861413/",
+    "verdict": "32 / 32 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:51",
+    "sha256": "1d9b2af50aef73e0471ef83081c47e7c8942b544a61fcff2fb99089dd9c12a46"
+  },
+  {
+    "id": 1224,
+    "title": "1224. Maximum Equal Frequency",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p1224.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p1224/Solution.java",
+    "original": "submissions/p1224/Solution.java",
+    "submission": "https://leetcode.com/problems/maximum-equal-frequency/submissions/2219861552/",
+    "verdict": "46 / 46 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:52",
+    "sha256": "cf1e7568e47cd2ebed93d5d5ab80222d7667ddc864e9c2df11d80d7929827b32"
+  },
+  {
+    "id": 1235,
+    "title": "1235. Maximum Profit in Job Scheduling",
+    "module": "arrays-strings",
+    "class": "io.github.xplore.leetcode.p1235.Solution",
+    "source": "arrays-strings/src/main/java/io/github/xplore/leetcode/p1235/Solution.java",
+    "original": "submissions/p1235/Solution.java",
+    "submission": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/submissions/2219861676/",
+    "verdict": "35 / 35 testcases passed",
+    "submitted": "submitted at\u00a0Dec 18, 2026 13:52",
+    "sha256": "d5d58c8e5ad90a83f9d84aa62a15bb74afca213830d9088032a12845b174f202"
   },
   {
     "id": 2911,

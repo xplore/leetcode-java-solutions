@@ -1,0 +1,52 @@
+[
+  {
+    "title": "1157. Online Majority Element In Subarray",
+    "problemUrl": "https://leetcode.com/problems/online-majority-element-in-subarray/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1172. Dinner Plate Stacks",
+    "problemUrl": "https://leetcode.com/problems/dinner-plate-stacks/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1187. Make Array Strictly Increasing",
+    "problemUrl": "https://leetcode.com/problems/make-array-strictly-increasing/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1192. Critical Connections in a Network",
+    "problemUrl": "https://leetcode.com/problems/critical-connections-in-a-network/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1206. Design Skiplist",
+    "problemUrl": "https://leetcode.com/problems/design-skiplist/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1210. Minimum Moves to Reach Target with Rotations",
+    "problemUrl": "https://leetcode.com/problems/minimum-moves-to-reach-target-with-rotations/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1220. Count Vowels Permutation",
+    "problemUrl": "https://leetcode.com/problems/count-vowels-permutation/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1223. Dice Roll Simulation",
+    "problemUrl": "https://leetcode.com/problems/dice-roll-simulation/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1224. Maximum Equal Frequency",
+    "problemUrl": "https://leetcode.com/problems/maximum-equal-frequency/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1235. Maximum Profit in Job Scheduling",
+    "problemUrl": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+    "difficulty": "Hard"
+  }
+]
