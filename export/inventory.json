@@ -2588,5 +2588,55 @@
     "title": "1235. Maximum Profit in Job Scheduling",
     "problemUrl": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "1240. Tiling a Rectangle with the Fewest Squares",
+    "problemUrl": "https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1250. Check If It Is a Good Array",
+    "problemUrl": "https://leetcode.com/problems/check-if-it-is-a-good-array/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1255. Maximum Score Words Formed by Letters",
+    "problemUrl": "https://leetcode.com/problems/maximum-score-words-formed-by-letters/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1263. Minimum Moves to Move a Box to Their Target Location",
+    "problemUrl": "https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1269. Number of Ways to Stay in the Same Place After Some Steps",
+    "problemUrl": "https://leetcode.com/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1278. Palindrome Partitioning III",
+    "problemUrl": "https://leetcode.com/problems/palindrome-partitioning-iii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix",
+    "problemUrl": "https://leetcode.com/problems/minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1289. Minimum Falling Path Sum II",
+    "problemUrl": "https://leetcode.com/problems/minimum-falling-path-sum-ii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1293. Shortest Path in a Grid with Obstacles Elimination",
+    "problemUrl": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1298. Maximum Candies You Can Get from Boxes",
+    "problemUrl": "https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/",
+    "difficulty": "Hard"
   }
 ]
