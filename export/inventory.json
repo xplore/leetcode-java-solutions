@@ -2638,5 +2638,105 @@
     "title": "1298. Maximum Candies You Can Get from Boxes",
     "problemUrl": "https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "1301. Number of Paths with Max Score",
+    "problemUrl": "https://leetcode.com/problems/number-of-paths-with-max-score/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1307. Verbal Arithmetic Puzzle",
+    "problemUrl": "https://leetcode.com/problems/verbal-arithmetic-puzzle/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1312. Minimum Insertion Steps to Make a String Palindrome",
+    "problemUrl": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1316. Distinct Echo Substrings",
+    "problemUrl": "https://leetcode.com/problems/distinct-echo-substrings/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1320. Minimum Distance to Type a Word Using Two Fingers",
+    "problemUrl": "https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1326. Minimum Number of Taps to Open to Water a Garden",
+    "problemUrl": "https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1330. Reverse Subarray To Maximize Array Value",
+    "problemUrl": "https://leetcode.com/problems/reverse-subarray-to-maximize-array-value/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1335. Minimum Difficulty of a Job Schedule",
+    "problemUrl": "https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1340. Jump Game V",
+    "problemUrl": "https://leetcode.com/problems/jump-game-v/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1345. Jump Game IV",
+    "problemUrl": "https://leetcode.com/problems/jump-game-iv/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1349. Maximum Students Taking Exam",
+    "problemUrl": "https://leetcode.com/problems/maximum-students-taking-exam/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1354. Construct Target Array With Multiple Sums",
+    "problemUrl": "https://leetcode.com/problems/construct-target-array-with-multiple-sums/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1359. Count All Valid Pickup and Delivery Options",
+    "problemUrl": "https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1363. Largest Multiple of Three",
+    "problemUrl": "https://leetcode.com/problems/largest-multiple-of-three/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1368. Minimum Cost to Make at Least One Valid Path in a Grid",
+    "problemUrl": "https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1373. Maximum Sum BST in Binary Tree",
+    "problemUrl": "https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1377. Frog Position After T Seconds",
+    "problemUrl": "https://leetcode.com/problems/frog-position-after-t-seconds/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1383. Maximum Performance of a Team",
+    "problemUrl": "https://leetcode.com/problems/maximum-performance-of-a-team/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1388. Pizza With 3n Slices",
+    "problemUrl": "https://leetcode.com/problems/pizza-with-3n-slices/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1392. Longest Happy Prefix",
+    "problemUrl": "https://leetcode.com/problems/longest-happy-prefix/",
+    "difficulty": "Hard"
   }
 ]
