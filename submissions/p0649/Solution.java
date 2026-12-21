@@ -1,16 +1,19 @@
+// Approach: two queues of senator positions. The earlier senator bans the other and re-enters the queue for the next round (index + n).
+// Time: O(n), Space: O(n).
 class Solution {
  public String predictPartyVictory(String senate) {
-  int n=senate.length(),rCount=0;
-  for(int i=0;i<n;i++)if(senate.charAt(i)=='R')rCount++;
+  int senateLength=senate.length(),rCount=0;
+  for(int senateIndex=0;senateIndex<senateLength;senateIndex++)if(senate.charAt(senateIndex)=='R')rCount++;
   if(rCount==0)return "Dire";
-  if(rCount==n)return "Radiant";
-  int[] radiant=new int[n],dire=new int[n];
-  int rh=0,rt=0,dh=0,dt=0;
-  for(int i=0;i<n;i++)if(senate.charAt(i)=='R')radiant[rt++]=i;else dire[dt++]=i;
-  while(rh<rt && dh<dt){
-   int r=radiant[rh++],d=dire[dh++];
-   if(r<d)radiant[rt++]=r+n;else dire[dt++]=d+n;
+  if(rCount==senateLength)return "Radiant";
+  int[] radiant=new int[senateLength],dire=new int[senateLength];
+  int radiantHead=0,radiantTail=0,direHead=0,direTail=0;
+  for(int senateIndex=0;senateIndex<senateLength;senateIndex++)if(senate.charAt(senateIndex)=='R')radiant[radiantTail++]=senateIndex;else dire[direTail++]=senateIndex;
+  // The senator with the smaller index acts first and eliminates the other party's front senator.
+  while(radiantHead<radiantTail && direHead<direTail){
+   int right=radiant[radiantHead++],distance=dire[direHead++];
+   if(right<distance)radiant[radiantTail++]=right+senateLength;else dire[direTail++]=distance+senateLength;
   }
-  return rh<rt?"Radiant":"Dire";
+  return radiantHead<radiantTail?"Radiant":"Dire";
  }
 }

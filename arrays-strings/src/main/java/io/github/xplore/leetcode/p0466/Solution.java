@@ -3,4 +3,8 @@ package io.github.xplore.leetcode.p0466;
 import java.util.*;
 import java.math.*;
 
-public class Solution { public int getMaxRepetitions(String s1,int n1,String s2,int n2){ char[] a=s1.toCharArray(),b=s2.toCharArray(); int la=a.length,lb=b.length; int[] nx=new int[lb],ct=new int[lb]; for(int j=0;j<lb;j++){int p=j,c=0;for(int i=0;i<la;i++)if(a[i]==b[p]){if(++p==lb){p=0;c++;}}nx[j]=p;ct[j]=c;} long tot=0; int j=0; for(int i=0;i<n1;i++){tot+=ct[j];j=nx[j];} return (int)(tot/n2); } }
+// Approach: precompute, for every starting position in the second string, where we end up and how many full copies are completed after scanning one copy of the first string.
+// Then simulate the repetitions of the first string using this table.
+// Note: written in a compact style on one line.
+// Time: O(len1 * len2 + repeats1), Space: O(len2).
+public class Solution { public int getMaxRepetitions(String firstText,int firstRepeatCount,String secondText,int secondRepeatCount){ char[] chars=firstText.toCharArray(),otherChars=secondText.toCharArray(); int firstLength=chars.length,secondLength=otherChars.length; int[] nextPosition=new int[secondLength],completedCount=new int[secondLength]; for(int innerIndex=0;innerIndex<secondLength;innerIndex++){int position=innerIndex,count=0;for(int index=0;index<firstLength;index++)if(chars[index]==otherChars[position]){if(++position==secondLength){position=0;count++;}}nextPosition[innerIndex]=position;completedCount[innerIndex]=count;} long tot=0; int innerIndex=0; for(int index=0;index<firstRepeatCount;index++){tot+=completedCount[innerIndex];innerIndex=nextPosition[innerIndex];} return (int)(tot/secondRepeatCount); } }

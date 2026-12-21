@@ -1,12 +1,17 @@
+// Approach: use the sign of nums[value-1] as a 'seen' mark; a value finding a negative marker is a duplicate.
+// The array is restored afterwards.
+// Time: O(n), Space: O(1).
 class Solution {
  public List<Integer> findDuplicates(int[] nums) {
   List<Integer> result=new ArrayList<>();
-  for(int i=0;i<nums.length;i++){
-   int value=Math.abs(nums[i]),index=value-1;
+  for(int numIndex=0;numIndex<nums.length;numIndex++){
+   int value=Math.abs(nums[numIndex]),index=value-1;
+   // Already marked: second occurrence.
    if(nums[index]<0)result.add(value);
    else nums[index]=-nums[index];
   }
-  for(int i=0;i<nums.length;i++)nums[i]=Math.abs(nums[i]);
+  // Restore the original values.
+  for(int numIndex=0;numIndex<nums.length;numIndex++)nums[numIndex]=Math.abs(nums[numIndex]);
   return result;
  }
 }

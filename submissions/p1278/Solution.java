@@ -1,33 +1,39 @@
+// Approach: cost[i][j] = changes needed to make s[i..j] a palindrome. Then DP over number of parts: memo[end] = min cost to split the prefix into the current number of parts.
+// Time: O(n^2 * k), Space: O(n^2).
 class Solution {
-    public int palindromePartition(String s, int k) {
-        int n = s.length();
-        int[][] cost = new int[n][n];
-        for (int len = 2; len <= n; len++) {
-            for (int i = 0; i + len - 1 < n; i++) {
-                int j = i + len - 1;
-                cost[i][j] = (len > 2 ? cost[i + 1][j - 1] : 0) + (s.charAt(i) == s.charAt(j) ? 0 : 1);
+    public int palindromePartition(String text, int limit) {
+        int textLength = text.length();
+        // cost[i][j]: edits to turn text[i..j] into a palindrome (reuse the inner substring).
+        int[][] cost = new int[textLength][textLength];
+        for (int len = 2; len <= textLength; len++) {
+            for (int index = 0; index + len - 1 < textLength; index++) {
+                int innerIndex = index + len - 1;
+                cost[index][innerIndex] = (len > 2 ? cost[index + 1][innerIndex - 1] : 0) + (text.charAt(index) == text.charAt(innerIndex) ? 0 : 1);
             }
         }
+        // One part: the whole prefix is a single palindrome.
         int inf = Integer.MAX_VALUE / 2;
-        int[] dp = new int[n + 1];
-        for (int i = 1; i <= n; i++) {
-            dp[i] = cost[0][i - 1];
+        int[] memo = new int[textLength + 1];
+        for (int textIndex = 1; textIndex <= textLength; textIndex++) {
+            memo[textIndex] = cost[0][textIndex - 1];
         }
-        for (int p = 2; p <= k; p++) {
-            int[] nx = new int[n + 1];
-            java.util.Arrays.fill(nx, inf);
-            for (int i = p; i <= n; i++) {
-                int b = inf;
-                for (int j = p - 1; j < i; j++) {
-                    int v = dp[j] + cost[j][i - 1];
-                    if (v < b) {
-                        b = v;
+        // Add one more part at a time.
+        for (int position = 2; position <= limit; position++) {
+            int[] nextValues = new int[textLength + 1];
+            java.util.Arrays.fill(nextValues, inf);
+            for (int textIndex = position; textIndex <= textLength; textIndex++) {
+                int second = inf;
+                // Try every start of the last part.
+                for (int innerIndex = position - 1; innerIndex < textIndex; innerIndex++) {
+                    int toNode = memo[innerIndex] + cost[innerIndex][textIndex - 1];
+                    if (toNode < second) {
+                        second = toNode;
                     }
                 }
-                nx[i] = b;
+                nextValues[textIndex] = second;
             }
-            dp = nx;
+            memo = nextValues;
         }
-        return dp[n];
+        return memo[textLength];
     }
 }

@@ -3,7 +3,7 @@
     "title": "467. Unique Substrings in Wraparound String",
     "url": "https://leetcode.com/problems/unique-substrings-in-wraparound-string/submissions/2208958915/",
     "row": "17 hours ago\n467. Unique Substrings in Wraparound String\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findSubstringInWraproundString(String s) {\n  int[] longest=new int[26];int run=0,total=0;\n  for(int i=0;i<s.length();i++){\n   if(i>0 && (s.charAt(i)-s.charAt(i-1)+26)%26==1)run++;\n   else run=1;\n   int c=s.charAt(i)-'a';\n   if(run>longest[c]){total+=run-longest[c];longest[c]=run;}\n  }\n  return total;\n }\n}",
+    "code": "// Approach: for every ending letter keep the longest wraparound substring ending with it; the answer is the sum of those lengths.\n// A run counts as long as consecutive letters follow the alphabet cyclically.\n// Time: O(n), Space: O(1).\nclass Solution {\n public int findSubstringInWraproundString(String text) {\n  int[] longest=new int[26];int run=0,total=0;\n  for(int charIndex=0;charIndex<text.length();charIndex++){\n   // Consecutive letters in alphabet order (with z -> a wrap) extend the run.\n   if(charIndex>0 && (text.charAt(charIndex)-text.charAt(charIndex-1)+26)%26==1)run++;\n   else run=1;\n   int letter=text.charAt(charIndex)-'a';\n   // Only the extra length beyond the previous best adds new distinct substrings.\n   if(run>longest[letter]){total+=run-longest[letter];longest[letter]=run;}\n  }\n  return total;\n }\n}",
     "verdict": "82 / 82 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:15"
   },
@@ -11,7 +11,7 @@
     "title": "464. Can I Win",
     "url": "https://leetcode.com/problems/can-i-win/submissions/2208958827/",
     "row": "17 hours ago\n464. Can I Win\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public boolean canIWin(int maxChoosableInteger,int desiredTotal) {\n  if(desiredTotal<=maxChoosableInteger)return true;\n  int sum=maxChoosableInteger*(maxChoosableInteger+1)/2;\n  if(sum<desiredTotal)return false;\n  if(sum==desiredTotal)return (maxChoosableInteger&1)!=0;\n  return win(0,desiredTotal,maxChoosableInteger,new byte[1<<maxChoosableInteger]);\n }\n private boolean win(int used,int remaining,int max,byte[] memo){\n  if(memo[used]!=0)return memo[used]>0;\n  for(int value=max;value>=1;value--){\n   int bit=1<<(value-1);\n   if((used&bit)==0 && (value>=remaining || !win(used|bit,remaining-value,max,memo))){\n    memo[used]=1;return true;\n   }\n  }\n  memo[used]=-1;return false;\n }\n}",
+    "code": "// Approach: bitmask DP with memoisation; the mask of used numbers fully describes the state (the remaining total is implied).\n// A player wins if some unused number reaches the total or leaves the opponent in a losing state.\n// Time: O(2^n * n), Space: O(2^n).\nclass Solution {\n public boolean canIWin(int maxChoosableInteger,int desiredTotal) {\n  // Trivial win: pick the largest number.\n  if(desiredTotal<=maxChoosableInteger)return true;\n  int sum=maxChoosableInteger*(maxChoosableInteger+1)/2;\n  // Even if all numbers are used the total cannot be reached.\n  if(sum<desiredTotal)return false;\n  // All numbers are needed: the first player wins iff the count is odd.\n  if(sum==desiredTotal)return (maxChoosableInteger&1)!=0;\n  return win(0,desiredTotal,maxChoosableInteger,new byte[1<<maxChoosableInteger]);\n }\n private boolean win(int used,int remaining,int max,byte[] memo){\n  if(memo[used]!=0)return memo[used]>0;\n  for(int value=max;value>=1;value--){\n   int bit=1<<(value-1);\n   // Win now, or move to a state where the opponent loses.\n   if((used&bit)==0 && (value>=remaining || !win(used|bit,remaining-value,max,memo))){\n    memo[used]=1;return true;\n   }\n  }\n  memo[used]=-1;return false;\n }\n}",
     "verdict": "58 / 58 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:14"
   },
@@ -19,7 +19,7 @@
     "title": "462. Minimum Moves to Equal Array Elements II",
     "url": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/submissions/2208958725/",
     "row": "17 hours ago\n462. Minimum Moves to Equal Array Elements II\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int minMoves2(int[] nums) {\n  int lo=0,hi=nums.length-1,target=nums.length/2;\n  java.util.Random random=new java.util.Random();\n  while(lo<hi){\n   int pivot=nums[lo+random.nextInt(hi-lo+1)],lt=lo,i=lo,gt=hi;\n   while(i<=gt){\n    if(nums[i]<pivot)swap(nums,i++,lt++);\n    else if(nums[i]>pivot)swap(nums,i,gt--);\n    else i++;\n   }\n   if(target<lt)hi=lt-1;\n   else if(target>gt)lo=gt+1;\n   else break;\n  }\n  long moves=0;int median=nums[target];\n  for(int value:nums)moves+=Math.abs((long)value-median);\n  return (int)moves;\n }\n private void swap(int[] a,int i,int j){int t=a[i];a[i]=a[j];a[j]=t;}\n}",
+    "code": "// Approach: the sum of distances is minimal at the median. Find the median with quickselect (three-way partition) and add up |value - median|.\n// Time: O(n) average, Space: O(1).\nclass Solution {\n public int minMoves2(int[] nums) {\n  int low=0,high=nums.length-1,target=nums.length/2;\n  java.util.Random random=new java.util.Random();\n  while(low<high){\n   // Three-way partition around a random pivot.\n   int pivot=nums[low+random.nextInt(high-low+1)],lessEnd=low,index=low,greaterStart=high;\n   while(index<=greaterStart){\n    if(nums[index]<pivot)swap(nums,index++,lessEnd++);\n    else if(nums[index]>pivot)swap(nums,index,greaterStart--);\n    else index++;\n   }\n   // Keep only the part containing the middle index.\n   if(target<lessEnd)high=lessEnd-1;\n   else if(target>greaterStart)low=greaterStart+1;\n   else break;\n  }\n  // Sum the distances to the median.\n  long moves=0;int median=nums[target];\n  for(int value:nums)moves+=Math.abs((long)value-median);\n  return (int)moves;\n }\n private void swap(int[] firstValues,int index,int innerIndex){int target=firstValues[index];firstValues[index]=firstValues[innerIndex];firstValues[innerIndex]=target;}\n}",
     "verdict": "33 / 33 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:13"
   },
@@ -27,7 +27,7 @@
     "title": "457. Circular Array Loop",
     "url": "https://leetcode.com/problems/circular-array-loop/submissions/2208958594/",
     "row": "17 hours ago\n457. Circular Array Loop\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public boolean circularArrayLoop(int[] nums) {\n  for(int start=0;start<nums.length;start++){\n   if(nums[start]==0)continue;\n   boolean forward=nums[start]>0;\n   int slow=start,fast=start;\n   while(true){\n    slow=advance(nums,slow,forward);\n    fast=advance(nums,fast,forward);\n    if(fast!=-1)fast=advance(nums,fast,forward);\n    if(slow==-1 || fast==-1)break;\n    if(slow==fast)return true;\n   }\n   int current=start;\n   while(nums[current]!=0 && (nums[current]>0)==forward){\n    int next=((current+nums[current])%nums.length+nums.length)%nums.length;\n    nums[current]=0;current=next;\n   }\n  }\n  return false;\n }\n private int advance(int[] nums,int index,boolean forward){\n  if(index<0 || nums[index]==0 || (nums[index]>0)!=forward)return -1;\n  int next=((index+nums[index])%nums.length+nums.length)%nums.length;\n  return next==index?-1:next;\n }\n}",
+    "code": "// Approach: for each start, run slow/fast pointers in a single direction; a cycle of length > 1 means success.\n// Visited paths that failed are zeroed so they are not explored again.\n// Time: O(n), Space: O(1).\nclass Solution {\n public boolean circularArrayLoop(int[] nums) {\n  for(int start=0;start<nums.length;start++){\n   if(nums[start]==0)continue;\n   // A valid cycle must keep the same direction.\n   boolean forward=nums[start]>0;\n   int slow=start,fast=start;\n   while(true){\n    slow=advance(nums,slow,forward);\n    fast=advance(nums,fast,forward);\n    if(fast!=-1)fast=advance(nums,fast,forward);\n    if(slow==-1 || fast==-1)break;\n    if(slow==fast)return true;\n   }\n   // No cycle from here: mark the whole path as visited (0).\n   int current=start;\n   while(nums[current]!=0 && (nums[current]>0)==forward){\n    int next=((current+nums[current])%nums.length+nums.length)%nums.length;\n    nums[current]=0;current=next;\n   }\n  }\n  return false;\n }\n // Stop on a mismatching direction or a self-loop.\n private int advance(int[] nums,int index,boolean forward){\n  if(index<0 || nums[index]==0 || (nums[index]>0)!=forward)return -1;\n  int next=((index+nums[index])%nums.length+nums.length)%nums.length;\n  return next==index?-1:next;\n }\n}",
     "verdict": "46 / 46 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:13"
   },
@@ -35,7 +35,7 @@
     "title": "456. 132 Pattern",
     "url": "https://leetcode.com/problems/132-pattern/submissions/2208958467/",
     "row": "17 hours ago\n456. 132 Pattern\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public boolean find132pattern(int[] nums) {\n  int top=nums.length,middle=Integer.MIN_VALUE;\n  for(int i=nums.length-1;i>=0;i--){\n   int value=nums[i];\n   if(value<middle)return true;\n   while(top<nums.length && value>nums[top])middle=nums[top++];\n   nums[--top]=value;\n  }\n  return false;\n }\n}",
+    "code": "// Approach: monotonic stack scanning from the right, kept in the array's tail. 'middle' is the best candidate for the '2' of the pattern.\n// A value smaller than 'middle' completes the '1' of a 132 pattern.\n// Time: O(n), Space: O(1).\nclass Solution {\n public boolean find132pattern(int[] nums) {\n  int top=nums.length,middle=Integer.MIN_VALUE;\n  for(int index=nums.length-1;index>=0;index--){\n   int value=nums[index];\n   // Found a '1' smaller than the '2' that has a bigger '3' after it.\n   if(value<middle)return true;\n   // Pop smaller values: they become the candidate for '2'.\n   while(top<nums.length && value>nums[top])middle=nums[top++];\n   nums[--top]=value;\n  }\n  return false;\n }\n}",
     "verdict": "111 / 111 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:12"
   },
@@ -43,7 +43,7 @@
     "title": "454. 4Sum II",
     "url": "https://leetcode.com/problems/4sum-ii/submissions/2208958359/",
     "row": "17 hours ago\n454. 4Sum II\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int fourSumCount(int[] nums1,int[] nums2,int[] nums3,int[] nums4) {\n  Map<Integer,Integer> counts=new HashMap<>();\n  for(int a:nums1)for(int b:nums2)counts.merge(a+b,1,Integer::sum);\n  int result=0;\n  for(int c:nums3)for(int d:nums4)result+=counts.getOrDefault(-c-d,0);\n  return result;\n }\n}",
+    "code": "// Approach: meet in the middle; count all sums from the first two arrays, then look up the negated sums of the other two.\n// Time: O(n^2), Space: O(n^2).\nclass Solution {\n public int fourSumCount(int[] nums1,int[] nums2,int[] nums3,int[] nums4) {\n  Map<Integer,Integer> counts=new HashMap<>();\n  // All pair sums of nums1 and nums2 with their counts.\n  for(int first:nums1)for(int second:nums2)counts.merge(first+second,1,Integer::sum);\n  int result=0;\n  // For each pair from nums3 and nums4, find a matching negative sum.\n  for(int count:nums3)for(int distance:nums4)result+=counts.getOrDefault(-count-distance,0);\n  return result;\n }\n}",
     "verdict": "133 / 133 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:12"
   },
@@ -51,7 +51,7 @@
     "title": "453. Minimum Moves to Equal Array Elements",
     "url": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements/submissions/2208958261/",
     "row": "17 hours ago\n453. Minimum Moves to Equal Array Elements\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int minMoves(int[] nums) {\n  int min=nums[0];long sum=0;\n  for(int value:nums){min=Math.min(min,value);sum+=value;}\n  return (int)(sum-(long)min*nums.length);\n }\n}",
+    "code": "// Approach: moving n-1 elements up is equivalent to lowering one; the answer is the sum of all differences from the minimum.\n// Time: O(n), Space: O(1).\nclass Solution {\n public int minMoves(int[] nums) {\n  int min=nums[0];long sum=0;\n  for(int value:nums){min=Math.min(min,value);sum+=value;}\n  return (int)(sum-(long)min*nums.length);\n }\n}",
     "verdict": "87 / 87 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:11"
   },
@@ -59,7 +59,7 @@
     "title": "452. Minimum Number of Arrows to Burst Balloons",
     "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/submissions/2208958144/",
     "row": "17 hours ago\n452. Minimum Number of Arrows to Burst Balloons\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findMinArrowShots(int[][] points) {\n  Arrays.sort(points,(a,b)->Integer.compare(a[1],b[1]));\n  int arrows=1,end=points[0][1];\n  for(int i=1;i<points.length;i++)\n   if(points[i][0]>end){arrows++;end=points[i][1];}\n  return arrows;\n }\n}",
+    "code": "// Approach: greedy interval stabbing. Sort by end; shoot at the end of the first balloon and skip every balloon starting before it.\n// Time: O(n log n), Space: O(1).\nclass Solution {\n public int findMinArrowShots(int[][] points) {\n  Arrays.sort(points,(first,second)->Integer.compare(first[1],second[1]));\n  int arrows=1,end=points[0][1];\n  for(int pointIndex=1;pointIndex<points.length;pointIndex++)\n   // Balloon starts after the last arrow: a new arrow is needed at its end.\n   if(points[pointIndex][0]>end){arrows++;end=points[pointIndex][1];}\n  return arrows;\n }\n}",
     "verdict": "51 / 51 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:11"
   }

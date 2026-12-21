@@ -1,21 +1,26 @@
+// Approach: parse the traversal with a stack-like array indexed by depth: a node's parent is the last node at depth - 1.
+// Time: O(n), Space: O(h).
 class Solution {
     public TreeNode recoverFromPreorder(String traversal) {
-        int n = traversal.length();
+        int traversalLength = traversal.length();
         TreeNode[] stack = new TreeNode[1001];
         int size = 0;
-        int i = 0;
-        while (i < n) {
+        int index = 0;
+        while (index < traversalLength) {
+            // Depth = number of leading dashes.
             int depth = 0;
-            while (i < n && traversal.charAt(i) == '-') {
+            while (index < traversalLength && traversal.charAt(index) == '-') {
                 depth++;
-                i++;
+                index++;
             }
+            // Then the node's value.
             int val = 0;
-            while (i < n && traversal.charAt(i) != '-') {
-                val = val * 10 + (traversal.charAt(i) - '0');
-                i++;
+            while (index < traversalLength && traversal.charAt(index) != '-') {
+                val = val * 10 + (traversal.charAt(index) - '0');
+                index++;
             }
             TreeNode node = new TreeNode(val);
+            // The parent is the last node at depth - 1: fill its left child first, then right.
             size = depth;
             if (size > 0) {
                 TreeNode parent = stack[size - 1];

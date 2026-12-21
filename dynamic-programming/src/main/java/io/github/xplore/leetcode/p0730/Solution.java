@@ -3,34 +3,42 @@ package io.github.xplore.leetcode.p0730;
 import java.util.*;
 import java.math.*;
 
+// Approach: interval DP with next/previous occurrence indices of each letter (alphabet a-d).
+// If the end letters differ use inclusion-exclusion; if equal, count palindromes inside twice and adjust for the same letter inside.
+// Time: O(n^2), Space: O(n^2).
 public class Solution {
-    public int countPalindromicSubsequences(String s) {
+    public int countPalindromicSubsequences(String text) {
         final int mod = 1_000_000_007;
-        char[] c = s.toCharArray();
-        int n = c.length;
-        int[] next = new int[n], prev = new int[n], last = new int[4];
+        char[] chars = text.toCharArray();
+        int charsLength = chars.length;
+        int[] next = new int[charsLength], prev = new int[charsLength], last = new int[4];
         java.util.Arrays.fill(last, -1);
-        for (int i = 0; i < n; i++) { prev[i] = last[c[i] - 'a']; last[c[i] - 'a'] = i; }
-        java.util.Arrays.fill(last, n);
-        for (int i = n - 1; i >= 0; i--) { next[i] = last[c[i] - 'a']; last[c[i] - 'a'] = i; }
-        int[][] dp = new int[n][n];
-        for (int i = n - 1; i >= 0; i--) {
-            dp[i][i] = 1;
-            for (int j = i + 1; j < n; j++) {
+        // prev[i] / next[i] = the previous / next index with the same letter.
+        for (int charsIndex = 0; charsIndex < charsLength; charsIndex++) { prev[charsIndex] = last[chars[charsIndex] - 'a']; last[chars[charsIndex] - 'a'] = charsIndex; }
+        java.util.Arrays.fill(last, charsLength);
+        for (int index = charsLength - 1; index >= 0; index--) { next[index] = last[chars[index] - 'a']; last[chars[index] - 'a'] = index; }
+        int[][] memo = new int[charsLength][charsLength];
+        for (int index = charsLength - 1; index >= 0; index--) {
+            memo[index][index] = 1;
+            for (int charsIndex = index + 1; charsIndex < charsLength; charsIndex++) {
                 long value;
-                if (c[i] != c[j]) {
-                    value = (long) dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];
+                // Different ends: inclusion-exclusion on the two sub-intervals.
+                if (chars[index] != chars[charsIndex]) {
+                    value = (long) memo[index + 1][charsIndex] + memo[index][charsIndex - 1] - memo[index + 1][charsIndex - 1];
                 } else {
-                    int inner = i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0;
-                    int lo = next[i], hi = prev[j];
-                    if (lo > hi) value = 2L * inner + 2;
-                    else if (lo == hi) value = 2L * inner + 1;
-                    else value = 2L * inner - (lo + 1 <= hi - 1 ? dp[lo + 1][hi - 1] : 0);
+                    int inner = index + 1 <= charsIndex - 1 ? memo[index + 1][charsIndex - 1] : 0;
+                    int low = next[index], high = prev[charsIndex];
+                    // No same letter inside: inner * 2 plus the single letter and the double letter.
+                    if (low > high) value = 2L * inner + 2;
+                    // Exactly one same letter inside: one more (the single letter).
+                    else if (low == high) value = 2L * inner + 1;
+                    // Several: subtract the double counted ones.
+                    else value = 2L * inner - (low + 1 <= high - 1 ? memo[low + 1][high - 1] : 0);
                 }
                 value %= mod;
-                dp[i][j] = (int) (value < 0 ? value + mod : value);
+                memo[index][charsIndex] = (int) (value < 0 ? value + mod : value);
             }
         }
-        return dp[0][n - 1];
+        return memo[0][charsLength - 1];
     }
 }

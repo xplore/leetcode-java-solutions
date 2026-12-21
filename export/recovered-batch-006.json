@@ -3,7 +3,7 @@
     "title": "525. Contiguous Array",
     "url": "https://leetcode.com/problems/contiguous-array/submissions/2208961631/",
     "row": "17 hours ago\n525. Contiguous Array\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findMaxLength(int[] nums) {\n  int n=nums.length,balance=n,best=0;\n  int[] first=new int[2*n+1];Arrays.fill(first,-2);first[n]=-1;\n  for(int i=0;i<n;i++){\n   balance+=nums[i]==1?1:-1;\n   if(first[balance]==-2)first[balance]=i;\n   else best=Math.max(best,i-first[balance]);\n  }\n  return best;\n }\n}",
+    "code": "// Approach: treat 0 as -1 and keep a running balance; the same balance at two indices means a balanced subarray between them.\n// Time: O(n), Space: O(n).\nclass Solution {\n public int findMaxLength(int[] nums) {\n  int numsLength=nums.length,balance=numsLength,best=0;\n  // first[balance] = earliest index with that balance (offset by n to be non-negative).\n  int[] first=new int[2*numsLength+1];Arrays.fill(first,-2);first[numsLength]=-1;\n  for(int numsIndex=0;numsIndex<numsLength;numsIndex++){\n   balance+=nums[numsIndex]==1?1:-1;\n   if(first[balance]==-2)first[balance]=numsIndex;\n   // Seen this balance before: subarray length = distance between indices.\n   else best=Math.max(best,numsIndex-first[balance]);\n  }\n  return best;\n }\n}",
     "verdict": "566 / 566 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:27"
   },
@@ -11,7 +11,7 @@
     "title": "524. Longest Word in Dictionary through Deleting",
     "url": "https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/submissions/2208961533/",
     "row": "17 hours ago\n524. Longest Word in Dictionary through Deleting\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public String findLongestWord(String s,List<String> dictionary) {\n  String best=\"\";\n  for(String word:dictionary){\n   if(word.length()<best.length() || word.length()>s.length()\n    || (word.length()==best.length() && word.compareTo(best)>=0))continue;\n   int matched=0;\n   for(int i=0;i<s.length() && matched<word.length();i++)\n    if(s.charAt(i)==word.charAt(matched))matched++;\n   if(matched==word.length())best=word;\n  }\n  return best;\n }\n}",
+    "code": "// Approach: for each dictionary word check if it is a subsequence of the text; keep the longest, ties broken by smaller lexicographic order.\n// Time: O(d * n), Space: O(1).\nclass Solution {\n public String findLongestWord(String text,List<String> dictionary) {\n  String best=\"\";\n  for(String word:dictionary){\n   // Skip words that cannot improve on the best.\n   if(word.length()<best.length() || word.length()>text.length()\n    || (word.length()==best.length() && word.compareTo(best)>=0))continue;\n   // Two-pointer subsequence check.\n   int matched=0;\n   for(int index=0;index<text.length() && matched<word.length();index++)\n    if(text.charAt(index)==word.charAt(matched))matched++;\n   if(matched==word.length())best=word;\n  }\n  return best;\n }\n}",
     "verdict": "31 / 31 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:27"
   },
@@ -19,7 +19,7 @@
     "title": "523. Continuous Subarray Sum",
     "url": "https://leetcode.com/problems/continuous-subarray-sum/submissions/2208961446/",
     "row": "17 hours ago\n523. Continuous Subarray Sum\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public boolean checkSubarraySum(int[] nums,int k) {\n  Map<Integer,Integer> earliest=new HashMap<>();earliest.put(0,-1);\n  int remainder=0;\n  for(int i=0;i<nums.length;i++){\n   remainder=(int)(((long)remainder+nums[i])%k);\n   Integer previous=earliest.putIfAbsent(remainder,i);\n   if(previous!=null && i-previous>=2)return true;\n  }\n  return false;\n }\n}",
+    "code": "// Approach: prefix sums modulo k; two equal remainders at indices at least 2 apart mean a subarray sum divisible by k.\n// Time: O(n), Space: O(min(n, k)).\nclass Solution {\n public boolean checkSubarraySum(int[] nums,int divisor) {\n  // earliest[r] = first index where the prefix remainder was r (empty prefix at index -1).\n  Map<Integer,Integer> earliest=new HashMap<>();earliest.put(0,-1);\n  int remainder=0;\n  for(int numIndex=0;numIndex<nums.length;numIndex++){\n   remainder=(int)(((long)remainder+nums[numIndex])%divisor);\n   Integer previous=earliest.putIfAbsent(remainder,numIndex);\n   // Same remainder seen before with at least two elements between.\n   if(previous!=null && numIndex-previous>=2)return true;\n  }\n  return false;\n }\n}",
     "verdict": "105 / 105 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:26"
   },
@@ -27,7 +27,7 @@
     "title": "522. Longest Uncommon Subsequence II",
     "url": "https://leetcode.com/problems/longest-uncommon-subsequence-ii/submissions/2208961310/",
     "row": "17 hours ago\n522. Longest Uncommon Subsequence II\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findLUSlength(String[] strs) {\n  int best=-1;\n  for(int i=0;i<strs.length;i++){\n   if(strs[i].length()<=best)continue;\n   boolean unique=true;\n   for(int j=0;j<strs.length;j++){\n    if(i==j || strs[j].length()<strs[i].length())continue;\n    int matched=0;\n    for(int p=0;p<strs[j].length() && matched<strs[i].length();p++)\n     if(strs[i].charAt(matched)==strs[j].charAt(p))matched++;\n    if(matched==strs[i].length()){unique=false;break;}\n   }\n   if(unique)best=strs[i].length();\n  }\n  return best;\n }\n}",
+    "code": "// Approach: a string is an uncommon subsequence if it is not a subsequence of any other string; check each string against all others of at least its length.\n// Time: O(n^2 * L), Space: O(1).\nclass Solution {\n public int findLUSlength(String[] strs) {\n  int best=-1;\n  for(int strIndex=0;strIndex<strs.length;strIndex++){\n   // Skip strings that cannot beat the best answer.\n   if(strs[strIndex].length()<=best)continue;\n   boolean unique=true;\n   for(int innerIndex=0;innerIndex<strs.length;innerIndex++){\n    if(strIndex==innerIndex || strs[innerIndex].length()<strs[strIndex].length())continue;\n    // Two-pointer subsequence check of this string against the other one.\n    int matched=0;\n    for(int position=0;position<strs[innerIndex].length() && matched<strs[strIndex].length();position++)\n     if(strs[strIndex].charAt(matched)==strs[innerIndex].charAt(position))matched++;\n    if(matched==strs[strIndex].length()){unique=false;break;}\n   }\n   if(unique)best=strs[strIndex].length();\n  }\n  return best;\n }\n}",
     "verdict": "102 / 102 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:26"
   },
@@ -35,7 +35,7 @@
     "title": "519. Random Flip Matrix",
     "url": "https://leetcode.com/problems/random-flip-matrix/submissions/2208961181/",
     "row": "17 hours ago\n519. Random Flip Matrix\nMed.\nAccepted\n1",
-    "code": "class Solution {\n private final int columns,total;\n private int remaining;\n private final Map<Integer,Integer> moved=new HashMap<>();\n private final java.util.Random random=new java.util.Random();\n public Solution(int m,int n){columns=n;total=m*n;remaining=total;}\n public int[] flip(){\n  int choice=random.nextInt(remaining),value=moved.getOrDefault(choice,choice);\n  int last=--remaining;\n  int replacement=moved.getOrDefault(last,last);\n  moved.remove(last);\n  if(choice!=last)moved.put(choice,replacement);\n  return new int[]{value/columns,value%columns};\n }\n public void reset(){remaining=total;moved.clear();}\n}",
+    "code": "// Approach: virtual Fisher-Yates shuffle with a hash map. Pick a random index among the remaining cells and swap it with the last one virtually.\n// Time: O(1) per flip, Space: O(flips).\nclass Solution {\n private final int columns,total;\n private int remaining;\n private final Map<Integer,Integer> moved=new HashMap<>();\n private final java.util.Random random=new java.util.Random();\n public Solution(int rowCount,int columnCount){columns=columnCount;total=rowCount*columnCount;remaining=total;}\n public int[] flip(){\n  // Pick a random remaining cell (it may have been remapped earlier).\n  int choice=random.nextInt(remaining),value=moved.getOrDefault(choice,choice);\n  int last=--remaining;\n  int replacement=moved.getOrDefault(last,last);\n  moved.remove(last);\n  // Move the last remaining cell's value into the chosen slot.\n  if(choice!=last)moved.put(choice,replacement);\n  return new int[]{value/columns,value%columns};\n }\n public void reset(){remaining=total;moved.clear();}\n}",
     "verdict": "20 / 20 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:25"
   },
@@ -43,7 +43,7 @@
     "title": "518. Coin Change II",
     "url": "https://leetcode.com/problems/coin-change-ii/submissions/2208961055/",
     "row": "17 hours ago\n518. Coin Change II\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int change(int amount,int[] coins) {\n  int[] ways=new int[amount+1];ways[0]=1;\n  for(int coin:coins)\n   for(int sum=coin;sum<=amount;sum++)\n    ways[sum]=(int)Math.min(Integer.MAX_VALUE,(long)ways[sum]+ways[sum-coin]);\n  return ways[amount];\n }\n}",
+    "code": "// Approach: unbounded knapsack counting combinations (coins in the outer loop so each combination is counted once).\n// Time: O(amount * coins), Space: O(amount).\nclass Solution {\n public int change(int amount,int[] coins) {\n  int[] ways=new int[amount+1];ways[0]=1;\n  for(int coin:coins)\n   for(int sum=coin;sum<=amount;sum++)\n    ways[sum]=(int)Math.min(Integer.MAX_VALUE,(long)ways[sum]+ways[sum-coin]);\n  return ways[amount];\n }\n}",
     "verdict": "32 / 32 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:25"
   },
@@ -51,7 +51,7 @@
     "title": "516. Longest Palindromic Subsequence",
     "url": "https://leetcode.com/problems/longest-palindromic-subsequence/submissions/2208960884/",
     "row": "17 hours ago\n516. Longest Palindromic Subsequence\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int longestPalindromeSubseq(String s) {\n  int n=s.length();short[] dp=new short[n];\n  for(int left=n-1;left>=0;left--){\n   int diagonal=0;dp[left]=1;\n   for(int right=left+1;right<n;right++){\n    int previous=dp[right];\n    dp[right]=(short)(s.charAt(left)==s.charAt(right)?diagonal+2:Math.max(dp[right],dp[right-1]));\n    diagonal=previous;\n   }\n  }\n  return dp[n-1];\n }\n}",
+    "code": "// Approach: interval DP in a 1-D array: if the end characters match, add 2 to the inner result; otherwise take the better of dropping one end.\n// Time: O(n^2), Space: O(n).\nclass Solution {\n public int longestPalindromeSubseq(String text) {\n  int textLength=text.length();short[] memo=new short[textLength];\n  for(int left=textLength-1;left>=0;left--){\n   int diagonal=0;memo[left]=1;\n   for(int right=left+1;right<textLength;right++){\n    int previous=memo[right];\n    // Matching ends extend the inner palindrome by 2; otherwise skip one end.\n    memo[right]=(short)(text.charAt(left)==text.charAt(right)?diagonal+2:Math.max(memo[right],memo[right-1]));\n    diagonal=previous;\n   }\n  }\n  return memo[textLength-1];\n }\n}",
     "verdict": "86 / 86 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:24"
   },
@@ -59,7 +59,7 @@
     "title": "515. Find Largest Value in Each Tree Row",
     "url": "https://leetcode.com/problems/find-largest-value-in-each-tree-row/submissions/2208960772/",
     "row": "17 hours ago\n515. Find Largest Value in Each Tree Row\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public List<Integer> largestValues(TreeNode root) {\n  List<Integer> result=new ArrayList<>();\n  if(root==null)return result;\n  Deque<TreeNode> queue=new ArrayDeque<>();queue.offer(root);\n  while(!queue.isEmpty()){\n   int size=queue.size(),max=Integer.MIN_VALUE;\n   for(int i=0;i<size;i++){\n    TreeNode node=queue.poll();max=Math.max(max,node.val);\n    if(node.left!=null)queue.offer(node.left);\n    if(node.right!=null)queue.offer(node.right);\n   }\n   result.add(max);\n  }\n  return result;\n }\n}",
+    "code": "// Approach: BFS by levels, tracking the maximum of each level.\n// Time: O(n), Space: O(n).\nclass Solution {\n public List<Integer> largestValues(TreeNode root) {\n  List<Integer> result=new ArrayList<>();\n  if(root==null)return result;\n  Deque<TreeNode> queue=new ArrayDeque<>();queue.offer(root);\n  while(!queue.isEmpty()){\n   int size=queue.size(),max=Integer.MIN_VALUE;\n   for(int index=0;index<size;index++){\n    TreeNode node=queue.poll();max=Math.max(max,node.val);\n    if(node.left!=null)queue.offer(node.left);\n    if(node.right!=null)queue.offer(node.right);\n   }\n   result.add(max);\n  }\n  return result;\n }\n}",
     "verdict": "78 / 78 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:24"
   }

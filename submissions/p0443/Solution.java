@@ -1,15 +1,19 @@
+// Approach: two pointers. Read a run of equal characters, write the character, then write the digits of the run length (reversed in place).
+// Time: O(n), Space: O(1).
 class Solution {
  public int compress(char[] chars) {
   int read=0,write=0;
   while(read<chars.length){
-   char c=chars[read];int start=read;
-   while(read<chars.length && chars[read]==c)read++;
-   chars[write++]=c;int count=read-start;
+   char character=chars[read];int start=read;
+   // Find the end of the current run.
+   while(read<chars.length && chars[read]==character)read++;
+   chars[write++]=character;int count=read-start;
    if(count>1){
     int digitStart=write;
+    // Write the count's digits (in reverse), then reverse them.
     while(count>0){chars[write++]=(char)('0'+count%10);count/=10;}
-    for(int l=digitStart,r=write-1;l<r;l++,r--){
-     char temp=chars[l];chars[l]=chars[r];chars[r]=temp;
+    for(int leftIndex=digitStart,rightIndex=write-1;leftIndex<rightIndex;leftIndex++,rightIndex--){
+     char temp=chars[leftIndex];chars[leftIndex]=chars[rightIndex];chars[rightIndex]=temp;
     }
    }
   }

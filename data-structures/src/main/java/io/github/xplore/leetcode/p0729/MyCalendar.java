@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p0729;
 import java.util.*;
 import java.math.*;
 
+// Approach: TreeMap from start to end of booked events; a new event conflicts if the previous event ends after its start, or the next starts before its end.
+// Time: O(log n) per book, Space: O(n).
 public class MyCalendar {
  private final TreeMap<Integer,Integer> events=new TreeMap<>();
  public MyCalendar() {}

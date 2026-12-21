@@ -1,31 +1,37 @@
+// Approach: DP over the difference between two supports; memo[d] = tallest height of the taller support when the difference is d.
+// For each rod: add it to the taller, add it to the shorter, or skip it.
+// Time: O(n * sum), Space: O(sum).
 import java.util.*;
 
 class Solution {
     public int tallestBillboard(int[] rods) {
         int sum = 0;
-        for (int r : rods) sum += r;
+        for (int rod : rods) sum += rod;
         int half = sum / 2;
-        int[] dp = new int[half + 1];
-        Arrays.fill(dp, -1);
-        dp[0] = 0;
+        int[] memo = new int[half + 1];
+        Arrays.fill(memo, -1);
+        memo[0] = 0;
         int[] tmp = new int[half + 1];
-        for (int r : rods) {
-            System.arraycopy(dp, 0, tmp, 0, half + 1);
-            for (int d = 0; d <= half; d++) {
-                if (dp[d] < 0) continue;
-                int taller = dp[d];
-                if (d + r <= half && tmp[d + r] < taller + r) tmp[d + r] = taller + r;
-                if (r <= d) {
-                    if (tmp[d - r] < taller) tmp[d - r] = taller;
+        for (int rod : rods) {
+            // tmp starts as a copy (option: skip the rod).
+            System.arraycopy(memo, 0, tmp, 0, half + 1);
+            for (int direction = 0; direction <= half; direction++) {
+                if (memo[direction] < 0) continue;
+                int taller = memo[direction];
+                // Add the rod to the taller side (difference grows).
+                if (direction + rod <= half && tmp[direction + rod] < taller + rod) tmp[direction + rod] = taller + rod;
+                // Add the rod to the shorter side (difference shrinks or flips).
+                if (rod <= direction) {
+                    if (tmp[direction - rod] < taller) tmp[direction - rod] = taller;
                 } else {
-                    int nd = r - d;
-                    if (nd <= half && tmp[nd] < taller - d + r) tmp[nd] = taller - d + r;
+                    int nextDifference = rod - direction;
+                    if (nextDifference <= half && tmp[nextDifference] < taller - direction + rod) tmp[nextDifference] = taller - direction + rod;
                 }
             }
-            int[] t = dp;
-            dp = tmp;
-            tmp = t;
+            int[] values = memo;
+            memo = tmp;
+            tmp = values;
         }
-        return dp[0];
+        return memo[0];
     }
 }

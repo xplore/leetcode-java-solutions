@@ -3,4 +3,8 @@ package io.github.xplore.leetcode.p0514;
 import java.util.*;
 import java.math.*;
 
-public class Solution{public int findRotateSteps(String ring,String key){int n=ring.length(),m=key.length();int INF=1<<29;int[] dp=new int[n],nd=new int[n];for(int i=1;i<n;i++)dp[i]=INF;for(int t=0;t<m;t++){char c=key.charAt(t);for(int i=0;i<n;i++){if(ring.charAt(i)!=c){nd[i]=INF;continue;}int best=INF;for(int p=0;p<n;p++){if(dp[p]>=INF)continue;int d=i>p?i-p:p-i;if(n-d<d)d=n-d;if(dp[p]+d<best)best=dp[p]+d;}nd[i]=best;}int[] tmp=dp;dp=nd;nd=tmp;}int r=INF;for(int i=0;i<n;i++)if(dp[i]<r)r=dp[i];return r+m;}}
+// Approach: DP over key characters: memo[i] = minimum steps if the current key character is at ring position i.
+// Transition cost = circular distance between positions; add one step per button press.
+// Note: written in a compact style on one line.
+// Time: O(k * n^2), Space: O(n).
+public class Solution{public int findRotateSteps(String ring,String key){int ringLength=ring.length(),keyLength=key.length();int INF=1<<29;int[] memo=new int[ringLength],nextMemo=new int[ringLength];for(int ringIndex=1;ringIndex<ringLength;ringIndex++)memo[ringIndex]=INF;for(int keyIndex=0;keyIndex<keyLength;keyIndex++){char character=key.charAt(keyIndex);for(int ringIndex=0;ringIndex<ringLength;ringIndex++){if(ring.charAt(ringIndex)!=character){nextMemo[ringIndex]=INF;continue;}int best=INF;for(int position=0;position<ringLength;position++){if(memo[position]>=INF)continue;int distance=ringIndex>position?ringIndex-position:position-ringIndex;if(ringLength-distance<distance)distance=ringLength-distance;if(memo[position]+distance<best)best=memo[position]+distance;}nextMemo[ringIndex]=best;}int[] tmp=memo;memo=nextMemo;nextMemo=tmp;}int right=INF;for(int ringIndex=0;ringIndex<ringLength;ringIndex++)if(memo[ringIndex]<right)right=memo[ringIndex];return right+keyLength;}}

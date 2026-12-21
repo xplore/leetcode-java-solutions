@@ -1,8 +1,11 @@
+// Approach: track the maximum and minimum product ending here (a negative number swaps them).
+// Time: O(n), Space: O(1).
 class Solution {
     public int maxProduct(int[] nums) {
         int minimum = nums[0], maximum = nums[0], best = nums[0];
-        for (int i = 1; i < nums.length; i++) {
-            int value = nums[i];
+        for (int numIndex = 1; numIndex < nums.length; numIndex++) {
+            int value = nums[numIndex];
+            // A negative number turns the largest product into the smallest and vice versa.
             if (value < 0) {
                 int swap = minimum;
                 minimum = maximum;

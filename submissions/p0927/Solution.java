@@ -1,24 +1,30 @@
+// Approach: all three parts must contain the same number of 1s and the same binary pattern.
+// Locate the first 1 of each part, compare the three suffix patterns (including trailing zeros taken from the end).
+// Time: O(n), Space: O(1).
 class Solution {
     public int[] threeEqualParts(int[] arr) {
-        int n = arr.length, ones = 0;
-        for (int v : arr) ones += v;
-        if (ones == 0) return new int[]{0, n - 1};
+        // Count 1s; each part needs the same number.
+        int arrLength = arr.length, ones = 0;
+        for (int toNode : arr) ones += toNode;
+        if (ones == 0) return new int[]{0, arrLength - 1};
         if (ones % 3 != 0) return new int[]{-1, -1};
         int per = ones / 3;
-        int i1 = -1, i2 = -1, i3 = -1, c = 0;
-        for (int i = 0; i < n; i++) {
-            if (arr[i] == 1) {
-                c++;
-                if (c == 1) i1 = i;
-                else if (c == per + 1) i2 = i;
-                else if (c == 2 * per + 1) i3 = i;
+        int firstIndex = -1, secondIndex = -1, otherThirdIndex = -1, count = 0;
+        for (int arrIndex = 0; arrIndex < arrLength; arrIndex++) {
+            if (arr[arrIndex] == 1) {
+                count++;
+                if (count == 1) firstIndex = arrIndex;
+                else if (count == per + 1) secondIndex = arrIndex;
+                else if (count == 2 * per + 1) otherThirdIndex = arrIndex;
             }
         }
-        int len = n - i3;
-        if (i1 + len > i2 || i2 + len > i3) return new int[]{-1, -1};
-        for (int k = 0; k < len; k++) {
-            if (arr[i1 + k] != arr[i2 + k] || arr[i2 + k] != arr[i3 + k]) return new int[]{-1, -1};
+        // Length of the pattern from the third part's first 1 to the end (trailing zeros included).
+        int len = arrLength - otherThirdIndex;
+        if (firstIndex + len > secondIndex || secondIndex + len > otherThirdIndex) return new int[]{-1, -1};
+        // All three parts must be identical.
+        for (int thirdIndex = 0; thirdIndex < len; thirdIndex++) {
+            if (arr[firstIndex + thirdIndex] != arr[secondIndex + thirdIndex] || arr[secondIndex + thirdIndex] != arr[otherThirdIndex + thirdIndex]) return new int[]{-1, -1};
         }
-        return new int[]{i1 + len - 1, i2 + len};
+        return new int[]{firstIndex + len - 1, secondIndex + len};
     }
 }

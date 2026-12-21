@@ -1,40 +1,47 @@
+// Approach: BFS over boxes we can open: a box is processed when we both hold it and it is open (initially or via a key). Collect candies, keys and nested boxes as we go.
+// Time: O(n + keys + boxes), Space: O(n).
 class Solution {
     public int maxCandies(int[] status, int[] candies, int[][] keys, int[][] containedBoxes, int[] initialBoxes) {
-        int n = status.length;
-        boolean[] have = new boolean[n];
-        boolean[] used = new boolean[n];
-        boolean[] open = new boolean[n];
-        for (int i = 0; i < n; i++) {
-            open[i] = status[i] == 1;
+        int statusLength = status.length;
+        // have = boxes we hold, open = boxes we can open, used = boxes processed.
+        boolean[] have = new boolean[statusLength];
+        boolean[] used = new boolean[statusLength];
+        boolean[] open = new boolean[statusLength];
+        for (int statusIndex = 0; statusIndex < statusLength; statusIndex++) {
+            open[statusIndex] = status[statusIndex] == 1;
         }
-        int[] q = new int[n];
-        int h = 0;
-        int t = 0;
-        for (int b : initialBoxes) {
-            have[b] = true;
+        int[] values = new int[statusLength];
+        int height = 0;
+        int target = 0;
+        for (int initialBoxe : initialBoxes) {
+            have[initialBoxe] = true;
         }
-        for (int b : initialBoxes) {
-            if (open[b] && !used[b]) {
-                used[b] = true;
-                q[t++] = b;
+        // Start from the initial boxes that are open.
+        for (int initialBoxe : initialBoxes) {
+            if (open[initialBoxe] && !used[initialBoxe]) {
+                used[initialBoxe] = true;
+                values[target++] = initialBoxe;
             }
         }
         int total = 0;
-        while (h < t) {
-            int b = q[h++];
-            total += candies[b];
-            for (int k : keys[b]) {
-                open[k] = true;
-                if (have[k] && !used[k]) {
-                    used[k] = true;
-                    q[t++] = k;
+        // Open the box: take its candies.
+        while (height < target) {
+            int second = values[height++];
+            total += candies[second];
+            // Keys may unlock boxes we already hold.
+            for (int count : keys[second]) {
+                open[count] = true;
+                if (have[count] && !used[count]) {
+                    used[count] = true;
+                    values[target++] = count;
                 }
             }
-            for (int c : containedBoxes[b]) {
-                have[c] = true;
-                if (open[c] && !used[c]) {
-                    used[c] = true;
-                    q[t++] = c;
+            // Contained boxes join our collection; open ones are processed.
+            for (int count : containedBoxes[second]) {
+                have[count] = true;
+                if (open[count] && !used[count]) {
+                    used[count] = true;
+                    values[target++] = count;
                 }
             }
         }

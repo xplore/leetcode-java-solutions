@@ -3,57 +3,62 @@ package io.github.xplore.leetcode.p0827;
 import java.util.*;
 import java.math.*;
 
+// Approach: label each island with a DFS (iterative) and record its size; for each 0 cell add the sizes of the distinct neighbouring islands plus one.
+// Time: O(n^2), Space: O(n^2).
 public class Solution {
     public int largestIsland(int[][] grid) {
-        int n = grid.length;
-        int[][] label = new int[n][n];
-        int[] size = new int[n * n + 2];
-        int[] stack = new int[n * n];
-        int id = 1, best = 0;
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 1 && label[i][j] == 0) {
-                    int sp = 0, cnt = 0;
-                    stack[sp++] = i * n + j;
-                    label[i][j] = id;
-                    while (sp > 0) {
-                        int cur = stack[--sp];
+        int rowCount = grid.length;
+        int[][] label = new int[rowCount][rowCount];
+        int[] size = new int[rowCount * rowCount + 2];
+        int[] stack = new int[rowCount * rowCount];
+        // Pass 1: label islands and store sizes.
+        int identifier = 1, best = 0;
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            for (int innerIndex = 0; innerIndex < rowCount; innerIndex++) {
+                if (grid[rowIndex][innerIndex] == 1 && label[rowIndex][innerIndex] == 0) {
+                    int stackSize = 0, cnt = 0;
+                    stack[stackSize++] = rowIndex * rowCount + innerIndex;
+                    label[rowIndex][innerIndex] = identifier;
+                    while (stackSize > 0) {
+                        int cur = stack[--stackSize];
                         cnt++;
-                        int r = cur / n, c = cur % n;
-                        if (r > 0 && grid[r - 1][c] == 1 && label[r - 1][c] == 0) {
-                            label[r - 1][c] = id;
-                            stack[sp++] = cur - n;
+                        int row = cur / rowCount, column = cur % rowCount;
+                        if (row > 0 && grid[row - 1][column] == 1 && label[row - 1][column] == 0) {
+                            label[row - 1][column] = identifier;
+                            stack[stackSize++] = cur - rowCount;
                         }
-                        if (r < n - 1 && grid[r + 1][c] == 1 && label[r + 1][c] == 0) {
-                            label[r + 1][c] = id;
-                            stack[sp++] = cur + n;
+                        if (row < rowCount - 1 && grid[row + 1][column] == 1 && label[row + 1][column] == 0) {
+                            label[row + 1][column] = identifier;
+                            stack[stackSize++] = cur + rowCount;
                         }
-                        if (c > 0 && grid[r][c - 1] == 1 && label[r][c - 1] == 0) {
-                            label[r][c - 1] = id;
-                            stack[sp++] = cur - 1;
+                        if (column > 0 && grid[row][column - 1] == 1 && label[row][column - 1] == 0) {
+                            label[row][column - 1] = identifier;
+                            stack[stackSize++] = cur - 1;
                         }
-                        if (c < n - 1 && grid[r][c + 1] == 1 && label[r][c + 1] == 0) {
-                            label[r][c + 1] = id;
-                            stack[sp++] = cur + 1;
+                        if (column < rowCount - 1 && grid[row][column + 1] == 1 && label[row][column + 1] == 0) {
+                            label[row][column + 1] = identifier;
+                            stack[stackSize++] = cur + 1;
                         }
                     }
-                    size[id] = cnt;
+                    size[identifier] = cnt;
                     if (cnt > best) best = cnt;
-                    id++;
+                    identifier++;
                 }
             }
         }
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 0) {
-                    int a = i > 0 ? label[i - 1][j] : 0;
-                    int b = i < n - 1 ? label[i + 1][j] : 0;
-                    int c = j > 0 ? label[i][j - 1] : 0;
-                    int d = j < n - 1 ? label[i][j + 1] : 0;
-                    int total = 1 + size[a];
-                    if (b != a) total += size[b];
-                    if (c != a && c != b) total += size[c];
-                    if (d != a && d != b && d != c) total += size[d];
+        // Pass 2: try flipping each water cell.
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            for (int innerIndex = 0; innerIndex < rowCount; innerIndex++) {
+                if (grid[rowIndex][innerIndex] == 0) {
+                    int first = rowIndex > 0 ? label[rowIndex - 1][innerIndex] : 0;
+                    int second = rowIndex < rowCount - 1 ? label[rowIndex + 1][innerIndex] : 0;
+                    int column = innerIndex > 0 ? label[rowIndex][innerIndex - 1] : 0;
+                    int distance = innerIndex < rowCount - 1 ? label[rowIndex][innerIndex + 1] : 0;
+                    // Add each neighbouring island once (avoid double counting equal labels).
+                    int total = 1 + size[first];
+                    if (second != first) total += size[second];
+                    if (column != first && column != second) total += size[column];
+                    if (distance != first && distance != second && distance != column) total += size[distance];
                     if (total > best) best = total;
                 }
             }

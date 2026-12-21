@@ -1,3 +1,5 @@
+// Approach: rejection sampling - pick a random point in the bounding square and retry until it falls inside the unit circle, then scale and shift.
+// Time: O(1) expected, Space: O(1).
 class Solution {
  private final double radius,x,y;
  private final java.util.Random random=new java.util.Random();
@@ -5,9 +7,10 @@ class Solution {
   this.radius=radius;x=x_center;y=y_center;
  }
  public double[] randPoint(){
-  double dx,dy;
-  do{dx=2*random.nextDouble()-1;dy=2*random.nextDouble()-1;}
-  while(dx*dx+dy*dy>1);
-  return new double[]{x+radius*dx,y+radius*dy};
+  double xDelta,yDelta;
+  // Retry until the point is inside the circle.
+  do{xDelta=2*random.nextDouble()-1;yDelta=2*random.nextDouble()-1;}
+  while(xDelta*xDelta+yDelta*yDelta>1);
+  return new double[]{x+radius*xDelta,y+radius*yDelta};
  }
 }

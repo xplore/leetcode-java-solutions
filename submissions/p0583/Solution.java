@@ -1,15 +1,19 @@
+// Approach: answer = len1 + len2 - 2 * LCS, using a rolling 1-D LCS DP.
+// Time: O(m*n), Space: O(min(m, n)).
 class Solution {
  public int minDistance(String word1,String word2) {
+  // Make word2 the shorter word.
   if(word1.length()<word2.length()){String temp=word1;word1=word2;word2=temp;}
-  int n=word2.length();short[] dp=new short[n+1];
-  for(int i=0;i<word1.length();i++){
+  int word2Length=word2.length();short[] memo=new short[word2Length+1];
+  for(int charIndex=0;charIndex<word1.length();charIndex++){
    int diagonal=0;
-   for(int j=1;j<=n;j++){
-    int previous=dp[j];
-    dp[j]=(short)(word1.charAt(i)==word2.charAt(j-1)?diagonal+1:Math.max(dp[j],dp[j-1]));
+   for(int word2Index=1;word2Index<=word2Length;word2Index++){
+    int previous=memo[word2Index];
+    // LCS: matching characters extend the diagonal value.
+    memo[word2Index]=(short)(word1.charAt(charIndex)==word2.charAt(word2Index-1)?diagonal+1:Math.max(memo[word2Index],memo[word2Index-1]));
     diagonal=previous;
    }
   }
-  return word1.length()+n-2*dp[n];
+  return word1.length()+word2Length-2*memo[word2Length];
  }
 }

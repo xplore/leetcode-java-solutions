@@ -1,3 +1,5 @@
+// Approach: cache the next element when peek() is called.
+// Time: O(1) per operation, Space: O(1).
 import java.util.Iterator;
 class PeekingIterator implements Iterator<Integer> {
     private final Iterator<Integer> iterator;
@@ -7,6 +9,7 @@ class PeekingIterator implements Iterator<Integer> {
         this.iterator = iterator;
     }
     public Integer peek() {
+        // Fetch and buffer the next element the first time we peek.
         if (!buffered) {
             cached = iterator.next();
             buffered = true;
@@ -15,6 +18,7 @@ class PeekingIterator implements Iterator<Integer> {
     }
     @Override
     public Integer next() {
+        // If something is buffered return it, otherwise read from the iterator.
         if (!buffered) return iterator.next();
         buffered = false;
         Integer result = cached;

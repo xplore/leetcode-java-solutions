@@ -1,3 +1,5 @@
+// Approach: turn the equation into a weighted sum: each letter gets a coefficient (sum of place values on the left minus those of the result). Backtrack assigning distinct digits so the weighted sum is 0, pruning with a bound.
+// Time: O(10!) worst case, Space: O(1).
 import java.util.*;
 
 class Solution {
@@ -9,58 +11,63 @@ class Solution {
     private long[] restMax;
 
     public boolean isSolvable(String[] words, String result) {
-        int[] w = new int[26];
+        // values[letter] = total place value of the letter (words positive, result negative).
+        int[] values = new int[26];
         boolean[] present = new boolean[26];
         boolean[] lead = new boolean[26];
-        for (String s : words) {
-            if (s.length() > result.length()) return false;
-            long p = 1;
-            for (int i = s.length() - 1; i >= 0; i--) {
-                int c = s.charAt(i) - 'A';
-                w[c] += p;
-                present[c] = true;
-                p *= 10;
+        for (String word : words) {
+            if (word.length() > result.length()) return false;
+            long position = 1;
+            for (int index = word.length() - 1; index >= 0; index--) {
+                int count = word.charAt(index) - 'A';
+                values[count] += position;
+                present[count] = true;
+                position *= 10;
             }
-            if (s.length() > 1) lead[s.charAt(0) - 'A'] = true;
+            if (word.length() > 1) lead[word.charAt(0) - 'A'] = true;
         }
-        long p = 1;
-        for (int i = result.length() - 1; i >= 0; i--) {
-            int c = result.charAt(i) - 'A';
-            w[c] -= p;
-            present[c] = true;
-            p *= 10;
+        long position = 1;
+        for (int index = result.length() - 1; index >= 0; index--) {
+            int count = result.charAt(index) - 'A';
+            values[count] -= position;
+            present[count] = true;
+            position *= 10;
         }
         if (result.length() > 1) lead[result.charAt(0) - 'A'] = true;
+        // Sort letters by largest coefficient first for better pruning.
         Integer[] idx = new Integer[26];
         int cnt = 0;
-        for (int i = 0; i < 26; i++) if (present[i]) idx[cnt++] = i;
+        for (int index = 0; index < 26; index++) if (present[index]) idx[cnt++] = index;
         if (cnt > 10) return false;
         Integer[] letters = Arrays.copyOf(idx, cnt);
-        final int[] fw = w;
-        Arrays.sort(letters, (x, y) -> Integer.compare(Math.abs(fw[y]), Math.abs(fw[x])));
+        final int[] capturedValues = values;
+        Arrays.sort(letters, (item, otherItem) -> Integer.compare(Math.abs(capturedValues[otherItem]), Math.abs(capturedValues[item])));
         k = cnt;
         coef = new int[cnt];
         nonZero = new boolean[cnt];
-        for (int i = 0; i < cnt; i++) {
-            coef[i] = w[letters[i]];
-            nonZero[i] = lead[letters[i]];
+        for (int index = 0; index < cnt; index++) {
+            coef[index] = values[letters[index]];
+            nonZero[index] = lead[letters[index]];
         }
+        // restMax[i] = largest magnitude the remaining letters could still contribute.
         restMax = new long[cnt + 1];
-        for (int i = cnt - 1; i >= 0; i--) restMax[i] = restMax[i + 1] + 9L * Math.abs(coef[i]);
+        for (int index = cnt - 1; index >= 0; index--) restMax[index] = restMax[index + 1] + 9L * Math.abs(coef[index]);
         return dfs(0, 0L);
     }
 
-    private boolean dfs(int i, long sum) {
-        if (i == k) return sum == 0;
-        if (Math.abs(sum) > restMax[i]) return false;
-        for (int d = nonZero[i] ? 1 : 0; d <= 9; d++) {
-            if (used[d]) continue;
-            used[d] = true;
-            if (dfs(i + 1, sum + (long) coef[i] * d)) {
-                used[d] = false;
+    private boolean dfs(int index, long sum) {
+        if (index == k) return sum == 0;
+        // Prune: the remaining letters cannot cancel the current sum.
+        if (Math.abs(sum) > restMax[index]) return false;
+        // Try each unused digit (no leading zero for the first letter of a word).
+        for (int direction = nonZero[index] ? 1 : 0; direction <= 9; direction++) {
+            if (used[direction]) continue;
+            used[direction] = true;
+            if (dfs(index + 1, sum + (long) coef[index] * direction)) {
+                used[direction] = false;
                 return true;
             }
-            used[d] = false;
+            used[direction] = false;
         }
         return false;
     }

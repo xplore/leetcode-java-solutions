@@ -3,37 +3,46 @@ package io.github.xplore.leetcode.p1092;
 import java.util.*;
 import java.math.*;
 
+// Approach: DP over suffixes gives the length of the longest common subsequence; then walk both strings, emitting shared characters once and otherwise the character that keeps the LCS larger.
+// Time: O(n*m), Space: O(n*m).
 public class Solution {
     public String shortestCommonSupersequence(String str1, String str2) {
-        int n = str1.length(), m = str2.length();
-        int[][] dp = new int[n + 1][m + 1];
-        for (int i = n - 1; i >= 0; i--) {
-            for (int j = m - 1; j >= 0; j--) {
-                if (str1.charAt(i) == str2.charAt(j)) {
-                    dp[i][j] = dp[i + 1][j + 1] + 1;
+        int str1Length = str1.length(), str2Length = str2.length();
+        // memo[i][j] = LCS length of str1[i..] and str2[j..].
+        int[][] memo = new int[str1Length + 1][str2Length + 1];
+        for (int index = str1Length - 1; index >= 0; index--) {
+            for (int innerIndex = str2Length - 1; innerIndex >= 0; innerIndex--) {
+                // Matching characters extend the common subsequence.
+                if (str1.charAt(index) == str2.charAt(innerIndex)) {
+                    memo[index][innerIndex] = memo[index + 1][innerIndex + 1] + 1;
                 } else {
-                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+                    // Otherwise skip a character from one of the strings.
+                    memo[index][innerIndex] = Math.max(memo[index + 1][innerIndex], memo[index][innerIndex + 1]);
                 }
             }
         }
-        StringBuilder sb = new StringBuilder(n + m - dp[0][0]);
-        int i = 0, j = 0;
-        while (i < n && j < m) {
-            char x = str1.charAt(i), y = str2.charAt(j);
-            if (x == y) {
-                sb.append(x);
-                i++;
-                j++;
-            } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-                sb.append(x);
-                i++;
+        // The supersequence length is n + m - LCS.
+        StringBuilder builder = new StringBuilder(str1Length + str2Length - memo[0][0]);
+        int index = 0, innerIndex = 0;
+        while (index < str1Length && innerIndex < str2Length) {
+            char character = str1.charAt(index), otherCharacter = str2.charAt(innerIndex);
+            // Shared character: emit it once.
+            if (character == otherCharacter) {
+                builder.append(character);
+                index++;
+                innerIndex++;
+            // Skip the character of str1 or str2 that loses less of the LCS.
+            } else if (memo[index + 1][innerIndex] >= memo[index][innerIndex + 1]) {
+                builder.append(character);
+                index++;
             } else {
-                sb.append(y);
-                j++;
+                builder.append(otherCharacter);
+                innerIndex++;
             }
         }
-        sb.append(str1, i, n);
-        sb.append(str2, j, m);
-        return sb.toString();
+        // Append whatever is left over.
+        builder.append(str1, index, str1Length);
+        builder.append(str2, innerIndex, str2Length);
+        return builder.toString();
     }
 }

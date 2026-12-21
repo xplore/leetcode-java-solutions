@@ -1,3 +1,5 @@
+// Approach: recursive-descent parser. let pushes a new scope of variables; add and mult evaluate two sub-expressions; variables are looked up from the innermost scope outward.
+// Time: O(n), Space: O(n).
 class Solution {
     private char[] s;
     private int pos;
@@ -10,18 +12,21 @@ class Solution {
     }
 
     private int eval() {
+        // A number or a variable.
         if (s[pos] != '(') return isNumberStart() ? number() : lookup(token());
         pos++;
-        String op = token();
+        String operator = token();
         pos++;
         int result;
-        if (op.equals("add")) {
-            int a = eval(); pos++;
-            result = a + eval();
-        } else if (op.equals("mult")) {
-            int a = eval(); pos++;
-            result = a * eval();
+        // add and mult take two sub-expressions.
+        if (operator.equals("add")) {
+            int first = eval(); pos++;
+            result = first + eval();
+        } else if (operator.equals("mult")) {
+            int first = eval(); pos++;
+            result = first * eval();
         } else {
+            // let: assignments in a new scope, then the final expression.
             java.util.HashMap<String, Integer> scope = new java.util.HashMap<>();
             scopes.add(scope);
             while (true) {
@@ -57,8 +62,8 @@ class Solution {
     }
 
     private int lookup(String name) {
-        for (int i = scopes.size() - 1; i >= 0; i--) {
-            Integer value = scopes.get(i).get(name);
+        for (int index = scopes.size() - 1; index >= 0; index--) {
+            Integer value = scopes.get(index).get(name);
             if (value != null) return value;
         }
         throw new IllegalStateException("Unbound variable " + name);

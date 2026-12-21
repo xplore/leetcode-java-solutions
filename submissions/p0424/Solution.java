@@ -1,10 +1,13 @@
+// Approach: sliding window that never shrinks; window size - most frequent letter count must be <= k.
+// Time: O(n), Space: O(1).
 class Solution {
- public int characterReplacement(String s,int k) {
+ public int characterReplacement(String text,int maxReplacements) {
   int[] counts=new int[26];int left=0,maxFrequency=0;
-  for(int right=0;right<s.length();right++){
-   maxFrequency=Math.max(maxFrequency,++counts[s.charAt(right)-'A']);
-   if(right-left+1-maxFrequency>k)counts[s.charAt(left++)-'A']--;
+  for(int right=0;right<text.length();right++){
+   maxFrequency=Math.max(maxFrequency,++counts[text.charAt(right)-'A']);
+   // Too many replacements needed: slide the window by moving left once.
+   if(right-left+1-maxFrequency>maxReplacements)counts[text.charAt(left++)-'A']--;
   }
-  return s.length()-left;
+  return text.length()-left;
  }
 }

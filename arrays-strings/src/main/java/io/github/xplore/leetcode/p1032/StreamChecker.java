@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p1032;
 import java.util.*;
 import java.math.*;
 
+// Approach: a trie of reversed words, and a circular buffer of the most recent letters. Each query walks the trie from the newest letter backwards.
+// Time: O(max word length) per query, Space: O(total characters).
 public class StreamChecker {
     private final int[][] next;
     private final boolean[] end;
@@ -12,37 +14,41 @@ public class StreamChecker {
     private final int maxLen;
 
     public StreamChecker(String[] words) {
-        int total = 1, m = 0;
-        for (String w : words) {
-            total += w.length();
-            if (w.length() > m) m = w.length();
+        int total = 1, middle = 0;
+        for (String word : words) {
+            total += word.length();
+            if (word.length() > middle) middle = word.length();
         }
-        maxLen = m;
-        buf = new char[m];
+        maxLen = middle;
+        buf = new char[middle];
         next = new int[total][26];
         end = new boolean[total];
-        for (String w : words) {
+        // Insert each word reversed.
+        for (String word : words) {
             int cur = 0;
-            for (int i = w.length() - 1; i >= 0; i--) {
-                int c = w.charAt(i) - 'a';
-                if (next[cur][c] == 0) {
-                    next[cur][c] = nodes++;
+            for (int index = word.length() - 1; index >= 0; index--) {
+                int letterIndex = word.charAt(index) - 'a';
+                if (next[cur][letterIndex] == 0) {
+                    next[cur][letterIndex] = nodes++;
                 }
-                cur = next[cur][c];
+                cur = next[cur][letterIndex];
             }
             end[cur] = true;
         }
     }
 
+    // Store the letter in the circular buffer and walk back through the most recent letters.
     public boolean query(char letter) {
         buf[len % maxLen] = letter;
         len++;
         int cur = 0;
         int limit = Math.min(len, maxLen);
-        for (int k = 0; k < limit; k++) {
-            int c = buf[((len - 1 - k) % maxLen + maxLen) % maxLen] - 'a';
-            cur = next[cur][c];
+        for (int thirdIndex = 0; thirdIndex < limit; thirdIndex++) {
+            int letterIndex = buf[((len - 1 - thirdIndex) % maxLen + maxLen) % maxLen] - 'a';
+            cur = next[cur][letterIndex];
+            // No word path continues: no suffix matches.
             if (cur == 0) return false;
+            // A word ends here: a suffix of the stream matches.
             if (end[cur]) return true;
         }
         return false;

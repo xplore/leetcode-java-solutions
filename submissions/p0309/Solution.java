@@ -1,10 +1,13 @@
+// Approach: state machine DP with three states: holding a stock, just sold (cooldown next), resting (free to buy).
+// Time: O(n), Space: O(1).
 class Solution {
     public int maxProfit(int[] prices) {
         int holding = -prices[0], sold = 0, resting = 0;
-        for (int i = 1; i < prices.length; i++) {
+        for (int priceIndex = 1; priceIndex < prices.length; priceIndex++) {
+            // Compute the new states from the previous day's states.
             int previousSold = sold;
-            sold = holding + prices[i];
-            holding = Math.max(holding, resting - prices[i]);
+            sold = holding + prices[priceIndex];
+            holding = Math.max(holding, resting - prices[priceIndex]);
             resting = Math.max(resting, previousSold);
         }
         return Math.max(sold, resting);

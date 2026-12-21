@@ -1,3 +1,5 @@
+// Approach: stacks stored in a list, plus a TreeSet of indices of stacks that still have room (lowest first). Pop trims empty stacks from the end.
+// Time: O(log n) per operation, Space: O(total elements).
 import java.util.*;
 
 class DinnerPlates {
@@ -11,6 +13,7 @@ class DinnerPlates {
     }
 
     public void push(int val) {
+        // No stack with space: create a new one.
         if (avail.isEmpty()) {
             int idx = data.size();
             data.add(new int[cap]);
@@ -18,12 +21,15 @@ class DinnerPlates {
             sz[idx] = 0;
             avail.add(idx);
         }
-        int i = avail.first();
-        data.get(i)[sz[i]++] = val;
-        if (sz[i] == cap) avail.pollFirst();
+        // Push into the leftmost stack that is not full.
+        int index = avail.first();
+        data.get(index)[sz[index]++] = val;
+        // Stack became full: no longer available.
+        if (sz[index] == cap) avail.pollFirst();
     }
 
     public int pop() {
+        // Drop empty stacks at the end.
         int last = data.size() - 1;
         while (last >= 0 && sz[last] == 0) {
             data.remove(last);
@@ -34,14 +40,16 @@ class DinnerPlates {
         return popFrom(last);
     }
 
+    // Pop from a specific stack.
     public int popAtStack(int index) {
         if (index >= data.size() || sz[index] == 0) return -1;
         return popFrom(index);
     }
 
-    private int popFrom(int i) {
-        int v = data.get(i)[--sz[i]];
-        avail.add(i);
-        return v;
+    // The stack now has room again.
+    private int popFrom(int index) {
+        int toNode = data.get(index)[--sz[index]];
+        avail.add(index);
+        return toNode;
     }
 }

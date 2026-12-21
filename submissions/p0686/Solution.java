@@ -1,16 +1,21 @@
+// Approach: KMP search of B in A repeated enough times (about len(A) + len(B) characters), reading A cyclically.
+// The number of repetitions is derived from the end index of the match.
+// Time: O(m + n), Space: O(n).
 class Solution {
- public int repeatedStringMatch(String a,String b) {
-  int n=a.length(),m=b.length();int[] prefix=new int[m];
-  for(int i=1,j=0;i<m;i++){
-   while(j>0 && b.charAt(i)!=b.charAt(j))j=prefix[j-1];
-   if(b.charAt(i)==b.charAt(j))j++;
-   prefix[i]=j;
+ public int repeatedStringMatch(String text,String otherText) {
+  int textLength=text.length(),otherTextLength=otherText.length();int[] prefix=new int[otherTextLength];
+  // Prefix function of B.
+  for(int otherTextIndex=1,innerIndex=0;otherTextIndex<otherTextLength;otherTextIndex++){
+   while(innerIndex>0 && otherText.charAt(otherTextIndex)!=otherText.charAt(innerIndex))innerIndex=prefix[innerIndex-1];
+   if(otherText.charAt(otherTextIndex)==otherText.charAt(innerIndex))innerIndex++;
+   prefix[otherTextIndex]=innerIndex;
   }
-  for(int i=0,j=0;i<n+m-1;i++){
-   char c=a.charAt(i%n);
-   while(j>0 && c!=b.charAt(j))j=prefix[j-1];
-   if(c==b.charAt(j))j++;
-   if(j==m)return (i+n)/n;
+  // Scan the repeated A (index modulo length) using KMP.
+  for(int index=0,innerIndex=0;index<textLength+otherTextLength-1;index++){
+   char character=text.charAt(index%textLength);
+   while(innerIndex>0 && character!=otherText.charAt(innerIndex))innerIndex=prefix[innerIndex-1];
+   if(character==otherText.charAt(innerIndex))innerIndex++;
+   if(innerIndex==otherTextLength)return (index+textLength)/textLength;
   }
   return -1;
  }

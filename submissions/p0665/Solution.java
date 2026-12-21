@@ -1,11 +1,16 @@
+// Approach: single pass allowing one fix; when a drop is found, lower the previous value if possible, otherwise raise the current one.
+// Time: O(n), Space: O(1).
 class Solution {
  public boolean checkPossibility(int[] nums) {
   int previous=nums[0];boolean changed=false;
-  for(int i=1;i<nums.length;i++){
-   if(nums[i]>=previous){previous=nums[i];continue;}
+  for(int numIndex=1;numIndex<nums.length;numIndex++){
+   // In order: nothing to fix.
+   if(nums[numIndex]>=previous){previous=nums[numIndex];continue;}
+   // Second violation: impossible.
    if(changed)return false;
    changed=true;
-   if(i==1 || nums[i]>=nums[i-2])previous=nums[i];
+   // Fix by lowering the previous element (if it can) - otherwise the current element is raised to the previous.
+   if(numIndex==1 || nums[numIndex]>=nums[numIndex-2])previous=nums[numIndex];
   }
   return true;
  }

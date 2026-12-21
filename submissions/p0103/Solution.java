@@ -1,3 +1,5 @@
+// Approach: BFS by levels; fill each level's array from the left or from the right alternately.
+// Time: O(n), Space: O(n).
 import java.util.*;
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
@@ -5,13 +7,15 @@ class Solution {
         if (root == null) return result;
         ArrayDeque<TreeNode> queue = new ArrayDeque<>();
         queue.add(root);
+        // Direction flag flips every level.
         boolean forward = true;
         while (!queue.isEmpty()) {
             int size = queue.size();
             Integer[] level = new Integer[size];
-            for (int i = 0; i < size; i++) {
+            for (int index = 0; index < size; index++) {
                 TreeNode node = queue.remove();
-                level[forward ? i : size - 1 - i] = node.val;
+                // Write into the mirrored position when going right-to-left.
+                level[forward ? index : size - 1 - index] = node.val;
                 if (node.left != null) queue.add(node.left);
                 if (node.right != null) queue.add(node.right);
             }

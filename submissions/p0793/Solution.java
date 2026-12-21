@@ -1,22 +1,26 @@
+// Approach: trailing zeros of x! is monotonic in x, so binary search the smallest x with at least k zeros.
+// The answer is 5 if exactly k zeros are possible, otherwise 0.
+// Time: O(log^2 k), Space: O(1).
 class Solution {
-    public int preimageSizeFZF(int k) {
-        long lo = 0, hi = 5L * k + 5;
-        while (lo < hi) {
-            long mid = (lo + hi) >>> 1;
-            if (zeros(mid) >= k) {
-                hi = mid;
+    public int preimageSizeFZF(int zeroCount) {
+        long low = 0, high = 5L * zeroCount + 5;
+        while (low < high) {
+            long mid = (low + high) >>> 1;
+            if (zeros(mid) >= zeroCount) {
+                high = mid;
             } else {
-                lo = mid + 1;
+                low = mid + 1;
             }
         }
-        return zeros(lo) == k ? 5 : 0;
+        return zeros(low) == zeroCount ? 5 : 0;
     }
 
-    private long zeros(long x) {
+    // Count factors of 5 in x!.
+    private long zeros(long number) {
         long count = 0;
-        while (x > 0) {
-            x /= 5;
-            count += x;
+        while (number > 0) {
+            number /= 5;
+            count += number;
         }
         return count;
     }

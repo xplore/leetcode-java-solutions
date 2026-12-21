@@ -1,18 +1,23 @@
+// Approach: parse the equation into a coefficient of x and a constant (moving the right side to the left with a sign flip), then solve.
+// Time: O(n), Space: O(1).
 class Solution {
  public String solveEquation(String equation) {
-  int coefficient=0,constant=0,side=1,sign=1,i=0;
-  while(i<equation.length()){
-   char c=equation.charAt(i);
-   if(c=='='){side=-1;sign=1;i++;continue;}
-   if(c=='+' || c=='-'){sign=c=='+'?1:-1;i++;continue;}
+  int coefficient=0,constant=0,side=1,sign=1,index=0;
+  while(index<equation.length()){
+   char character=equation.charAt(index);
+   // After '=' signs are flipped.
+   if(character=='='){side=-1;sign=1;index++;continue;}
+   if(character=='+' || character=='-'){sign=character=='+'?1:-1;index++;continue;}
    int value=0;boolean digits=false;
-   while(i<equation.length() && equation.charAt(i)>='0' && equation.charAt(i)<='9'){
-    value=value*10+equation.charAt(i++)-'0';digits=true;
+   while(index<equation.length() && equation.charAt(index)>='0' && equation.charAt(index)<='9'){
+    value=value*10+equation.charAt(index++)-'0';digits=true;
    }
-   if(i<equation.length() && equation.charAt(i)=='x'){
-    coefficient+=side*sign*(digits?value:1);i++;
+   if(index<equation.length() && equation.charAt(index)=='x'){
+    // Term with x: coefficient defaults to 1 (or -1).
+    coefficient+=side*sign*(digits?value:1);index++;
    }else constant+=side*sign*value;
   }
+  // 0x = c: infinite or no solutions.
   if(coefficient==0)return constant==0?"Infinite solutions":"No solution";
   return "x="+(-constant/coefficient);
  }

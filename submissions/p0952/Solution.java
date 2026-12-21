@@ -1,38 +1,44 @@
+// Approach: union-find over numbers and their prime factors; two numbers sharing a factor end up in the same set.
+// The answer is the largest set among the input numbers.
+// Time: O(n sqrt(max)), Space: O(max).
 class Solution {
     private int[] parent;
 
-    private int find(int x) {
-        while (parent[x] != x) {
-            parent[x] = parent[parent[x]];
-            x = parent[x];
+    private int find(int node) {
+        while (parent[node] != node) {
+            parent[node] = parent[parent[node]];
+            node = parent[node];
         }
-        return x;
+        return node;
     }
 
     public int largestComponentSize(int[] nums) {
         int max = 0;
-        for (int v : nums) if (v > max) max = v;
+        for (int num : nums) if (num > max) max = num;
         parent = new int[max + 1];
-        for (int i = 0; i <= max; i++) parent[i] = i;
-        for (int v : nums) {
-            int x = v;
-            for (int p = 2; (long) p * p <= x; p++) {
-                if (x % p == 0) {
-                    int a = find(v), b = find(p);
-                    if (a != b) parent[a] = b;
-                    while (x % p == 0) x /= p;
+        for (int index = 0; index <= max; index++) parent[index] = index;
+        for (int num : nums) {
+            int node = num;
+            // Factor the number by trial division, uniting it with each prime factor.
+            for (int position = 2; (long) position * position <= node; position++) {
+                if (node % position == 0) {
+                    int first = find(num), second = find(position);
+                    if (first != second) parent[first] = second;
+                    while (node % position == 0) node /= position;
                 }
             }
-            if (x > 1) {
-                int a = find(v), b = find(x);
-                if (a != b) parent[a] = b;
+            // Leftover prime factor greater than sqrt.
+            if (node > 1) {
+                int first = find(num), second = find(node);
+                if (first != second) parent[first] = second;
             }
         }
         int[] count = new int[max + 1];
         int best = 0;
-        for (int v : nums) {
-            int r = find(v);
-            if (++count[r] > best) best = count[r];
+        // Count the numbers per component and take the largest.
+        for (int num : nums) {
+            int right = find(num);
+            if (++count[right] > best) best = count[right];
         }
         return best;
     }

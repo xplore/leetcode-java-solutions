@@ -1,8 +1,12 @@
+// Approach: sort by width ascending (height descending for ties so equal widths cannot nest), then find the longest increasing subsequence of heights.
+// Time: O(n log n), Space: O(n).
 import java.util.Arrays;
 class Solution {
     public int maxEnvelopes(int[][] envelopes) {
-        Arrays.sort(envelopes, (a, b) -> a[0] == b[0]
-                ? Integer.compare(b[1], a[1]) : Integer.compare(a[0], b[0]));
+        // Equal widths sorted by descending height, so they cannot chain.
+        Arrays.sort(envelopes, (first, second) -> first[0] == second[0]
+                ? Integer.compare(second[1], first[1]) : Integer.compare(first[0], second[0]));
+        // LIS with binary search over 'tails'.
         int[] tails = new int[envelopes.length];
         int length = 0;
         for (int[] envelope : envelopes) {

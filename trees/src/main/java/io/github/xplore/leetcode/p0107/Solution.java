@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p0107;
 import java.util.*;
 import java.math.*;
 
+// Approach: BFS by levels, then reverse the list of levels.
+// Time: O(n), Space: O(n).
 import java.util.*;
 public class Solution {
     public List<List<Integer>> levelOrderBottom(TreeNode root) {
@@ -13,7 +15,7 @@ public class Solution {
         while (!queue.isEmpty()) {
             int size = queue.size();
             List<Integer> level = new ArrayList<>(size);
-            for (int i = 0; i < size; i++) {
+            for (int index = 0; index < size; index++) {
                 TreeNode node = queue.remove();
                 level.add(node.val);
                 if (node.left != null) queue.add(node.left);
@@ -21,6 +23,7 @@ public class Solution {
             }
             result.add(level);
         }
+        // Bottom level first.
         Collections.reverse(result);
         return result;
     }

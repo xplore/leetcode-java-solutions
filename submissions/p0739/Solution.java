@@ -1,12 +1,16 @@
+// Approach: scan from the right and jump through already computed answers to find the next warmer day (amortised O(1)).
+// Time: O(n), Space: O(n).
 class Solution {
  public int[] dailyTemperatures(int[] temperatures) {
-  int n=temperatures.length,hottest=0;
-  int[] answer=new int[n];
-  for(int i=n-1;i>=0;i--){
-   if(temperatures[i]>=hottest){hottest=temperatures[i];continue;}
-   int next=i+1;
-   while(temperatures[next]<=temperatures[i])next+=answer[next];
-   answer[i]=next-i;
+  int temperaturesLength=temperatures.length,hottest=0;
+  int[] answer=new int[temperaturesLength];
+  for(int index=temperaturesLength-1;index>=0;index--){
+   // Hottest so far: no warmer day after it.
+   if(temperatures[index]>=hottest){hottest=temperatures[index];continue;}
+   int next=index+1;
+   // Skip ahead using the wait times of the days in between.
+   while(temperatures[next]<=temperatures[index])next+=answer[next];
+   answer[index]=next-index;
   }
   return answer;
  }

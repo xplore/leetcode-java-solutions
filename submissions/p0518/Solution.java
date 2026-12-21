@@ -1,3 +1,5 @@
+// Approach: unbounded knapsack counting combinations (coins in the outer loop so each combination is counted once).
+// Time: O(amount * coins), Space: O(amount).
 class Solution {
  public int change(int amount,int[] coins) {
   int[] ways=new int[amount+1];ways[0]=1;

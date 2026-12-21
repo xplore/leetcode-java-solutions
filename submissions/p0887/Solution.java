@@ -1,11 +1,15 @@
+// Approach: DP on moves: memo[e] = how many floors can be checked with e eggs in 'moves' drops.
+// m[e] = m[e] + m[e-1] + 1; find the smallest number of moves reaching the number of floors.
+// Time: O(eggs * answer), Space: O(eggs).
 class Solution {
-    public int superEggDrop(int k, int n) {
-        int[] dp = new int[k + 1];
-        int m = 0;
-        while (dp[k] < n) {
-            m++;
-            for (int i = k; i >= 1; i--) dp[i] = dp[i] + dp[i - 1] + 1;
+    public int superEggDrop(int eggs, int floors) {
+        int[] memo = new int[eggs + 1];
+        int middle = 0;
+        while (memo[eggs] < floors) {
+            middle++;
+            // With one more move: floors below (egg survives) + floors above (egg breaks) + this floor.
+            for (int index = eggs; index >= 1; index--) memo[index] = memo[index] + memo[index - 1] + 1;
         }
-        return m;
+        return middle;
     }
 }

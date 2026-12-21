@@ -1,31 +1,36 @@
+// Approach: the rectangles form a perfect rectangle iff the total area equals the bounding box area and
+// only the four outer corners appear an odd number of times (toggled in a set).
+// Time: O(n), Space: O(n).
 import java.util.*;
 class Solution {
     public boolean isRectangleCover(int[][] rectangles) {
         int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
         long area = 0;
+        // Corners that appear an odd number of times stay in the set.
         Set<Long> corners = new HashSet<>();
-        for (int[] r : rectangles) {
-            minX = Math.min(minX, r[0]);
-            minY = Math.min(minY, r[1]);
-            maxX = Math.max(maxX, r[2]);
-            maxY = Math.max(maxY, r[3]);
-            area += ((long) r[2] - r[0]) * ((long) r[3] - r[1]);
-            toggle(corners, r[0], r[1]);
-            toggle(corners, r[0], r[3]);
-            toggle(corners, r[2], r[1]);
-            toggle(corners, r[2], r[3]);
+        for (int[] rectangle : rectangles) {
+            minX = Math.min(minX, rectangle[0]);
+            minY = Math.min(minY, rectangle[1]);
+            maxX = Math.max(maxX, rectangle[2]);
+            maxY = Math.max(maxY, rectangle[3]);
+            area += ((long) rectangle[2] - rectangle[0]) * ((long) rectangle[3] - rectangle[1]);
+            toggle(corners, rectangle[0], rectangle[1]);
+            toggle(corners, rectangle[0], rectangle[3]);
+            toggle(corners, rectangle[2], rectangle[1]);
+            toggle(corners, rectangle[2], rectangle[3]);
         }
+        // Area must match and exactly the 4 bounding-box corners must remain.
         return area == ((long) maxX - minX) * ((long) maxY - minY)
                 && corners.size() == 4
                 && corners.contains(key(minX, minY)) && corners.contains(key(minX, maxY))
                 && corners.contains(key(maxX, minY)) && corners.contains(key(maxX, maxY));
     }
-    private long key(int x, int y) {
-        return ((long) x << 32) | (y & 0xffffffffL);
+    private long key(int xCoordinate, int yCoordinate) {
+        return ((long) xCoordinate << 32) | (yCoordinate & 0xffffffffL);
     }
-    private void toggle(Set<Long> corners, int x, int y) {
-        long point = key(x, y);
+    private void toggle(Set<Long> corners, int xCoordinate, int yCoordinate) {
+        long point = key(xCoordinate, yCoordinate);
         if (!corners.add(point)) corners.remove(point);
     }
 }

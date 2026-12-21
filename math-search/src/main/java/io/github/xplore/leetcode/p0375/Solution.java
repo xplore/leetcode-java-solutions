@@ -3,17 +3,22 @@ package io.github.xplore.leetcode.p0375;
 import java.util.*;
 import java.math.*;
 
+// Approach: interval DP. memo[low][high] = minimum money needed to guarantee a win for numbers low..high;
+// choose the guess that minimises the worst-case cost (the guess plus the more expensive side).
+// Time: O(n^3), Space: O(n^2).
 public class Solution {
- public int getMoneyAmount(int n) {
-  int[][] dp=new int[n+2][n+2];
-  for(int lo=n-1;lo>=1;lo--){
-   for(int hi=lo+1;hi<=n;hi++){
+ public int getMoneyAmount(int maxNumber) {
+  int[][] memo=new int[maxNumber+2][maxNumber+2];
+  // Build intervals from small to large.
+  for(int low=maxNumber-1;low>=1;low--){
+   for(int high=low+1;high<=maxNumber;high++){
     int best=Integer.MAX_VALUE;
-    for(int guess=lo;guess<hi && guess<best;guess++)
-     best=Math.min(best,guess+Math.max(dp[lo][guess-1],dp[guess+1][hi]));
-    dp[lo][hi]=best;
+    // Pruning: a guess can never cost more than the best found so far.
+    for(int guess=low;guess<high && guess<best;guess++)
+     best=Math.min(best,guess+Math.max(memo[low][guess-1],memo[guess+1][high]));
+    memo[low][high]=best;
    }
   }
-  return dp[1][n];
+  return memo[1][maxNumber];
  }
 }

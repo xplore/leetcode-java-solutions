@@ -1,43 +1,51 @@
+// Approach: DP where memo[k] = smallest possible last value of a strictly increasing prefix using exactly k replacements. arr2 is sorted and de-duplicated.
+// Time: O(n * m * log m), Space: O(n).
 import java.util.*;
 
 class Solution {
     public int makeArrayIncreasing(int[] arr1, int[] arr2) {
+        // Sort and remove duplicates from arr2.
         Arrays.sort(arr2);
-        int m = 0;
-        for (int i = 0; i < arr2.length; i++) {
-            if (i == 0 || arr2[i] != arr2[i - 1]) arr2[m++] = arr2[i];
+        int middle = 0;
+        for (int arr2Index = 0; arr2Index < arr2.length; arr2Index++) {
+            if (arr2Index == 0 || arr2[arr2Index] != arr2[arr2Index - 1]) arr2[middle++] = arr2[arr2Index];
         }
-        int n = arr1.length;
+        int arr1Length = arr1.length;
         final int INF = Integer.MAX_VALUE;
-        int[] dp = new int[n + 1];
-        Arrays.fill(dp, INF);
-        dp[0] = -1;
+        int[] memo = new int[arr1Length + 1];
+        Arrays.fill(memo, INF);
+        // memo[0] = -1: nothing used yet.
+        memo[0] = -1;
         int maxOps = 0;
-        for (int i = 0; i < n; i++) {
-            int x = arr1[i];
-            int top = Math.min(i + 1, m);
-            for (int k = Math.min(top, maxOps + 1); k >= 0; k--) {
+        for (int arr1Index = 0; arr1Index < arr1Length; arr1Index++) {
+            int xCoordinate = arr1[arr1Index];
+            int top = Math.min(arr1Index + 1, middle);
+            for (int thirdIndex = Math.min(top, maxOps + 1); thirdIndex >= 0; thirdIndex--) {
                 int best = INF;
-                if (k <= maxOps && dp[k] != INF && x > dp[k]) best = x;
-                if (k > 0 && dp[k - 1] != INF) {
-                    int j = upper(arr2, m, dp[k - 1]);
-                    if (j < m && arr2[j] < best) best = arr2[j];
+                // Keep arr1's own value if it is bigger than the last one.
+                if (thirdIndex <= maxOps && memo[thirdIndex] != INF && xCoordinate > memo[thirdIndex]) best = xCoordinate;
+                // Or replace it with the smallest arr2 value above the last one.
+                if (thirdIndex > 0 && memo[thirdIndex - 1] != INF) {
+                    int innerIndex = upper(arr2, middle, memo[thirdIndex - 1]);
+                    if (innerIndex < middle && arr2[innerIndex] < best) best = arr2[innerIndex];
                 }
-                dp[k] = best;
+                memo[thirdIndex] = best;
             }
             if (maxOps < top) maxOps = top;
         }
-        for (int k = 0; k <= n; k++) if (dp[k] != INF) return k;
+        // The smallest k with a valid prefix is the answer.
+        for (int arr1Index = 0; arr1Index <= arr1Length; arr1Index++) if (memo[arr1Index] != INF) return arr1Index;
         return -1;
     }
 
-    private int upper(int[] a, int m, int v) {
-        int lo = 0, hi = m;
-        while (lo < hi) {
-            int mid = (lo + hi) >>> 1;
-            if (a[mid] <= v) lo = mid + 1;
-            else hi = mid;
+    // First index in arr2 whose value is greater than the target.
+    private int upper(int[] firstValues, int otherCount, int toNode) {
+        int low = 0, high = otherCount;
+        while (low < high) {
+            int mid = (low + high) >>> 1;
+            if (firstValues[mid] <= toNode) low = mid + 1;
+            else high = mid;
         }
-        return lo;
+        return low;
     }
 }

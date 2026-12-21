@@ -1,32 +1,39 @@
+// Approach: for each point, count points with the same reduced direction (slope) from it using a hash map.
+// Directions are normalised by gcd and sign, then packed into a long key.
+// Time: O(n^2 log), Space: O(n).
 import java.util.*;
 class Solution {
     public int maxPoints(int[][] points) {
         int best = 1;
-        for (int i = 0; i < points.length && points.length - i > best; i++) {
+        // Stop early when the remaining points cannot beat the best.
+        for (int index = 0; index < points.length && points.length - index > best; index++) {
             Map<Long, Integer> slopes = new HashMap<>();
-            for (int j = i + 1; j < points.length; j++) {
-                int dx = points[j][0] - points[i][0];
-                int dy = points[j][1] - points[i][1];
-                int divisor = gcd(Math.abs(dx), Math.abs(dy));
-                dx /= divisor;
-                dy /= divisor;
-                if (dx < 0 || (dx == 0 && dy < 0)) {
-                    dx = -dx;
-                    dy = -dy;
+            for (int pointIndex = index + 1; pointIndex < points.length; pointIndex++) {
+                int xDelta = points[pointIndex][0] - points[index][0];
+                int yDelta = points[pointIndex][1] - points[index][1];
+                // Reduce the direction vector by the gcd.
+                int divisor = gcd(Math.abs(xDelta), Math.abs(yDelta));
+                xDelta /= divisor;
+                yDelta /= divisor;
+                // Normalise the sign so opposite directions are the same line.
+                if (xDelta < 0 || (xDelta == 0 && yDelta < 0)) {
+                    xDelta = -xDelta;
+                    yDelta = -yDelta;
                 }
-                long key = ((long) dx << 32) | (dy & 0xffffffffL);
+                // Pack the two ints into one long key.
+                long key = ((long) xDelta << 32) | (yDelta & 0xffffffffL);
                 int count = slopes.merge(key, 1, Integer::sum);
                 best = Math.max(best, count + 1);
             }
         }
         return best;
     }
-    private int gcd(int a, int b) {
-        while (b != 0) {
-            int remainder = a % b;
-            a = b;
-            b = remainder;
+    private int gcd(int first, int second) {
+        while (second != 0) {
+            int remainder = first % second;
+            first = second;
+            second = remainder;
         }
-        return a;
+        return first;
     }
 }

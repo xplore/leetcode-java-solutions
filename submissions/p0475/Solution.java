@@ -1,13 +1,17 @@
+// Approach: sort heaters; for each house binary search the nearest heater on each side; the answer is the largest of these minimum distances.
+// Time: O((n + m) log m), Space: O(1).
 class Solution {
  public int findRadius(int[] houses,int[] heaters) {
   Arrays.sort(heaters);
   int radius=0;
   for(int house:houses){
-   int lo=0,hi=heaters.length;
-   while(lo<hi){int mid=(lo+hi)>>>1;if(heaters[mid]<house)lo=mid+1;else hi=mid;}
+   int low=0,high=heaters.length;
+   // First heater at or after the house.
+   while(low<high){int mid=(low+high)>>>1;if(heaters[mid]<house)low=mid+1;else high=mid;}
    int distance=Integer.MAX_VALUE;
-   if(lo<heaters.length)distance=heaters[lo]-house;
-   if(lo>0)distance=Math.min(distance,house-heaters[lo-1]);
+   if(low<heaters.length)distance=heaters[low]-house;
+   // Compare with the closest heater on the left.
+   if(low>0)distance=Math.min(distance,house-heaters[low-1]);
    radius=Math.max(radius,distance);
   }
   return radius;

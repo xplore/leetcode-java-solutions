@@ -1,20 +1,25 @@
+// Approach: the answer is length minus the longest palindromic subsequence; here computed directly as the minimum insertions DP over substrings, with a single rolling row.
+// Time: O(n^2), Space: O(n).
 class Solution {
-    public int minInsertions(String s) {
-        int n = s.length();
-        char[] c = s.toCharArray();
-        int[] dp = new int[n];
-        for (int i = n - 2; i >= 0; i--) {
+    public int minInsertions(String text) {
+        int textLength = text.length();
+        char[] chars = text.toCharArray();
+        int[] memo = new int[textLength];
+        for (int index = textLength - 2; index >= 0; index--) {
+            // prevDiag holds the value for the inner substring (i+1, j-1).
             int prevDiag = 0;
-            for (int j = i + 1; j < n; j++) {
-                int tmp = dp[j];
-                if (c[i] == c[j]) {
-                    dp[j] = prevDiag;
+            for (int textIndex = index + 1; textIndex < textLength; textIndex++) {
+                int tmp = memo[textIndex];
+                // Equal ends need no insertion.
+                if (chars[index] == chars[textIndex]) {
+                    memo[textIndex] = prevDiag;
                 } else {
-                    dp[j] = Math.min(dp[j], dp[j - 1]) + 1;
+                    // Otherwise insert a matching character on one side.
+                    memo[textIndex] = Math.min(memo[textIndex], memo[textIndex - 1]) + 1;
                 }
                 prevDiag = tmp;
             }
         }
-        return n > 1 ? dp[n - 1] : 0;
+        return textLength > 1 ? memo[textLength - 1] : 0;
     }
 }

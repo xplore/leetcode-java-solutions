@@ -1,56 +1,62 @@
+// Approach: BFS over bitmask states of the whole grid. Each flip toggles a cell and its neighbours (precomputed as a mask); search from the start state to 0.
+// Time: O(2^(m*n) * m*n), Space: O(2^(m*n)).
 class Solution {
     public int minFlips(int[][] mat) {
-        int m = mat.length;
-        int n = mat[0].length;
-        int cells = m * n;
+        int rowCount = mat.length;
+        int columnCount = mat[0].length;
+        int cells = rowCount * columnCount;
+        // flip[c] = mask of the cell and its in-grid neighbours.
         int[] flip = new int[cells];
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                int mask = 1 << (i * n + j);
-                if (i > 0) {
-                    mask |= 1 << ((i - 1) * n + j);
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            for (int columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+                int mask = 1 << (rowIndex * columnCount + columnIndex);
+                if (rowIndex > 0) {
+                    mask |= 1 << ((rowIndex - 1) * columnCount + columnIndex);
                 }
-                if (i + 1 < m) {
-                    mask |= 1 << ((i + 1) * n + j);
+                if (rowIndex + 1 < rowCount) {
+                    mask |= 1 << ((rowIndex + 1) * columnCount + columnIndex);
                 }
-                if (j > 0) {
-                    mask |= 1 << (i * n + j - 1);
+                if (columnIndex > 0) {
+                    mask |= 1 << (rowIndex * columnCount + columnIndex - 1);
                 }
-                if (j + 1 < n) {
-                    mask |= 1 << (i * n + j + 1);
+                if (columnIndex + 1 < columnCount) {
+                    mask |= 1 << (rowIndex * columnCount + columnIndex + 1);
                 }
-                flip[i * n + j] = mask;
+                flip[rowIndex * columnCount + columnIndex] = mask;
             }
         }
+        // Encode the matrix as a bitmask.
         int start = 0;
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (mat[i][j] == 1) {
-                    start |= 1 << (i * n + j);
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            for (int columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+                if (mat[rowIndex][columnIndex] == 1) {
+                    start |= 1 << (rowIndex * columnCount + columnIndex);
                 }
             }
         }
         if (start == 0) {
             return 0;
         }
+        // BFS over all possible matrices; dist = fewest flips.
         int total = 1 << cells;
         int[] dist = new int[total];
         java.util.Arrays.fill(dist, -1);
-        int[] q = new int[total];
-        int h = 0;
-        int t = 0;
-        q[t++] = start;
+        int[] values = new int[total];
+        int height = 0;
+        int target = 0;
+        values[target++] = start;
         dist[start] = 0;
-        while (h < t) {
-            int cur = q[h++];
-            for (int c = 0; c < cells; c++) {
-                int nx = cur ^ flip[c];
-                if (dist[nx] < 0) {
-                    dist[nx] = dist[cur] + 1;
-                    if (nx == 0) {
-                        return dist[nx];
+        while (height < target) {
+            int cur = values[height++];
+            for (int columnIndex = 0; columnIndex < cells; columnIndex++) {
+                // Apply each possible flip.
+                int nextState = cur ^ flip[columnIndex];
+                if (dist[nextState] < 0) {
+                    dist[nextState] = dist[cur] + 1;
+                    if (nextState == 0) {
+                        return dist[nextState];
                     }
-                    q[t++] = nx;
+                    values[target++] = nextState;
                 }
             }
         }

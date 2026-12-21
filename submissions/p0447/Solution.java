@@ -1,14 +1,17 @@
+// Approach: for every point, count how many other points are at each distance; each pair of equal distances makes two boomerangs.
+// Time: O(n^2), Space: O(n).
 class Solution {
  public int numberOfBoomerangs(int[][] points) {
   int total=0;
   Map<Long,Integer> counts=new HashMap<>();
-  for(int i=0;i<points.length;i++){
+  for(int pointIndex=0;pointIndex<points.length;pointIndex++){
    counts.clear();
-   for(int j=0;j<points.length;j++){
-    if(i==j)continue;
-    long dx=(long)points[i][0]-points[j][0],dy=(long)points[i][1]-points[j][1];
-    long distance=dx*dx+dy*dy;
+   for(int innerIndex=0;innerIndex<points.length;innerIndex++){
+    if(pointIndex==innerIndex)continue;
+    long xDelta=(long)points[pointIndex][0]-points[innerIndex][0],yDelta=(long)points[pointIndex][1]-points[innerIndex][1];
+    long distance=xDelta*xDelta+yDelta*yDelta;
     int count=counts.getOrDefault(distance,0);
+    // Each earlier point at the same distance forms 2 ordered boomerangs.
     total+=2*count;counts.put(distance,count+1);
    }
   }

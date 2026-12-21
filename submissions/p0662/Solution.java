@@ -1,3 +1,5 @@
+// Approach: BFS level by level, giving each node a position index (2p, 2p+1) relative to the leftmost node of its level; width = last - first + 1.
+// Time: O(n), Space: O(n).
 class Solution {
  private static class Entry {
   TreeNode node;long position;
@@ -7,8 +9,9 @@ class Solution {
   Deque<Entry> queue=new ArrayDeque<>();queue.offer(new Entry(root,0));
   long best=1;
   while(!queue.isEmpty()){
+   // Normalise positions by the first node of the level to avoid overflow.
    int size=queue.size();long base=queue.peek().position,last=0;
-   for(int i=0;i<size;i++){
+   for(int index=0;index<size;index++){
     Entry entry=queue.poll();last=entry.position-base;
     if(entry.node.left!=null)queue.offer(new Entry(entry.node.left,2*last));
     if(entry.node.right!=null)queue.offer(new Entry(entry.node.right,2*last+1));

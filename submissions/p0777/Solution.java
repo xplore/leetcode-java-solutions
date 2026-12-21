@@ -1,13 +1,17 @@
+// Approach: two pointers skipping 'X'. Remaining letters must match in order; 'L' can only move left and 'R' only right.
+// Time: O(n), Space: O(1).
 class Solution {
     public boolean canTransform(String start, String result) {
-        int n=start.length(),i=0,j=0;
+        int startLength=start.length(),index=0,innerIndex=0;
         while(true) {
-            while(i<n && start.charAt(i)=='X') i++;
-            while(j<n && result.charAt(j)=='X') j++;
-            if(i==n || j==n) return i==n && j==n;
-            char c=start.charAt(i);
-            if(c!=result.charAt(j) || (c=='L' && i<j) || (c=='R' && i>j)) return false;
-            i++; j++;
+            // Skip blanks in both strings.
+            while(index<startLength && start.charAt(index)=='X') index++;
+            while(innerIndex<startLength && result.charAt(innerIndex)=='X') innerIndex++;
+            if(index==startLength || innerIndex==startLength) return index==startLength && innerIndex==startLength;
+            char character=start.charAt(index);
+            // Letters must match; L cannot move right and R cannot move left.
+            if(character!=result.charAt(innerIndex) || (character=='L' && index<innerIndex) || (character=='R' && index>innerIndex)) return false;
+            index++; innerIndex++;
         }
     }
 }

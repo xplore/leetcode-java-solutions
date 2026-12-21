@@ -1,21 +1,25 @@
+// Approach: exactly(k) = atMost(k) - atMost(k - 1); atMost uses a sliding window with a frequency array.
+// Time: O(n), Space: O(n).
 class Solution {
-    public int subarraysWithKDistinct(int[] nums, int k) {
-        return atMost(nums, k) - atMost(nums, k - 1);
+    public int subarraysWithKDistinct(int[] nums, int distinctLimit) {
+        return atMost(nums, distinctLimit) - atMost(nums, distinctLimit - 1);
     }
 
-    private int atMost(int[] nums, int k) {
-        int n = nums.length;
-        int[] freq = new int[n + 1];
+    private int atMost(int[] nums, int distinctLimit) {
+        int numsLength = nums.length;
+        int[] freq = new int[numsLength + 1];
         int left = 0, distinct = 0, res = 0;
-        for (int right = 0; right < n; right++) {
+        for (int right = 0; right < numsLength; right++) {
             if (freq[nums[right]]++ == 0) {
                 distinct++;
             }
-            while (distinct > k) {
+            // Too many distinct values: shrink from the left.
+            while (distinct > distinctLimit) {
                 if (--freq[nums[left++]] == 0) {
                     distinct--;
                 }
             }
+            // All subarrays ending at 'right' that start at or after 'left'.
             res += right - left + 1;
         }
         return res;

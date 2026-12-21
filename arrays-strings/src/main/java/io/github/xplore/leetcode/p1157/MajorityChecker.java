@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p1157;
 import java.util.*;
 import java.math.*;
 
+// Approach: segment tree of Boyer-Moore majority candidates gives a candidate for any range; then positions per value (sorted) with binary search count its occurrences.
+// Time: O(log n) per query, Space: O(n).
 import java.util.*;
 
 public class MajorityChecker {
@@ -13,76 +15,81 @@ public class MajorityChecker {
     private final int[] pos;
     private final int max;
 
+    // Build: pad to a power of two, bucket positions by value.
     public MajorityChecker(int[] arr) {
-        int n = arr.length;
-        int sz = 1;
-        while (sz < n) sz <<= 1;
-        size = sz;
-        cand = new int[2 * sz];
-        cnt = new int[2 * sz];
-        int m = 0;
-        for (int v : arr) if (v > m) m = v;
-        max = m;
-        startIdx = new int[m + 2];
-        for (int v : arr) startIdx[v + 1]++;
-        for (int i = 0; i <= m; i++) startIdx[i + 1] += startIdx[i];
-        pos = new int[n];
-        int[] fill = new int[m + 1];
-        for (int i = 0; i < n; i++) {
-            int v = arr[i];
-            pos[startIdx[v] + fill[v]++] = i;
-            cand[sz + i] = v;
-            cnt[sz + i] = 1;
+        int arrLength = arr.length;
+        int otherSize = 1;
+        while (otherSize < arrLength) otherSize <<= 1;
+        size = otherSize;
+        cand = new int[2 * otherSize];
+        cnt = new int[2 * otherSize];
+        int middle = 0;
+        for (int toNode : arr) if (toNode > middle) middle = toNode;
+        max = middle;
+        startIdx = new int[middle + 2];
+        for (int toNode : arr) startIdx[toNode + 1]++;
+        for (int index = 0; index <= middle; index++) startIdx[index + 1] += startIdx[index];
+        pos = new int[arrLength];
+        int[] fill = new int[middle + 1];
+        for (int arrIndex = 0; arrIndex < arrLength; arrIndex++) {
+            int toNode = arr[arrIndex];
+            pos[startIdx[toNode] + fill[toNode]++] = arrIndex;
+            cand[otherSize + arrIndex] = toNode;
+            cnt[otherSize + arrIndex] = 1;
         }
-        for (int i = sz - 1; i >= 1; i--) {
-            int l = 2 * i, r = l + 1;
-            if (cand[l] == cand[r]) {
-                cand[i] = cand[l];
-                cnt[i] = cnt[l] + cnt[r];
-            } else if (cnt[l] >= cnt[r]) {
-                cand[i] = cand[l];
-                cnt[i] = cnt[l] - cnt[r];
+        // Merge children like Boyer-Moore voting: same candidate adds, different cancels.
+        for (int index = otherSize - 1; index >= 1; index--) {
+            int left = 2 * index, right = left + 1;
+            if (cand[left] == cand[right]) {
+                cand[index] = cand[left];
+                cnt[index] = cnt[left] + cnt[right];
+            } else if (cnt[left] >= cnt[right]) {
+                cand[index] = cand[left];
+                cnt[index] = cnt[left] - cnt[right];
             } else {
-                cand[i] = cand[r];
-                cnt[i] = cnt[r] - cnt[l];
+                cand[index] = cand[right];
+                cnt[index] = cnt[right] - cnt[left];
             }
         }
     }
 
+    // Combine the segment tree nodes covering the range into one candidate.
     public int query(int left, int right, int threshold) {
-        int c = 0, k = 0;
-        int lo = left + size, hi = right + size + 1;
-        while (lo < hi) {
-            if ((lo & 1) == 1) {
-                int nc = cand[lo], nk = cnt[lo];
-                lo++;
-                if (nc == c) k += nk;
-                else if (k >= nk) k -= nk;
-                else { c = nc; k = nk - k; }
+        int count = 0, otherCount = 0;
+        int low = left + size, high = right + size + 1;
+        while (low < high) {
+            if ((low & 1) == 1) {
+                int nextCandidate = cand[low], nextCount = cnt[low];
+                low++;
+                if (nextCandidate == count) otherCount += nextCount;
+                else if (otherCount >= nextCount) otherCount -= nextCount;
+                else { count = nextCandidate; otherCount = nextCount - otherCount; }
             }
-            if ((hi & 1) == 1) {
-                hi--;
-                int nc = cand[hi], nk = cnt[hi];
-                if (nc == c) k += nk;
-                else if (k >= nk) k -= nk;
-                else { c = nc; k = nk - k; }
+            if ((high & 1) == 1) {
+                high--;
+                int nextCandidate = cand[high], nextCount = cnt[high];
+                if (nextCandidate == count) otherCount += nextCount;
+                else if (otherCount >= nextCount) otherCount -= nextCount;
+                else { count = nextCandidate; otherCount = nextCount - otherCount; }
             }
-            lo >>= 1;
-            hi >>= 1;
+            low >>= 1;
+            high >>= 1;
         }
-        if (k == 0 || c > max) return -1;
-        int s = startIdx[c], e = startIdx[c + 1];
-        int a = lowerBound(s, e, left);
-        int b = lowerBound(s, e, right + 1);
-        return b - a >= threshold ? c : -1;
+        // Verify the candidate by counting its occurrences in the range.
+        if (otherCount == 0 || count > max) return -1;
+        int sum = startIdx[count], element = startIdx[count + 1];
+        int first = lowerBound(sum, element, left);
+        int second = lowerBound(sum, element, right + 1);
+        return second - first >= threshold ? count : -1;
     }
 
-    private int lowerBound(int s, int e, int x) {
-        while (s < e) {
-            int mid = (s + e) >>> 1;
-            if (pos[mid] < x) s = mid + 1;
-            else e = mid;
+    // Lower bound: first index in [sum, element) whose position is >= the target.
+    private int lowerBound(int sum, int element, int xCoordinate) {
+        while (sum < element) {
+            int mid = (sum + element) >>> 1;
+            if (pos[mid] < xCoordinate) sum = mid + 1;
+            else element = mid;
         }
-        return s;
+        return sum;
     }
 }

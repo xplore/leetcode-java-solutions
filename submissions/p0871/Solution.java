@@ -1,14 +1,19 @@
+// Approach: greedy with a max-heap. Drive as far as possible; when the fuel runs out, retroactively refuel at the passed station with the most fuel.
+// Time: O(n log n), Space: O(n).
 import java.util.*;
 
 class Solution {
     public int minRefuelStops(int target, int startFuel, int[][] stations) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+        PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());
         long reach = startFuel;
-        int stops = 0, i = 0, n = stations.length;
+        int stops = 0, index = 0, stationCount = stations.length;
         while (reach < target) {
-            while (i < n && stations[i][0] <= reach) pq.add(stations[i++][1]);
-            if (pq.isEmpty()) return -1;
-            reach += pq.poll();
+            // Add all stations reachable with the current range.
+            while (index < stationCount && stations[index][0] <= reach) heap.add(stations[index++][1]);
+            // No station to refuel at: stuck.
+            if (heap.isEmpty()) return -1;
+            // Use the largest fuel amount among the passed stations.
+            reach += heap.poll();
             stops++;
         }
         return stops;

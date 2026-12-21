@@ -3,35 +3,41 @@ package io.github.xplore.leetcode.p2911;
 import java.util.*;
 import java.math.*;
 
+// Approach: precompute cost[start][end], the edits to make a substring semi-palindromic (try every proper divisor stride d and compare characters at the same offset mod d from both ends). Then DP over the number of parts.
+// Time: O(n^3 log n) worst case, Space: O(n^2).
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Solution {
-    public int minimumChanges(String s, int k) {
-        int n = s.length();
-        char[] chars = s.toCharArray();
+    public int minimumChanges(String text, int limit) {
+        int textLength = text.length();
+        char[] chars = text.toCharArray();
 
-        List<List<Integer>> divisors = new ArrayList<>(n + 1);
-        for (int length = 0; length <= n; length++) {
+        // divisors[len] = proper divisors d of len (candidate strides).
+        List<List<Integer>> divisors = new ArrayList<>(textLength + 1);
+        for (int length = 0; length <= textLength; length++) {
             divisors.add(new ArrayList<>());
         }
 
-        for (int stride = 1; stride <= n / 2; stride++) {
-            for (int length = 2 * stride; length <= n; length += stride) {
+        for (int stride = 1; stride <= textLength / 2; stride++) {
+            for (int length = 2 * stride; length <= textLength; length += stride) {
                 divisors.get(length).add(stride);
             }
         }
 
         // cost[start][end] is the edit cost for s[start, end).
-        int[][] cost = new int[n][n + 1];
-        for (int length = 2; length <= n; length++) {
-            for (int start = 0; start + length <= n; start++) {
+        int[][] cost = new int[textLength][textLength + 1];
+        // Cost for every substring of length >= 2.
+        for (int length = 2; length <= textLength; length++) {
+            for (int start = 0; start + length <= textLength; start++) {
                 int end = start + length;
                 int best = length;
 
+                // Try each stride; the best (fewest changes) wins.
                 for (int stride : divisors.get(length)) {
                     int changes = 0;
+                    // Each residue class mod stride must itself be a palindrome.
                     for (int offset = 0; offset < stride; offset++) {
                         int left = start + offset;
                         int right = end - stride + offset;
@@ -52,24 +58,26 @@ public class Solution {
         }
 
         // dp[parts][end] covers the first end characters with exactly parts substrings.
-        int[][] dp = new int[k + 1][n + 1];
-        int unreachable = n + 1;
-        for (int[] row : dp) {
+        // memo[parts][end]: min cost to split the first 'end' characters into 'parts' semi-palindromes.
+        int[][] memo = new int[limit + 1][textLength + 1];
+        int unreachable = textLength + 1;
+        for (int[] row : memo) {
             Arrays.fill(row, unreachable);
         }
-        dp[0][0] = 0;
+        memo[0][0] = 0;
 
-        for (int parts = 1; parts <= k; parts++) {
-            for (int end = 2 * parts; end <= n; end++) {
+        for (int parts = 1; parts <= limit; parts++) {
+            for (int end = 2 * parts; end <= textLength; end++) {
+                // Last part is text[start..end), at least 2 characters long.
                 for (int start = 2 * (parts - 1); start <= end - 2; start++) {
-                    dp[parts][end] = Math.min(
-                        dp[parts][end],
-                        dp[parts - 1][start] + cost[start][end]
+                    memo[parts][end] = Math.min(
+                        memo[parts][end],
+                        memo[parts - 1][start] + cost[start][end]
                     );
                 }
             }
         }
 
-        return dp[k][n];
+        return memo[limit][textLength];
     }
 }

@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p0240;
 import java.util.*;
 import java.math.*;
 
+// Approach: start at the top-right corner; move left if the value is too big, down if too small.
+// Time: O(m + n), Space: O(1).
 public class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int row = 0, column = matrix[0].length - 1;

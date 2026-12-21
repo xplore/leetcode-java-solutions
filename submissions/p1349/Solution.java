@@ -1,32 +1,39 @@
+// Approach: row-by-row DP over bitmasks of seated students. A row mask is valid if it uses only good seats and no two adjacent; it is compatible with the previous row if nobody is diagonally adjacent.
+// Time: O(rows * 4^cols), Space: O(2^cols).
 import java.util.*;
 
 class Solution {
     public int maxStudents(char[][] seats) {
-        int m = seats.length, n = seats[0].length;
-        int S = 1 << n;
-        int[] pc = new int[S];
-        for (int s = 1; s < S; s++) pc[s] = pc[s >> 1] + (s & 1);
-        int[] dp = new int[S], nd = new int[S];
-        Arrays.fill(dp, -1);
-        dp[0] = 0;
-        for (int i = 0; i < m; i++) {
-            int ok = 0;
-            for (int j = 0; j < n; j++) if (seats[i][j] == '.') ok |= 1 << j;
-            Arrays.fill(nd, -1);
-            for (int s = 0; s < S; s++) {
-                if ((s & ~ok) != 0 || (s & (s >> 1)) != 0) continue;
+        int seatCount = seats.length, columnCount = seats[0].length;
+        int sum = 1 << columnCount;
+        // popCount[mask] = number of students in the mask.
+        int[] popCount = new int[sum];
+        for (int otherSum = 1; otherSum < sum; otherSum++) popCount[otherSum] = popCount[otherSum >> 1] + (otherSum & 1);
+        int[] memo = new int[sum], nextMemo = new int[sum];
+        Arrays.fill(memo, -1);
+        memo[0] = 0;
+        for (int seatIndex = 0; seatIndex < seatCount; seatIndex++) {
+            // Good seats of this row as a bitmask.
+            int isValid = 0;
+            for (int columnIndex = 0; columnIndex < columnCount; columnIndex++) if (seats[seatIndex][columnIndex] == '.') isValid |= 1 << columnIndex;
+            Arrays.fill(nextMemo, -1);
+            for (int otherSum = 0; otherSum < sum; otherSum++) {
+                // Skip masks using broken seats or adjacent students.
+                if ((otherSum & ~isValid) != 0 || (otherSum & (otherSum >> 1)) != 0) continue;
                 int best = -1;
-                for (int p = 0; p < S; p++) {
-                    if (dp[p] < 0 || dp[p] <= best) continue;
-                    if ((s & (p >> 1)) != 0 || (s & (p << 1)) != 0) continue;
-                    best = dp[p];
+                for (int position = 0; position < sum; position++) {
+                    if (memo[position] < 0 || memo[position] <= best) continue;
+                    // Check no one in the previous row sits at a diagonal.
+                    if ((otherSum & (position >> 1)) != 0 || (otherSum & (position << 1)) != 0) continue;
+                    best = memo[position];
                 }
-                if (best >= 0) nd[s] = best + pc[s];
+                // Add this row's students to the best previous result.
+                if (best >= 0) nextMemo[otherSum] = best + popCount[otherSum];
             }
-            int[] t = dp; dp = nd; nd = t;
+            int[] values = memo; memo = nextMemo; nextMemo = values;
         }
-        int r = 0;
-        for (int v : dp) if (v > r) r = v;
-        return r;
+        int right = 0;
+        for (int toNode : memo) if (toNode > right) right = toNode;
+        return right;
     }
 }

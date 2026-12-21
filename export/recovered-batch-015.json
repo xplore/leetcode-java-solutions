@@ -3,7 +3,7 @@
     "title": "378. Kth Smallest Element in a Sorted Matrix",
     "url": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/submissions/2208953470/",
     "row": "Yesterday\n378. Kth Smallest Element in a Sorted Matrix\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int kthSmallest(int[][] matrix,int k) {\n  int n=matrix.length,lo=matrix[0][0],hi=matrix[n-1][n-1];\n  while(lo<hi){\n   int mid=(int)(lo+((long)hi-lo)/2),count=0,row=n-1,col=0;\n   while(row>=0 && col<n){\n    if(matrix[row][col]<=mid){count+=row+1;col++;}\n    else row--;\n   }\n   if(count<k)lo=mid+1;else hi=mid;\n  }\n  return lo;\n }\n}",
+    "code": "// Approach: binary search on the answer value; count entries <= mid by walking the matrix from the bottom-left corner.\n// Time: O(n log(max - min)), Space: O(1).\nclass Solution {\n public int kthSmallest(int[][] matrix,int rank) {\n  int rowCount=matrix.length,low=matrix[0][0],high=matrix[rowCount-1][rowCount-1];\n  while(low<high){\n   // Count elements <= mid with a staircase walk.\n   int mid=(int)(low+((long)high-low)/2),count=0,row=rowCount-1,col=0;\n   while(row>=0 && col<rowCount){\n    if(matrix[row][col]<=mid){count+=row+1;col++;}\n    else row--;\n   }\n   // Not enough elements below mid: the answer is larger.\n   if(count<rank)low=mid+1;else high=mid;\n  }\n  return low;\n }\n}",
     "verdict": "87 / 87 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:47"
   },
@@ -11,7 +11,7 @@
     "title": "377. Combination Sum IV",
     "url": "https://leetcode.com/problems/combination-sum-iv/submissions/2208953373/",
     "row": "Yesterday\n377. Combination Sum IV\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int combinationSum4(int[] nums,int target) {\n  Arrays.sort(nums);\n  int[] dp=new int[target+1];dp[0]=1;\n  for(int sum=1;sum<=target;sum++){\n   long ways=0;\n   for(int x:nums){\n    if(x>sum)break;\n    ways+=dp[sum-x];\n    if(ways>=Integer.MAX_VALUE){ways=Integer.MAX_VALUE;break;}\n   }\n   dp[sum]=(int)ways;\n  }\n  return dp[target];\n }\n}",
+    "code": "// Approach: DP over targets; memo[s] = number of ordered sequences summing to s. Results are capped at Integer.MAX_VALUE.\n// Time: O(target * n), Space: O(target).\nclass Solution {\n public int combinationSum4(int[] nums,int target) {\n  Arrays.sort(nums);\n  int[] memo=new int[target+1];memo[0]=1;\n  for(int sum=1;sum<=target;sum++){\n   long ways=0;\n   for(int num:nums){\n    // nums is sorted, so larger numbers can be skipped early.\n    if(num>sum)break;\n    ways+=memo[sum-num];\n    // Cap the value to avoid overflow.\n    if(ways>=Integer.MAX_VALUE){ways=Integer.MAX_VALUE;break;}\n   }\n   memo[sum]=(int)ways;\n  }\n  return memo[target];\n }\n}",
     "verdict": "18 / 18 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:46"
   },
@@ -19,7 +19,7 @@
     "title": "710. Random Pick with Blacklist",
     "url": "https://leetcode.com/problems/random-pick-with-blacklist/submissions/2208953347/",
     "row": "Yesterday\n710. Random Pick with Blacklist\nHard\nAccepted\n1",
-    "code": "import java.util.*;class Solution{int m;int[] k,v;Random r=new Random();public Solution(int n,int[] b){m=n-b.length;Arrays.sort(b);int c=0;while(c<b.length&&b[c]<m)c++;k=new int[c];v=new int[c];int q=c,x=m;for(int i=0;i<c;i++){k[i]=b[i];while(q<b.length&&b[q]==x){q++;x++;}v[i]=x++;}}public int pick(){int x=r.nextInt(m);int i=Arrays.binarySearch(k,x);return i>=0?v[i]:x;}}",
+    "code": "// Approach: remap blacklisted numbers below the cut-off m = n - |blacklist| to the whitelisted numbers in [m, n).\n// Picking a random number in [0, m): if it is blacklisted, return its mapped replacement.\n// Note: written in a compact style (m = cut-off, k = sorted blacklisted keys below m, v = their replacements).\n// Time: O(log b) per pick, Space: O(b).\nimport java.util.*;class Solution{int m;int[] k,v;Random r=new Random();public Solution(int count,int[] secondValues){m=count-secondValues.length;Arrays.sort(secondValues);int otherCount=0;while(otherCount<secondValues.length&&secondValues[otherCount]<m)otherCount++;k=new int[otherCount];v=new int[otherCount];int query=otherCount,candidate=m;for(int otherIndex=0;otherIndex<otherCount;otherIndex++){k[otherIndex]=secondValues[otherIndex];while(query<secondValues.length&&secondValues[query]==candidate){query++;candidate++;}v[otherIndex]=candidate++;}}public int pick(){int candidate=r.nextInt(m);int index=Arrays.binarySearch(k,candidate);return index>=0?v[index]:candidate;}}",
     "verdict": "68 / 68 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:46"
   },
@@ -27,7 +27,7 @@
     "title": "376. Wiggle Subsequence",
     "url": "https://leetcode.com/problems/wiggle-subsequence/submissions/2208953262/",
     "row": "Yesterday\n376. Wiggle Subsequence\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int wiggleMaxLength(int[] nums) {\n  int up=1,down=1;\n  for(int i=1;i<nums.length;i++){\n   if(nums[i]>nums[i-1])up=down+1;\n   else if(nums[i]<nums[i-1])down=up+1;\n  }\n  return Math.max(up,down);\n }\n}",
+    "code": "// Approach: greedy DP with two values - the longest wiggle ending with an up step and ending with a down step.\n// Time: O(n), Space: O(1).\nclass Solution {\n public int wiggleMaxLength(int[] nums) {\n  int upLength=1,down=1;\n  for(int numIndex=1;numIndex<nums.length;numIndex++){\n   if(nums[numIndex]>nums[numIndex-1])upLength=down+1;\n   else if(nums[numIndex]<nums[numIndex-1])down=upLength+1;\n  }\n  return Math.max(upLength,down);\n }\n}",
     "verdict": "32 / 32 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:46"
   },
@@ -35,7 +35,7 @@
     "title": "375. Guess Number Higher or Lower II",
     "url": "https://leetcode.com/problems/guess-number-higher-or-lower-ii/submissions/2208953180/",
     "row": "Yesterday\n375. Guess Number Higher or Lower II\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int getMoneyAmount(int n) {\n  int[][] dp=new int[n+2][n+2];\n  for(int lo=n-1;lo>=1;lo--){\n   for(int hi=lo+1;hi<=n;hi++){\n    int best=Integer.MAX_VALUE;\n    for(int guess=lo;guess<hi && guess<best;guess++)\n     best=Math.min(best,guess+Math.max(dp[lo][guess-1],dp[guess+1][hi]));\n    dp[lo][hi]=best;\n   }\n  }\n  return dp[1][n];\n }\n}",
+    "code": "// Approach: interval DP. memo[low][high] = minimum money needed to guarantee a win for numbers low..high;\n// choose the guess that minimises the worst-case cost (the guess plus the more expensive side).\n// Time: O(n^3), Space: O(n^2).\nclass Solution {\n public int getMoneyAmount(int maxNumber) {\n  int[][] memo=new int[maxNumber+2][maxNumber+2];\n  // Build intervals from small to large.\n  for(int low=maxNumber-1;low>=1;low--){\n   for(int high=low+1;high<=maxNumber;high++){\n    int best=Integer.MAX_VALUE;\n    // Pruning: a guess can never cost more than the best found so far.\n    for(int guess=low;guess<high && guess<best;guess++)\n     best=Math.min(best,guess+Math.max(memo[low][guess-1],memo[guess+1][high]));\n    memo[low][high]=best;\n   }\n  }\n  return memo[1][maxNumber];\n }\n}",
     "verdict": "47 / 47 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:45"
   },
@@ -43,7 +43,7 @@
     "title": "373. Find K Pairs with Smallest Sums",
     "url": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/submissions/2208953009/",
     "row": "Yesterday\n373. Find K Pairs with Smallest Sums\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public List<List<Integer>> kSmallestPairs(int[] nums1,int[] nums2,int k) {\n  boolean flipped=nums1.length>nums2.length;\n  int[] a=flipped?nums2:nums1,b=flipped?nums1:nums2;\n  PriorityQueue<int[]> heap=new PriorityQueue<>((x,y)->Long.compare((long)a[x[0]]+b[x[1]],(long)a[y[0]]+b[y[1]]));\n  for(int i=0;i<Math.min(k,a.length);i++)heap.offer(new int[]{i,0});\n  List<List<Integer>> result=new ArrayList<>(k);\n  while(result.size()<k && !heap.isEmpty()){\n   int[] pair=heap.poll();int x=a[pair[0]],y=b[pair[1]];\n   result.add(flipped?Arrays.asList(y,x):Arrays.asList(x,y));\n   if(++pair[1]<b.length)heap.offer(pair);\n  }\n  return result;\n }\n}",
+    "code": "// Approach: min-heap over pairs of indices (i, j) ordered by sum; start with (i, 0) for each i, pop the smallest and push (i, j+1).\n// The shorter array is used for the heap seeds, and results are flipped back if arrays were swapped.\n// Time: O(k log k), Space: O(k).\nclass Solution {\n public List<List<Integer>> kSmallestPairs(int[] nums1,int[] nums2,int pairCount) {\n  // Use the shorter array as the first one.\n  boolean flipped=nums1.length>nums2.length;\n  int[] firstValues=flipped?nums2:nums1,secondValues=flipped?nums1:nums2;\n  PriorityQueue<int[]> heap=new PriorityQueue<>((item,otherItem)->Long.compare((long)firstValues[item[0]]+secondValues[item[1]],(long)firstValues[otherItem[0]]+secondValues[otherItem[1]]));\n  // Seed with the first pair of each row.\n  for(int index=0;index<Math.min(pairCount,firstValues.length);index++)heap.offer(new int[]{index,0});\n  List<List<Integer>> result=new ArrayList<>(pairCount);\n  while(result.size()<pairCount && !heap.isEmpty()){\n   int[] pair=heap.poll();int firstNumber=firstValues[pair[0]],secondNumber=secondValues[pair[1]];\n   result.add(flipped?Arrays.asList(secondNumber,firstNumber):Arrays.asList(firstNumber,secondNumber));\n   // Advance the second index and keep going.\n   if(++pair[1]<secondValues.length)heap.offer(pair);\n  }\n  return result;\n }\n}",
     "verdict": "32 / 32 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:44"
   },
@@ -51,7 +51,7 @@
     "title": "372. Super Pow",
     "url": "https://leetcode.com/problems/super-pow/submissions/2208952899/",
     "row": "Yesterday\n372. Super Pow\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int superPow(int a,int[] b) {\n  a%=1337;int result=1;\n  for(int digit:b)result=pow(result,10)*pow(a,digit)%1337;\n  return result;\n }\n private int pow(int base,int exponent){\n  int result=1;\n  while(exponent>0){\n   if((exponent&1)!=0)result=result*base%1337;\n   base=base*base%1337;exponent>>=1;\n  }\n  return result;\n }\n}",
+    "code": "// Approach: modular exponentiation. For each digit d of the exponent: result = result^10 * base^d (mod 1337).\n// Time: O(n log), Space: O(1).\nclass Solution {\n public int superPow(int base,int[] exponentDigits) {\n  base%=1337;int result=1;\n  for(int digit:exponentDigits)result=pow(result,10)*pow(base,digit)%1337;\n  return result;\n }\n // Fast power modulo 1337 (square-and-multiply).\n private int pow(int base,int exponent){\n  int result=1;\n  while(exponent>0){\n   if((exponent&1)!=0)result=result*base%1337;\n   base=base*base%1337;exponent>>=1;\n  }\n  return result;\n }\n}",
     "verdict": "58 / 58 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:44"
   },
@@ -59,7 +59,7 @@
     "title": "371. Sum of Two Integers",
     "url": "https://leetcode.com/problems/sum-of-two-integers/submissions/2208952811/",
     "row": "Yesterday\n371. Sum of Two Integers\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int getSum(int a,int b) {\n  while(b!=0){int carry=(a&b)<<1;a^=b;b=carry;}\n  return a;\n }\n}",
+    "code": "// Approach: add without '+': XOR gives the sum without carries, AND shifted left gives the carries; repeat until no carry.\n// Time: O(1) (at most 32 rounds), Space: O(1).\nclass Solution {\n public int getSum(int first,int second) {\n  while(second!=0){int carry=(first&second)<<1;first^=second;second=carry;}\n  return first;\n }\n}",
     "verdict": "31 / 31 testcases passed",
     "submitted": "submitted at Dec 03, 2026 23:43"
   }

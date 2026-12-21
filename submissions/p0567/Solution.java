@@ -1,12 +1,16 @@
+// Approach: fixed-size sliding window with a needed-count array; when 'missing' reaches 0 the window is a permutation.
+// Time: O(n), Space: O(1).
 class Solution {
- public boolean checkInclusion(String s1,String s2) {
-  if(s1.length()>s2.length())return false;
+ public boolean checkInclusion(String firstText,String secondText) {
+  if(firstText.length()>secondText.length())return false;
   int[] needed=new int[26];
-  for(int i=0;i<s1.length();i++)needed[s1.charAt(i)-'a']++;
-  int missing=s1.length();
-  for(int i=0;i<s2.length();i++){
-   if(needed[s2.charAt(i)-'a']-->0)missing--;
-   if(i>=s1.length() && ++needed[s2.charAt(i-s1.length())-'a']>0)missing++;
+  for(int charIndex=0;charIndex<firstText.length();charIndex++)needed[firstText.charAt(charIndex)-'a']++;
+  int missing=firstText.length();
+  for(int charIndex=0;charIndex<secondText.length();charIndex++){
+   // Add the right character to the window.
+   if(needed[secondText.charAt(charIndex)-'a']-->0)missing--;
+   // Remove the character leaving the window.
+   if(charIndex>=firstText.length() && ++needed[secondText.charAt(charIndex-firstText.length())-'a']>0)missing++;
    if(missing==0)return true;
   }
   return false;

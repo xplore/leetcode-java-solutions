@@ -1,18 +1,24 @@
+// Approach: fill the matrix in a spiral using four shrinking boundaries.
+// Time: O(n^2), Space: O(1) extra.
 class Solution {
-    public int[][] generateMatrix(int n) {
-        int[][] result = new int[n][n];
-        int top = 0, bottom = n - 1, left = 0, right = n - 1, value = 1;
+    public int[][] generateMatrix(int size) {
+        int[][] result = new int[size][size];
+        int top = 0, bottom = size - 1, left = 0, right = size - 1, value = 1;
         while (top <= bottom && left <= right) {
-            for (int c = left; c <= right; c++) result[top][c] = value++;
+            // Top row, left to right.
+            for (int columnIndex = left; columnIndex <= right; columnIndex++) result[top][columnIndex] = value++;
             top++;
-            for (int r = top; r <= bottom; r++) result[r][right] = value++;
+            // Right column, top to bottom.
+            for (int rowIndex = top; rowIndex <= bottom; rowIndex++) result[rowIndex][right] = value++;
             right--;
+            // Bottom row, right to left.
             if (top <= bottom) {
-                for (int c = right; c >= left; c--) result[bottom][c] = value++;
+                for (int columnIndex = right; columnIndex >= left; columnIndex--) result[bottom][columnIndex] = value++;
                 bottom--;
             }
+            // Left column, bottom to top.
             if (left <= right) {
-                for (int r = bottom; r >= top; r--) result[r][left] = value++;
+                for (int rowIndex = bottom; rowIndex >= top; rowIndex--) result[rowIndex][left] = value++;
                 left++;
             }
         }

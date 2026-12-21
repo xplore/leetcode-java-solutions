@@ -1,36 +1,41 @@
+// Approach: with at most n blocked cells, they can enclose at most n(n-1)/2 cells. Run BFS from the source and target; if either escapes beyond that many cells (or reaches the other), it is not blocked in.
+// Time: O(n^2), Space: O(n^2).
 import java.util.*;
 
 class Solution {
     private static final int LIM = 1_000_000;
 
     public boolean isEscapePossible(int[][] blocked, int[] source, int[] target) {
-        int b = blocked.length;
-        if (b < 2) return true;
+        int rowCount = blocked.length;
+        if (rowCount < 2) return true;
         Set<Long> block = new HashSet<>();
-        for (int[] p : blocked) {
-            block.add((long) p[0] * LIM + p[1]);
+        for (int[] values : blocked) {
+            block.add((long) values[0] * LIM + values[1]);
         }
-        int limit = b * (b - 1) / 2;
+        // Maximum area a wall of n blocks can enclose.
+        int limit = rowCount * (rowCount - 1) / 2;
+        // Both source and target must escape (or meet).
         return bfs(block, source, target, limit) && bfs(block, target, source, limit);
     }
 
-    private boolean bfs(Set<Long> block, int[] s, int[] t, int limit) {
-        int[] dx = {1, -1, 0, 0};
-        int[] dy = {0, 0, 1, -1};
+    private boolean bfs(Set<Long> block, int[] values, int[] otherValues, int limit) {
+        int[] xOffsets = {1, -1, 0, 0};
+        int[] yOffsets = {0, 0, 1, -1};
         Set<Long> seen = new HashSet<>();
-        ArrayDeque<int[]> q = new ArrayDeque<>();
-        q.add(s);
-        seen.add((long) s[0] * LIM + s[1]);
-        while (!q.isEmpty()) {
-            int[] cur = q.poll();
-            for (int d = 0; d < 4; d++) {
-                int x = cur[0] + dx[d], y = cur[1] + dy[d];
-                if (x < 0 || y < 0 || x >= LIM || y >= LIM) continue;
-                long key = (long) x * LIM + y;
+        ArrayDeque<int[]> queue = new ArrayDeque<>();
+        queue.add(values);
+        seen.add((long) values[0] * LIM + values[1]);
+        while (!queue.isEmpty()) {
+            int[] cur = queue.poll();
+            for (int direction = 0; direction < 4; direction++) {
+                int column = cur[0] + xOffsets[direction], row = cur[1] + yOffsets[direction];
+                if (column < 0 || row < 0 || column >= LIM || row >= LIM) continue;
+                long key = (long) column * LIM + row;
                 if (block.contains(key) || !seen.add(key)) continue;
-                if (x == t[0] && y == t[1]) return true;
-                q.add(new int[] {x, y});
+                if (column == otherValues[0] && row == otherValues[1]) return true;
+                queue.add(new int[] {column, row});
             }
+            // Visited more cells than any enclosure could hold: free.
             if (seen.size() > limit) return true;
         }
         return false;

@@ -1,7 +1,9 @@
+// Approach: closed form of the Catalan number via the recurrence C(i+1) = C(i) * 2 * (2i + 1) / (i + 2).
+// Time: O(n), Space: O(1).
 class Solution {
-    public int numTrees(int n) {
-        long count = 1;
-        for (int i = 0; i < n; i++) count = count * 2 * (2L * i + 1) / (i + 2);
-        return (int) count;
+    public int numTrees(int nodeCount) {
+        long catalan = 1;
+        for (int index = 0; index < nodeCount; index++) catalan = catalan * 2 * (2L * index + 1) / (index + 2);
+        return (int) catalan;
     }
 }

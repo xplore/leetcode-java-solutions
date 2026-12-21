@@ -1,22 +1,28 @@
+// Approach: build a histogram of consecutive 1s per column row by row,
+// then solve 'largest rectangle in histogram' with a monotonic stack for each row.
+// Time: O(rows*columns), Space: O(columns).
 class Solution {
     public int maximalRectangle(char[][] matrix) {
         int columns = matrix[0].length;
         int[] heights = new int[columns];
         int[] stack = new int[columns];
         int best = 0;
+        // Update the histogram heights for this row.
         for (char[] row : matrix) {
-            for (int c = 0; c < columns; c++) {
-                heights[c] = row[c] == '1' ? heights[c] + 1 : 0;
+            for (int columnIndex = 0; columnIndex < columns; columnIndex++) {
+                heights[columnIndex] = row[columnIndex] == '1' ? heights[columnIndex] + 1 : 0;
             }
+            // Largest rectangle in the histogram using a stack of increasing heights (sentinel 0 at the end).
             int size = 0;
-            for (int c = 0; c <= columns; c++) {
-                int height = c == columns ? 0 : heights[c];
+            for (int columnIndex = 0; columnIndex <= columns; columnIndex++) {
+                int height = columnIndex == columns ? 0 : heights[columnIndex];
+                // Pop taller bars; each popped bar's rectangle spans back to the new stack top.
                 while (size > 0 && heights[stack[size - 1]] >= height) {
                     int removed = heights[stack[--size]];
                     int left = size == 0 ? -1 : stack[size - 1];
-                    best = Math.max(best, removed * (c - left - 1));
+                    best = Math.max(best, removed * (columnIndex - left - 1));
                 }
-                if (c < columns) stack[size++] = c;
+                if (columnIndex < columns) stack[size++] = columnIndex;
             }
         }
         return best;

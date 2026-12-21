@@ -1,3 +1,5 @@
+// Approach: reduce to House Robber over values: points[v] = v * count(v); taking v forbids v-1 and v+1.
+// Time: O(n + max), Space: O(max).
 class Solution {
  public int deleteAndEarn(int[] nums) {
   int maximum=0;

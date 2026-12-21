@@ -3,7 +3,7 @@
     "title": "513. Find Bottom Left Tree Value",
     "url": "https://leetcode.com/problems/find-bottom-left-tree-value/submissions/2208960675/",
     "row": "17 hours ago\n513. Find Bottom Left Tree Value\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findBottomLeftValue(TreeNode root) {\n  Deque<TreeNode> queue=new ArrayDeque<>();queue.offer(root);\n  TreeNode node=root;\n  while(!queue.isEmpty()){\n   node=queue.poll();\n   if(node.right!=null)queue.offer(node.right);\n   if(node.left!=null)queue.offer(node.left);\n  }\n  return node.val;\n }\n}",
+    "code": "// Approach: BFS from the right to the left; the last node dequeued is the bottom-left value.\n// Time: O(n), Space: O(n).\nclass Solution {\n public int findBottomLeftValue(TreeNode root) {\n  Deque<TreeNode> queue=new ArrayDeque<>();queue.offer(root);\n  TreeNode node=root;\n  while(!queue.isEmpty()){\n   node=queue.poll();\n   // Right child first, then left, so the last node visited is the leftmost on the bottom level.\n   if(node.right!=null)queue.offer(node.right);\n   if(node.left!=null)queue.offer(node.left);\n  }\n  return node.val;\n }\n}",
     "verdict": "79 / 79 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:23"
   },
@@ -11,7 +11,7 @@
     "title": "508. Most Frequent Subtree Sum",
     "url": "https://leetcode.com/problems/most-frequent-subtree-sum/submissions/2208960568/",
     "row": "17 hours ago\n508. Most Frequent Subtree Sum\nMed.\nAccepted\n1",
-    "code": "class Solution {\n private int highest;\n public int[] findFrequentTreeSum(TreeNode root) {\n  highest=0;Map<Integer,Integer> counts=new HashMap<>();\n  sum(root,counts);\n  int size=0;for(int count:counts.values())if(count==highest)size++;\n  int[] answer=new int[size];int index=0;\n  for(Map.Entry<Integer,Integer> entry:counts.entrySet())\n   if(entry.getValue()==highest)answer[index++]=entry.getKey();\n  return answer;\n }\n private int sum(TreeNode node,Map<Integer,Integer> counts){\n  if(node==null)return 0;\n  int total=node.val+sum(node.left,counts)+sum(node.right,counts);\n  int count=counts.getOrDefault(total,0)+1;counts.put(total,count);\n  highest=Math.max(highest,count);return total;\n }\n}",
+    "code": "// Approach: post-order traversal computing each subtree sum; count frequencies and track the highest.\n// Time: O(n), Space: O(n).\nclass Solution {\n private int highest;\n public int[] findFrequentTreeSum(TreeNode root) {\n  highest=0;Map<Integer,Integer> counts=new HashMap<>();\n  sum(root,counts);\n  int size=0;for(int count:counts.values())if(count==highest)size++;\n  int[] answer=new int[size];int index=0;\n  for(Map.Entry<Integer,Integer> entry:counts.entrySet())\n   if(entry.getValue()==highest)answer[index++]=entry.getKey();\n  return answer;\n }\n private int sum(TreeNode node,Map<Integer,Integer> counts){\n  if(node==null)return 0;\n  // Sum of this subtree; update its frequency.\n  int total=node.val+sum(node.left,counts)+sum(node.right,counts);\n  int count=counts.getOrDefault(total,0)+1;counts.put(total,count);\n  highest=Math.max(highest,count);return total;\n }\n}",
     "verdict": "58 / 58 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:23"
   },
@@ -19,7 +19,7 @@
     "title": "503. Next Greater Element II",
     "url": "https://leetcode.com/problems/next-greater-element-ii/submissions/2208960450/",
     "row": "17 hours ago\n503. Next Greater Element II\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int[] nextGreaterElements(int[] nums) {\n  int n=nums.length,top=0;\n  int[] result=new int[n],stack=new int[n];\n  Arrays.fill(result,-1);\n  for(int i=0;i<2*n;i++){\n   int index=i%n;\n   while(top>0 && nums[stack[top-1]]<nums[index])result[stack[--top]]=nums[index];\n   if(i<n)stack[top++]=i;\n  }\n  return result;\n }\n}",
+    "code": "// Approach: monotonic stack over the array scanned twice (circular); indices are pushed during the first pass only.\n// Time: O(n), Space: O(n).\nclass Solution {\n public int[] nextGreaterElements(int[] nums) {\n  int numsLength=nums.length,top=0;\n  int[] result=new int[numsLength],stack=new int[numsLength];\n  Arrays.fill(result,-1);\n  for(int otherIndex=0;otherIndex<2*numsLength;otherIndex++){\n   int index=otherIndex%numsLength;\n   // Current value is the next greater element for smaller values on the stack.\n   while(top>0 && nums[stack[top-1]]<nums[index])result[stack[--top]]=nums[index];\n   if(otherIndex<numsLength)stack[top++]=otherIndex;\n  }\n  return result;\n }\n}",
     "verdict": "223 / 223 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:22"
   },
@@ -27,7 +27,7 @@
     "title": "498. Diagonal Traverse",
     "url": "https://leetcode.com/problems/diagonal-traverse/submissions/2208960350/",
     "row": "17 hours ago\n498. Diagonal Traverse\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int[] findDiagonalOrder(int[][] mat) {\n  int m=mat.length,n=mat[0].length,index=0;\n  int[] result=new int[m*n];\n  for(int sum=0;sum<m+n-1;sum++){\n   int low=Math.max(0,sum-n+1),high=Math.min(m-1,sum);\n   if((sum&1)==0)\n    for(int r=high;r>=low;r--)result[index++]=mat[r][sum-r];\n   else\n    for(int r=low;r<=high;r++)result[index++]=mat[r][sum-r];\n  }\n  return result;\n }\n}",
+    "code": "// Approach: iterate over diagonals (by row + column = sum); alternate the direction of traversal.\n// Time: O(m*n), Space: O(1) extra.\nclass Solution {\n public int[] findDiagonalOrder(int[][] mat) {\n  int rowCount=mat.length,columnCount=mat[0].length,index=0;\n  int[] result=new int[rowCount*columnCount];\n  for(int sum=0;sum<rowCount+columnCount-1;sum++){\n   int low=Math.max(0,sum-columnCount+1),high=Math.min(rowCount-1,sum);\n   // Even diagonals go up-right (from the bottom row up).\n   if((sum&1)==0)\n    for(int rightIndex=high;rightIndex>=low;rightIndex--)result[index++]=mat[rightIndex][sum-rightIndex];\n   // Odd diagonals go down-left.\n   else\n    for(int rightIndex=low;rightIndex<=high;rightIndex++)result[index++]=mat[rightIndex][sum-rightIndex];\n  }\n  return result;\n }\n}",
     "verdict": "33 / 33 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:22"
   },
@@ -35,7 +35,7 @@
     "title": "497. Random Point in Non-overlapping Rectangles",
     "url": "https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/submissions/2208960251/",
     "row": "17 hours ago\n497. Random Point in Non-overlapping Rectangles\nMed.\nAccepted\n1",
-    "code": "class Solution {\n private final int[][] rects;\n private final int[] prefix;\n private final java.util.Random random=new java.util.Random();\n public Solution(int[][] rects){\n  this.rects=rects;prefix=new int[rects.length+1];\n  for(int i=0;i<rects.length;i++)\n   prefix[i+1]=prefix[i]+(rects[i][2]-rects[i][0]+1)*(rects[i][3]-rects[i][1]+1);\n }\n public int[] pick(){\n  int index=random.nextInt(prefix[rects.length]),lo=0,hi=rects.length;\n  while(lo<hi){\n   int mid=(lo+hi)>>>1;\n   if(prefix[mid+1]<=index)lo=mid+1;else hi=mid;\n  }\n  int[] rectangle=rects[lo];\n  int offset=index-prefix[lo],width=rectangle[2]-rectangle[0]+1;\n  return new int[]{rectangle[0]+offset%width,rectangle[1]+offset/width};\n }\n}",
+    "code": "// Approach: prefix sums of the rectangles' point counts; pick a random index, find its rectangle by binary search, then map the offset to a point.\n// Time: O(log n) per pick, Space: O(n).\nclass Solution {\n private final int[][] rects;\n private final int[] prefix;\n private final java.util.Random random=new java.util.Random();\n public Solution(int[][] rects){\n  this.rects=rects;prefix=new int[rects.length+1];\n  for(int rectIndex=0;rectIndex<rects.length;rectIndex++)\n   prefix[rectIndex+1]=prefix[rectIndex]+(rects[rectIndex][2]-rects[rectIndex][0]+1)*(rects[rectIndex][3]-rects[rectIndex][1]+1);\n }\n public int[] pick(){\n  // Random point index across all rectangles.\n  int index=random.nextInt(prefix[rects.length]),low=0,high=rects.length;\n  while(low<high){\n   int mid=(low+high)>>>1;\n   if(prefix[mid+1]<=index)low=mid+1;else high=mid;\n  }\n  int[] rectangle=rects[low];\n  // Position inside the chosen rectangle.\n  int offset=index-prefix[low],width=rectangle[2]-rectangle[0]+1;\n  return new int[]{rectangle[0]+offset%width,rectangle[1]+offset/width};\n }\n}",
     "verdict": "35 / 35 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:21"
   },
@@ -43,7 +43,7 @@
     "title": "494. Target Sum",
     "url": "https://leetcode.com/problems/target-sum/submissions/2208960156/",
     "row": "17 hours ago\n494. Target Sum\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findTargetSumWays(int[] nums,int target) {\n  int total=0;for(int value:nums)total+=value;\n  target=Math.abs(target);\n  if(target>total || ((total-target)&1)!=0)return 0;\n  int goal=(total-target)/2;\n  int[] dp=new int[goal+1];dp[0]=1;\n  for(int value:nums)\n   for(int sum=goal;sum>=value;sum--)dp[sum]+=dp[sum-value];\n  return dp[goal];\n }\n}",
+    "code": "// Approach: reduce to subset-sum: a subset with sum (total - target) / 2 gets the minus sign. Count subsets with a 1-D DP.\n// Time: O(n * sum), Space: O(sum).\nclass Solution {\n public int findTargetSumWays(int[] nums,int target) {\n  int total=0;for(int value:nums)total+=value;\n  target=Math.abs(target);\n  // (total - target) must be non-negative and even.\n  if(target>total || ((total-target)&1)!=0)return 0;\n  int goal=(total-target)/2;\n  int[] memo=new int[goal+1];memo[0]=1;\n  // 0/1 knapsack counting.\n  for(int value:nums)\n   for(int sum=goal;sum>=value;sum--)memo[sum]+=memo[sum-value];\n  return memo[goal];\n }\n}",
     "verdict": "146 / 146 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:21"
   },
@@ -51,7 +51,7 @@
     "title": "491. Non-decreasing Subsequences",
     "url": "https://leetcode.com/problems/non-decreasing-subsequences/submissions/2208960046/",
     "row": "17 hours ago\n491. Non-decreasing Subsequences\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public List<List<Integer>> findSubsequences(int[] nums) {\n  List<List<Integer>> result=new ArrayList<>();\n  search(nums,0,new int[nums.length],0,result);return result;\n }\n private void search(int[] nums,int start,int[] path,int length,List<List<Integer>> result){\n  if(length>=2){\n   List<Integer> sequence=new ArrayList<>(length);\n   for(int i=0;i<length;i++)sequence.add(path[i]);\n   result.add(sequence);\n  }\n  long[] used=new long[4];\n  for(int i=start;i<nums.length;i++){\n   int value=nums[i],key=value+100;\n   long bit=1L<<(key&63);\n   if((length>0 && value<path[length-1]) || (used[key>>>6]&bit)!=0)continue;\n   used[key>>>6]|=bit;path[length]=value;\n   search(nums,i+1,path,length+1,result);\n  }\n }\n}",
+    "code": "// Approach: backtracking building non-decreasing sequences; at each level a bitset of used values avoids duplicate sequences.\n// Time: O(2^n * n), Space: O(n).\nclass Solution {\n public List<List<Integer>> findSubsequences(int[] nums) {\n  List<List<Integer>> result=new ArrayList<>();\n  search(nums,0,new int[nums.length],0,result);return result;\n }\n private void search(int[] nums,int start,int[] path,int length,List<List<Integer>> result){\n  // Any chosen sequence of length >= 2 is a valid answer.\n  if(length>=2){\n   List<Integer> sequence=new ArrayList<>(length);\n   for(int index=0;index<length;index++)sequence.add(path[index]);\n   result.add(sequence);\n  }\n  // Values already used at this position (values are in [-100, 100]).\n  long[] used=new long[4];\n  for(int numIndex=start;numIndex<nums.length;numIndex++){\n   int value=nums[numIndex],key=value+100;\n   long bit=1L<<(key&63);\n   // Skip decreasing choices and duplicates at this level.\n   if((length>0 && value<path[length-1]) || (used[key>>>6]&bit)!=0)continue;\n   used[key>>>6]|=bit;path[length]=value;\n   search(nums,numIndex+1,path,length+1,result);\n  }\n }\n}",
     "verdict": "58 / 58 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:20"
   },
@@ -59,7 +59,7 @@
     "title": "486. Predict the Winner",
     "url": "https://leetcode.com/problems/predict-the-winner/submissions/2208959920/",
     "row": "17 hours ago\n486. Predict the Winner\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public boolean predictTheWinner(int[] nums) {\n  int n=nums.length;\n  if((n&1)==0)return true;\n  int[] dp=nums.clone();\n  for(int left=n-2;left>=0;left--)\n   for(int right=left+1;right<n;right++)\n    dp[right]=Math.max(nums[left]-dp[right],nums[right]-dp[right-1]);\n  return dp[n-1]>=0;\n }\n}",
+    "code": "// Approach: DP on the score difference. memo holds the best difference a player can get on a subarray, updated in place by interval length.\n// Player 1 wins if the difference is >= 0. An even number of elements always lets player 1 win.\n// Time: O(n^2), Space: O(n).\nclass Solution {\n public boolean predictTheWinner(int[] nums) {\n  int numsLength=nums.length;\n  // With an even count, player 1 can always take all even or all odd positions: a guaranteed win.\n  if((numsLength&1)==0)return true;\n  int[] memo=nums.clone();\n  for(int left=numsLength-2;left>=0;left--)\n   for(int right=left+1;right<numsLength;right++)\n    // Take the left or right end; subtract the opponent's best result on the rest.\n    memo[right]=Math.max(nums[left]-memo[right],nums[right]-memo[right-1]);\n  return memo[numsLength-1]>=0;\n }\n}",
     "verdict": "67 / 67 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:20"
   }

@@ -14,8 +14,8 @@ public class RegressionTests {
         Random random = new Random(20261204);
         for(int trial=0;trial<100;trial++) {
             int[] input=new int[1+random.nextInt(50)],expected=new int[input.length];
-            for(int i=0;i<input.length;i++) input[i]=30+random.nextInt(71);
-            for(int i=0;i<input.length;i++) for(int j=i+1;j<input.length;j++) if(input[j]>input[i]) {expected[i]=j-i;break;}
+            for(int inputIndex=0;inputIndex<input.length;inputIndex++) input[inputIndex]=30+random.nextInt(71);
+            for(int inputIndex=0;inputIndex<input.length;inputIndex++) for(int innerIndex=inputIndex+1;innerIndex<input.length;innerIndex++) if(input[innerIndex]>input[inputIndex]) {expected[inputIndex]=innerIndex-inputIndex;break;}
             check(Arrays.equals(temperatures.dailyTemperatures(input),expected),"random temperatures "+trial);
         }
         var network=new io.github.xplore.leetcode.p0743.Solution();
@@ -37,13 +37,13 @@ public class RegressionTests {
         var rearrange=new io.github.xplore.leetcode.p0767.Solution();
         for(String input:new String[]{"aab","aaab","a","vvvlo","aabbcc","zzzzxxxxxy"}) {
             String output=rearrange.reorganizeString(input);
-            int[] counts=new int[26];for(char c:input.toCharArray())counts[c-'a']++;
+            int[] counts=new int[26];for(char character:input.toCharArray())counts[character-'a']++;
             int max=Arrays.stream(counts).max().orElse(0);
             if(max>(input.length()+1)/2)check(output.isEmpty(),"impossible reorganization");
             else {
                 check(output.length()==input.length(),"reorganization length");
-                for(int i=0;i<output.length();i++){counts[output.charAt(i)-'a']--;if(i>0)check(output.charAt(i)!=output.charAt(i-1),"adjacent letters differ");}
-                check(Arrays.stream(counts).allMatch(x->x==0),"reorganization preserves letters");
+                for(int charIndex=0;charIndex<output.length();charIndex++){counts[output.charAt(charIndex)-'a']--;if(charIndex>0)check(output.charAt(charIndex)!=output.charAt(charIndex-1),"adjacent letters differ");}
+                check(Arrays.stream(counts).allMatch(item->item==0),"reorganization preserves letters");
             }
         }
         var monotone=new io.github.xplore.leetcode.p0738.Solution();
@@ -52,9 +52,9 @@ public class RegressionTests {
         check(monotone.monotoneIncreasingDigits(1234)==1234,"already monotone");
         var grammar=new io.github.xplore.leetcode.p0779.Solution();
         String row="0";
-        for(int n=1;n<=8;n++) {
-            for(int k=1;k<=row.length();k++) check(grammar.kthGrammar(n,k)==row.charAt(k-1)-'0',"grammar "+n+":"+k);
-            StringBuilder next=new StringBuilder();for(char c:row.toCharArray())next.append(c=='0'?"01":"10");row=next.toString();
+        for(int size=1;size<=8;size++) {
+            for(int charIndex=1;charIndex<=row.length();charIndex++) check(grammar.kthGrammar(size,charIndex)==row.charAt(charIndex-1)-'0',"grammar "+size+":"+charIndex);
+            StringBuilder next=new StringBuilder();for(char character:row.toCharArray())next.append(character=='0'?"01":"10");row=next.toString();
         }
         var partitions=new io.github.xplore.leetcode.p0763.Solution();
         check(partitions.partitionLabels("ababcbacadefegdehijhklij").equals(List.of(9,7,8)),"partition labels");
@@ -71,16 +71,16 @@ public class RegressionTests {
         var trimmed=new io.github.xplore.leetcode.p0669.Solution().trimBST(tree,1,3);
         check(trimmed.val==3 && trimmed.right==null && trimmed.left.val==2 && trimmed.left.left.val==1,"BST adapter and trimming");
         for(int trial=0;trial<50;trial++) {
-            int n=1+random.nextInt(20),longest=0,total=0;
-            int[] input=new int[n],length=new int[n],count=new int[n];
-            for(int i=0;i<n;i++) {
-                input[i]=random.nextInt(11)-5; length[i]=count[i]=1;
-                for(int j=0;j<i;j++) if(input[j]<input[i]) {
-                    if(length[j]+1>length[i]) {length[i]=length[j]+1;count[i]=count[j];}
-                    else if(length[j]+1==length[i]) count[i]+=count[j];
+            int size=1+random.nextInt(20),longest=0,total=0;
+            int[] input=new int[size],length=new int[size],count=new int[size];
+            for(int index=0;index<size;index++) {
+                input[index]=random.nextInt(11)-5; length[index]=count[index]=1;
+                for(int innerIndex=0;innerIndex<index;innerIndex++) if(input[innerIndex]<input[index]) {
+                    if(length[innerIndex]+1>length[index]) {length[index]=length[innerIndex]+1;count[index]=count[innerIndex];}
+                    else if(length[innerIndex]+1==length[index]) count[index]+=count[innerIndex];
                 }
-                if(length[i]>longest){longest=length[i];total=count[i];}
-                else if(length[i]==longest)total+=count[i];
+                if(length[index]>longest){longest=length[index];total=count[index];}
+                else if(length[index]==longest)total+=count[index];
             }
             check(new io.github.xplore.leetcode.p0673.Solution().findNumberOfLIS(input)==total,"random LIS counts "+trial);
         }

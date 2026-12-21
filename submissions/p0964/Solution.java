@@ -1,22 +1,27 @@
+// Approach: digit DP in base x. For each digit track the cheapest cost with no carry (pos) and with a borrow/carry (neg), where each digit position costs 'count' operators per unit.
+// Time: O(log target), Space: O(1).
 class Solution {
-    public int leastOpsExpressTarget(int x, int target) {
+    public int leastOpsExpressTarget(int base, int target) {
         long pos = 0, neg = 0;
-        int k = 0;
-        long t = target;
-        while (t > 0) {
-            int cur = (int) (t % x);
-            t /= x;
-            if (k == 0) {
+        int count = 0;
+        long otherTarget = target;
+        while (otherTarget > 0) {
+            // Current base-x digit of the target.
+            int cur = (int) (otherTarget % base);
+            otherTarget /= base;
+            if (count == 0) {
+                // Lowest digit: x/x costs 2 operators per unit.
                 pos = cur * 2;
-                neg = (x - cur) * 2;
+                neg = (base - cur) * 2;
             } else {
-                long pos2 = Math.min(cur * k + pos, (cur + 1) * k + neg);
-                long neg2 = Math.min((x - cur) * k + pos, (x - cur - 1) * k + neg);
+                // Either use the digit as is, or round up and subtract the complement.
+                long pos2 = Math.min(cur * count + pos, (cur + 1) * count + neg);
+                long neg2 = Math.min((base - cur) * count + pos, (base - cur - 1) * count + neg);
                 pos = pos2;
                 neg = neg2;
             }
-            k++;
+            count++;
         }
-        return (int) (Math.min(pos, k + neg) - 1);
+        return (int) (Math.min(pos, count + neg) - 1);
     }
 }

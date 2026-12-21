@@ -1,3 +1,6 @@
+// Approach: recursive-descent parser building polynomials as maps from a term ('a*b' sorted variable names) to its coefficient.
+// expr handles + and -, term handles *, factor handles numbers, variables and parentheses; known variables are replaced by their values.
+// Time: depends on polynomial size, Space: O(terms).
 import java.util.*;
 
 class Solution {
@@ -6,30 +9,31 @@ class Solution {
     private int pos;
 
     public List<String> basicCalculatorIV(String expression, String[] evalvars, int[] evalints) {
-        for (int i = 0; i < evalvars.length; i++) {
-            vals.put(evalvars[i], evalints[i]);
+        for (int evalvarIndex = 0; evalvarIndex < evalvars.length; evalvarIndex++) {
+            vals.put(evalvars[evalvarIndex], evalints[evalvarIndex]);
         }
         s = expression;
         pos = 0;
         Map<String, Integer> result = expr();
         List<String> keys = new ArrayList<>();
-        for (Map.Entry<String, Integer> e : result.entrySet()) {
-            if (e.getValue() != 0) {
-                keys.add(e.getKey());
+        for (Map.Entry<String, Integer> entry : result.entrySet()) {
+            if (entry.getValue() != 0) {
+                keys.add(entry.getKey());
             }
         }
-        keys.sort((a, b) -> {
-            int da = degree(a);
-            int db = degree(b);
-            if (da != db) {
-                return db - da;
+        // Order: higher degree first, then alphabetically.
+        keys.sort((first, second) -> {
+            int firstDegree = degree(first);
+            int secondDegree = degree(second);
+            if (firstDegree != secondDegree) {
+                return secondDegree - firstDegree;
             }
-            return a.compareTo(b);
+            return first.compareTo(second);
         });
         List<String> ans = new ArrayList<>(keys.size());
-        for (String k : keys) {
-            int c = result.get(k);
-            ans.add(k.isEmpty() ? String.valueOf(c) : c + "*" + k);
+        for (String key : keys) {
+            int count = result.get(key);
+            ans.add(key.isEmpty() ? String.valueOf(count) : count + "*" + key);
         }
         return ans;
     }
@@ -38,13 +42,13 @@ class Solution {
         if (key.isEmpty()) {
             return 0;
         }
-        int d = 1;
-        for (int i = 0; i < key.length(); i++) {
-            if (key.charAt(i) == '*') {
-                d++;
+        int distance = 1;
+        for (int charIndex = 0; charIndex < key.length(); charIndex++) {
+            if (key.charAt(charIndex) == '*') {
+                distance++;
             }
         }
-        return d;
+        return distance;
     }
 
     private void skip() {
@@ -53,6 +57,7 @@ class Solution {
         }
     }
 
+    // expression := term (('+' | '-') term)*
     private Map<String, Integer> expr() {
         Map<String, Integer> res = term();
         while (true) {
@@ -60,20 +65,21 @@ class Solution {
             if (pos >= s.length()) {
                 break;
             }
-            char c = s.charAt(pos);
-            if (c != '+' && c != '-') {
+            char character = s.charAt(pos);
+            if (character != '+' && character != '-') {
                 break;
             }
             pos++;
             Map<String, Integer> rhs = term();
-            int sign = c == '+' ? 1 : -1;
-            for (Map.Entry<String, Integer> e : rhs.entrySet()) {
-                res.merge(e.getKey(), sign * e.getValue(), Integer::sum);
+            int sign = character == '+' ? 1 : -1;
+            for (Map.Entry<String, Integer> entry : rhs.entrySet()) {
+                res.merge(entry.getKey(), sign * entry.getValue(), Integer::sum);
             }
         }
         return res;
     }
 
+    // term := factor ('*' factor)*
     private Map<String, Integer> term() {
         Map<String, Integer> res = factor();
         while (true) {
@@ -87,11 +93,12 @@ class Solution {
         return res;
     }
 
+    // factor := '(' expression ')' | number | variable
     private Map<String, Integer> factor() {
         skip();
         Map<String, Integer> res = new HashMap<>();
-        char c = s.charAt(pos);
-        if (c == '(') {
+        char character = s.charAt(pos);
+        if (character == '(') {
             pos++;
             res = expr();
             skip();
@@ -99,7 +106,7 @@ class Solution {
             return res;
         }
         int start = pos;
-        if (Character.isDigit(c)) {
+        if (Character.isDigit(character)) {
             while (pos < s.length() && Character.isDigit(s.charAt(pos))) {
                 pos++;
             }
@@ -109,9 +116,9 @@ class Solution {
                 pos++;
             }
             String name = s.substring(start, pos);
-            Integer v = vals.get(name);
-            if (v != null) {
-                res.put("", v);
+            Integer number = vals.get(name);
+            if (number != null) {
+                res.put("", number);
             } else {
                 res.put(name, 1);
             }
@@ -119,39 +126,41 @@ class Solution {
         return res;
     }
 
-    private Map<String, Integer> multiply(Map<String, Integer> a, Map<String, Integer> b) {
+    // Multiply two polynomials term by term.
+    private Map<String, Integer> multiply(Map<String, Integer> map, Map<String, Integer> otherMap) {
         Map<String, Integer> res = new HashMap<>();
-        for (Map.Entry<String, Integer> ea : a.entrySet()) {
-            for (Map.Entry<String, Integer> eb : b.entrySet()) {
-                res.merge(mergeKeys(ea.getKey(), eb.getKey()), ea.getValue() * eb.getValue(), Integer::sum);
+        for (Map.Entry<String, Integer> firstEntry : map.entrySet()) {
+            for (Map.Entry<String, Integer> secondEntry : otherMap.entrySet()) {
+                res.merge(mergeKeys(firstEntry.getKey(), secondEntry.getKey()), firstEntry.getValue() * secondEntry.getValue(), Integer::sum);
             }
         }
         return res;
     }
 
-    private String mergeKeys(String a, String b) {
-        if (a.isEmpty()) {
-            return b;
+    // Merge two sorted variable lists of a term.
+    private String mergeKeys(String text, String otherText) {
+        if (text.isEmpty()) {
+            return otherText;
         }
-        if (b.isEmpty()) {
-            return a;
+        if (otherText.isEmpty()) {
+            return text;
         }
-        String[] x = a.split("\\*");
-        String[] y = b.split("\\*");
-        StringBuilder sb = new StringBuilder(a.length() + b.length() + 1);
-        int i = 0, j = 0;
-        while (i < x.length || j < y.length) {
-            String t;
-            if (j >= y.length || (i < x.length && x[i].compareTo(y[j]) <= 0)) {
-                t = x[i++];
+        String[] strings = text.split("\\*");
+        String[] otherStrings = otherText.split("\\*");
+        StringBuilder builder = new StringBuilder(text.length() + otherText.length() + 1);
+        int index = 0, innerIndex = 0;
+        while (index < strings.length || innerIndex < otherStrings.length) {
+            String otherOtherText;
+            if (innerIndex >= otherStrings.length || (index < strings.length && strings[index].compareTo(otherStrings[innerIndex]) <= 0)) {
+                otherOtherText = strings[index++];
             } else {
-                t = y[j++];
+                otherOtherText = otherStrings[innerIndex++];
             }
-            if (sb.length() > 0) {
-                sb.append('*');
+            if (builder.length() > 0) {
+                builder.append('*');
             }
-            sb.append(t);
+            builder.append(otherOtherText);
         }
-        return sb.toString();
+        return builder.toString();
     }
 }

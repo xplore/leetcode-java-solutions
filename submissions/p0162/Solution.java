@@ -1,3 +1,6 @@
+// Approach: binary search on the slope.
+// If nums[middle] < nums[middle+1] a peak exists on the right, otherwise at middle or to the left.
+// Time: O(log n), Space: O(1).
 class Solution {
     public int findPeakElement(int[] nums) {
         int left = 0, right = nums.length - 1;

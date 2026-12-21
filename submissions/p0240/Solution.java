@@ -1,3 +1,5 @@
+// Approach: start at the top-right corner; move left if the value is too big, down if too small.
+// Time: O(m + n), Space: O(1).
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int row = 0, column = matrix[0].length - 1;

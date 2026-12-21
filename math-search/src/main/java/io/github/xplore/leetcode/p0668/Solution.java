@@ -3,4 +3,6 @@ package io.github.xplore.leetcode.p0668;
 import java.util.*;
 import java.math.*;
 
-public class Solution { public int findKthNumber(int m, int n, int k) { if (m > n) { int t = m; m = n; n = t; } int lo = 1, hi = m * n; while (lo < hi) { int mid = (lo + hi) >>> 1; int c = 0; for (int i = 1; i <= m; i++) { int q = mid / i; if (q == 0) break; c += q < n ? q : n; } if (c >= k) hi = mid; else lo = mid + 1; } return lo; } }
+// Approach: binary search the answer value; count the table entries <= mid by summing min(mid / row, columns) over rows.
+// Time: O(m log(m*n)), Space: O(1).
+public class Solution { public int findKthNumber(int rows, int columns, int rank) { if (rows > columns) { int target = rows; rows = columns; columns = target; } int low = 1, high = rows * columns; while (low < high) { int mid = (low + high) >>> 1; int smallerCount = 0; for (int otherIndex = 1; otherIndex <= rows; otherIndex++) { int query = mid / otherIndex; if (query == 0) break; smallerCount += query < columns ? query : columns; } if (smallerCount >= rank) high = mid; else low = mid + 1; } return low; } }

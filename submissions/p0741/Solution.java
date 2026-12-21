@@ -1,24 +1,30 @@
+// Approach: two people walk from start to end simultaneously; DP over the step number and the two rows (positions determined by step).
+// Cherries shared by both are counted once.
+// Time: O(n^3), Space: O(n^2).
 class Solution {
     public int cherryPickup(int[][] grid) {
         final int none = Integer.MIN_VALUE / 2;
-        int n = grid.length;
-        int[][] dp = new int[n][n];
-        for (int[] row : dp) java.util.Arrays.fill(row, none);
-        dp[0][0] = grid[0][0];
-        for (int t = 1; t <= 2 * n - 2; t++) {
-            int lo = Math.max(0, t - n + 1), hi = Math.min(n - 1, t);
-            for (int r1 = hi; r1 >= lo; r1--) {
-                for (int r2 = hi; r2 >= r1; r2--) {
-                    int a = grid[r1][t - r1], b = grid[r2][t - r2];
-                    if (a < 0 || b < 0) { dp[r1][r2] = none; continue; }
-                    int prev = dp[r1][r2];
-                    if (r1 > 0) prev = Math.max(prev, dp[r1 - 1][r2]);
-                    if (r2 > 0) prev = Math.max(prev, dp[r1][r2 - 1]);
-                    if (r1 > 0 && r2 > 0) prev = Math.max(prev, dp[r1 - 1][r2 - 1]);
-                    dp[r1][r2] = prev < 0 ? none : prev + a + (r1 == r2 ? 0 : b);
+        int rowCount = grid.length;
+        int[][] memo = new int[rowCount][rowCount];
+        for (int[] row : memo) java.util.Arrays.fill(row, none);
+        memo[0][0] = grid[0][0];
+        // target = total number of steps taken; a cell is (row, target - row).
+        for (int target = 1; target <= 2 * rowCount - 2; target++) {
+            int low = Math.max(0, target - rowCount + 1), high = Math.min(rowCount - 1, target);
+            for (int firstRow = high; firstRow >= low; firstRow--) {
+                for (int secondRow = high; secondRow >= firstRow; secondRow--) {
+                    int first = grid[firstRow][target - firstRow], second = grid[secondRow][target - secondRow];
+                    // Blocked cell.
+                    if (first < 0 || second < 0) { memo[firstRow][secondRow] = none; continue; }
+                    int prev = memo[firstRow][secondRow];
+                    if (firstRow > 0) prev = Math.max(prev, memo[firstRow - 1][secondRow]);
+                    if (secondRow > 0) prev = Math.max(prev, memo[firstRow][secondRow - 1]);
+                    if (firstRow > 0 && secondRow > 0) prev = Math.max(prev, memo[firstRow - 1][secondRow - 1]);
+                    // Best from the previous step; don't double count when both stand on the same cell.
+                    memo[firstRow][secondRow] = prev < 0 ? none : prev + first + (firstRow == secondRow ? 0 : second);
                 }
             }
         }
-        return Math.max(0, dp[n - 1][n - 1]);
+        return Math.max(0, memo[rowCount - 1][rowCount - 1]);
     }
 }

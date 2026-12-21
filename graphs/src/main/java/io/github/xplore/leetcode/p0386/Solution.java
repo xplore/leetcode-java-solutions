@@ -3,15 +3,20 @@ package io.github.xplore.leetcode.p0386;
 import java.util.*;
 import java.math.*;
 
+// Approach: generate numbers in lexicographic order iteratively: go deeper (x10) when possible, otherwise move to the next sibling,
+// backtracking up when the last digit is 9 or the number reaches n.
+// Time: O(n), Space: O(1) extra.
 public class Solution {
- public List<Integer> lexicalOrder(int n) {
-  List<Integer> result=new ArrayList<>(n);
+ public List<Integer> lexicalOrder(int maxNumber) {
+  List<Integer> result=new ArrayList<>(maxNumber);
   int current=1;
-  for(int i=0;i<n;i++){
+  for(int index=0;index<maxNumber;index++){
    result.add(current);
-   if(current<=n/10)current*=10;
+   // Go one level deeper.
+   if(current<=maxNumber/10)current*=10;
    else{
-    while(current%10==9 || current>=n)current/=10;
+    // Climb up until we can move to the next sibling.
+    while(current%10==9 || current>=maxNumber)current/=10;
     current++;
    }
   }

@@ -1,68 +1,76 @@
+// Approach: reverse time with union-find. Remove all hit bricks first, union the remaining bricks (with a virtual roof node), then add the hits back in reverse order;
+// the number of newly roof-connected bricks is the number that would fall.
+// Time: O((m*n + h) alpha), Space: O(m*n).
 class Solution {
     private int[] p, sz;
 
-    private int find(int x) {
-        while (p[x] != x) {
-            p[x] = p[p[x]];
-            x = p[x];
+    private int find(int node) {
+        while (p[node] != node) {
+            p[node] = p[p[node]];
+            node = p[node];
         }
-        return x;
+        return node;
     }
 
-    private void union(int a, int b) {
-        a = find(a);
-        b = find(b);
-        if (a != b) {
-            p[a] = b;
-            sz[b] += sz[a];
+    private void union(int first, int second) {
+        first = find(first);
+        second = find(second);
+        if (first != second) {
+            p[first] = second;
+            sz[second] += sz[first];
         }
     }
 
     public int[] hitBricks(int[][] grid, int[][] hits) {
-        int m = grid.length, n = grid[0].length, top = m * n;
+        // 'top' is a virtual node representing the roof.
+        int rowCount = grid.length, columnCount = grid[0].length, top = rowCount * columnCount;
         p = new int[top + 1];
         sz = new int[top + 1];
-        for (int i = 0; i <= top; i++) {
-            p[i] = i;
-            sz[i] = 1;
+        for (int index = 0; index <= top; index++) {
+            p[index] = index;
+            sz[index] = 1;
         }
-        int[][] g = new int[m][];
-        for (int i = 0; i < m; i++) {
-            g[i] = grid[i].clone();
+        int[][] table = new int[rowCount][];
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            table[rowIndex] = grid[rowIndex].clone();
         }
-        for (int[] h : hits) {
-            g[h[0]][h[1]]--;
+        // Remove hit bricks: 1 becomes 0 (an empty cell hit stays negative).
+        for (int[] hit : hits) {
+            table[hit[0]][hit[1]]--;
         }
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (g[i][j] == 1) {
-                    int id = i * n + j;
-                    if (i == 0) union(id, top);
-                    if (i > 0 && g[i - 1][j] == 1) union(id, id - n);
-                    if (j > 0 && g[i][j - 1] == 1) union(id, id - 1);
+        // Union all remaining bricks in the final state.
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            for (int columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+                if (table[rowIndex][columnIndex] == 1) {
+                    int identifier = rowIndex * columnCount + columnIndex;
+                    if (rowIndex == 0) union(identifier, top);
+                    if (rowIndex > 0 && table[rowIndex - 1][columnIndex] == 1) union(identifier, identifier - columnCount);
+                    if (columnIndex > 0 && table[rowIndex][columnIndex - 1] == 1) union(identifier, identifier - 1);
                 }
             }
         }
         int[] res = new int[hits.length];
-        int[] dr = {1, -1, 0, 0};
-        int[] dc = {0, 0, 1, -1};
-        for (int k = hits.length - 1; k >= 0; k--) {
-            int r = hits[k][0], c = hits[k][1];
-            g[r][c]++;
-            if (g[r][c] != 1) {
+        int[] rowOffsets = {1, -1, 0, 0};
+        int[] columnOffsets = {0, 0, 1, -1};
+        // Re-add the bricks in reverse and count how many get attached to the roof.
+        for (int thirdIndex = hits.length - 1; thirdIndex >= 0; thirdIndex--) {
+            int row = hits[thirdIndex][0], column = hits[thirdIndex][1];
+            table[row][column]++;
+            if (table[row][column] != 1) {
                 continue;
             }
             int before = sz[find(top)];
-            int id = r * n + c;
-            if (r == 0) union(id, top);
-            for (int d = 0; d < 4; d++) {
-                int nr = r + dr[d], nc = c + dc[d];
-                if (nr >= 0 && nr < m && nc >= 0 && nc < n && g[nr][nc] == 1) {
-                    union(id, nr * n + nc);
+            int identifier = row * columnCount + column;
+            if (row == 0) union(identifier, top);
+            for (int direction = 0; direction < 4; direction++) {
+                int nextRow = row + rowOffsets[direction], nextColumn = column + columnOffsets[direction];
+                if (nextRow >= 0 && nextRow < rowCount && nextColumn >= 0 && nextColumn < columnCount && table[nextRow][nextColumn] == 1) {
+                    union(identifier, nextRow * columnCount + nextColumn);
                 }
             }
             int after = sz[find(top)];
-            res[k] = Math.max(0, after - before - 1);
+            // Newly connected bricks excluding the restored brick itself.
+            res[thirdIndex] = Math.max(0, after - before - 1);
         }
         return res;
     }

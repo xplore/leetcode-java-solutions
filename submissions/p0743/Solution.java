@@ -1,15 +1,20 @@
+// Approach: Dijkstra's algorithm with an adjacency list stored in arrays and an O(V^2) selection of the next closest node.
+// Time: O(V^2 + E), Space: O(V + E).
 class Solution {
- public int networkDelayTime(int[][] times,int n,int k) {
-  int[] head=new int[n+1],next=new int[times.length],distance=new int[n+1];
+ public int networkDelayTime(int[][] times,int nodeCount,int source) {
+  int[] head=new int[nodeCount+1],next=new int[times.length],distance=new int[nodeCount+1];
   Arrays.fill(head,-1);Arrays.fill(distance,Integer.MAX_VALUE);
-  for(int i=0;i<times.length;i++){next[i]=head[times[i][0]];head[times[i][0]]=i;}
-  boolean[] done=new boolean[n+1];distance[k]=0;int answer=0;
-  for(int step=0;step<n;step++){
+  // Build the adjacency list (head/next).
+  for(int timeIndex=0;timeIndex<times.length;timeIndex++){next[timeIndex]=head[times[timeIndex][0]];head[times[timeIndex][0]]=timeIndex;}
+  boolean[] done=new boolean[nodeCount+1];distance[source]=0;int answer=0;
+  for(int step=0;step<nodeCount;step++){
    int node=-1;
-   for(int i=1;i<=n;i++)
-    if(!done[i] && (node==-1 || distance[i]<distance[node]))node=i;
+   // Pick the closest unfinished node.
+   for(int index=1;index<=nodeCount;index++)
+    if(!done[index] && (node==-1 || distance[index]<distance[node]))node=index;
    if(distance[node]==Integer.MAX_VALUE)return -1;
    done[node]=true;answer=distance[node];
+   // Relax outgoing edges.
    for(int edge=head[node];edge!=-1;edge=next[edge]){
     int target=times[edge][1];
     distance[target]=Math.min(distance[target],distance[node]+times[edge][2]);

@@ -1,13 +1,18 @@
+// Approach: reverse only the second half of the number and compare it with the first half (no string conversion).
+// Time: O(log10 n), Space: O(1).
 class Solution {
-    public boolean isPalindrome(int x) {
-        if (x < 0 || (x != 0 && x % 10 == 0)) {
+    public boolean isPalindrome(int number) {
+        // Negative numbers and non-zero numbers ending in 0 can never be palindromes.
+        if (number < 0 || (number != 0 && number % 10 == 0)) {
             return false;
         }
         int reversedHalf = 0;
-        while (x > reversedHalf) {
-            reversedHalf = reversedHalf * 10 + x % 10;
-            x /= 10;
+        // Move digits from the number to reversedHalf until we have processed half of the digits.
+        while (number > reversedHalf) {
+            reversedHalf = reversedHalf * 10 + number % 10;
+            number /= 10;
         }
-        return x == reversedHalf || x == reversedHalf / 10;
+        // Even digit count: halves are equal; odd digit count: drop the middle digit of reversedHalf.
+        return number == reversedHalf || number == reversedHalf / 10;
     }
 }

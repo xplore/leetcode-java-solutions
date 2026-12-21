@@ -1,3 +1,5 @@
+// Approach: walk down from the root following BST order and attach the new value where a child is missing.
+// Time: O(h), Space: O(1).
 class Solution {
  public TreeNode insertIntoBST(TreeNode root,int val) {
   if(root==null)return new TreeNode(val);

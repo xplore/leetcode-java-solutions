@@ -1,16 +1,21 @@
+// Approach: align the lists by length, add digits front to back into a reversed list (no stack), then reverse again while resolving carries.
+// Time: O(n), Space: O(1) extra.
 class Solution {
- public ListNode addTwoNumbers(ListNode l1,ListNode l2) {
-  int n=0,m=0;
-  for(ListNode p=l1;p!=null;p=p.next)n++;
-  for(ListNode p=l2;p!=null;p=p.next)m++;
+ public ListNode addTwoNumbers(ListNode firstList,ListNode secondList) {
+  // 'size' and 'middle' hold the lengths of the two lists; the longer one starts adding first so digits stay aligned.
+  int size=0,middle=0;
+  for(ListNode parentNode=firstList;parentNode!=null;parentNode=parentNode.next)size++;
+  for(ListNode parentNode=secondList;parentNode!=null;parentNode=parentNode.next)middle++;
   ListNode reversed=null;
-  while(n>0 || m>0){
+  while(size>0 || middle>0){
+   // Add digits from the longer list(s) at the current position.
    int sum=0;
-   if(n>=m){sum+=l1.val;l1=l1.next;}
-   if(m>=n){sum+=l2.val;l2=l2.next;}
-   if(n>m)n--;else if(m>n)m--;else{n--;m--;}
+   if(size>=middle){sum+=firstList.val;firstList=firstList.next;}
+   if(middle>=size){sum+=secondList.val;secondList=secondList.next;}
+   if(size>middle)size--;else if(middle>size)middle--;else{size--;middle--;}
    ListNode node=new ListNode(sum);node.next=reversed;reversed=node;
   }
+  // Reverse back, applying the carry.
   int carry=0;ListNode result=null;
   while(reversed!=null){
    ListNode next=reversed.next;

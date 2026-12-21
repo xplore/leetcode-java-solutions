@@ -3,7 +3,7 @@
     "title": "565. Array Nesting",
     "url": "https://leetcode.com/problems/array-nesting/submissions/2208963667/",
     "row": "17 hours ago\n565. Array Nesting\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int arrayNesting(int[] nums) {\n  int best=0;\n  for(int start=0;start<nums.length;start++){\n   int current=start,length=0;\n   while(nums[current]>=0){\n    int next=nums[current];nums[current]=~next;current=next;length++;\n   }\n   best=Math.max(best,length);\n  }\n  for(int i=0;i<nums.length;i++)nums[i]=~nums[i];\n  return best;\n }\n}",
+    "code": "// Approach: follow each cycle of the permutation, marking visited entries by bit-flipping them (restored at the end).\n// Time: O(n), Space: O(1).\nclass Solution {\n public int arrayNesting(int[] nums) {\n  int best=0;\n  for(int start=0;start<nums.length;start++){\n   int current=start,length=0;\n   // Walk the cycle until an already visited (negative) entry.\n   while(nums[current]>=0){\n    int next=nums[current];nums[current]=~next;current=next;length++;\n   }\n   best=Math.max(best,length);\n  }\n  // Restore the original array.\n  for(int numIndex=0;numIndex<nums.length;numIndex++)nums[numIndex]=~nums[numIndex];\n  return best;\n }\n}",
     "verdict": "885 / 885 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:37"
   },
@@ -11,7 +11,7 @@
     "title": "560. Subarray Sum Equals K",
     "url": "https://leetcode.com/problems/subarray-sum-equals-k/submissions/2208963528/",
     "row": "17 hours ago\n560. Subarray Sum Equals K\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int subarraySum(int[] nums,int k) {\n  Map<Integer,Integer> counts=new HashMap<>();counts.put(0,1);\n  int prefix=0,total=0;\n  for(int value:nums){\n   prefix+=value;total+=counts.getOrDefault(prefix-k,0);\n   counts.put(prefix,counts.getOrDefault(prefix,0)+1);\n  }\n  return total;\n }\n}",
+    "code": "// Approach: prefix sums with a frequency map; the number of subarrays ending here with sum k equals the count of earlier prefixes equal to prefix - k.\n// Time: O(n), Space: O(n).\nclass Solution {\n public int subarraySum(int[] nums,int target) {\n  Map<Integer,Integer> counts=new HashMap<>();counts.put(0,1);\n  int prefix=0,total=0;\n  for(int value:nums){\n   prefix+=value;total+=counts.getOrDefault(prefix-target,0);\n   counts.put(prefix,counts.getOrDefault(prefix,0)+1);\n  }\n  return total;\n }\n}",
     "verdict": "93 / 93 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:36"
   },
@@ -19,7 +19,7 @@
     "title": "558. Logical OR of Two Binary Grids Represented as Quad-Trees",
     "url": "https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/submissions/2208963396/",
     "row": "17 hours ago\n558. Logical OR of Two Binary Grids Represented as Quad-Trees\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public Node intersect(Node quadTree1,Node quadTree2) {\n  if(quadTree1.isLeaf)return quadTree1.val?quadTree1:quadTree2;\n  if(quadTree2.isLeaf)return quadTree2.val?quadTree2:quadTree1;\n  Node a=intersect(quadTree1.topLeft,quadTree2.topLeft);\n  Node b=intersect(quadTree1.topRight,quadTree2.topRight);\n  Node c=intersect(quadTree1.bottomLeft,quadTree2.bottomLeft);\n  Node d=intersect(quadTree1.bottomRight,quadTree2.bottomRight);\n  if(a.isLeaf && b.isLeaf && c.isLeaf && d.isLeaf\n    && a.val==b.val && a.val==c.val && a.val==d.val)return a;\n  quadTree1.topLeft=a;quadTree1.topRight=b;\n  quadTree1.bottomLeft=c;quadTree1.bottomRight=d;\n  return quadTree1;\n }\n}",
+    "code": "// Approach: recursion on quad trees. A leaf with value 1 dominates; a leaf with 0 returns the other tree.\n// Otherwise combine children and merge into a leaf if all four are equal leaves.\n// Time: O(n), Space: O(log n).\nclass Solution {\n public Node intersect(Node quadTree1,Node quadTree2) {\n  // Leaf of tree 1: 1 wins, 0 means the result is tree 2.\n  if(quadTree1.isLeaf)return quadTree1.val?quadTree1:quadTree2;\n  if(quadTree2.isLeaf)return quadTree2.val?quadTree2:quadTree1;\n  Node node=intersect(quadTree1.topLeft,quadTree2.topLeft);\n  Node otherNode=intersect(quadTree1.topRight,quadTree2.topRight);\n  Node anotherNode=intersect(quadTree1.bottomLeft,quadTree2.bottomLeft);\n  Node thirdNode=intersect(quadTree1.bottomRight,quadTree2.bottomRight);\n  // All four children are leaves with the same value: collapse into one leaf.\n  if(node.isLeaf && otherNode.isLeaf && anotherNode.isLeaf && thirdNode.isLeaf\n    && node.val==otherNode.val && node.val==anotherNode.val && node.val==thirdNode.val)return node;\n  quadTree1.topLeft=node;quadTree1.topRight=otherNode;\n  quadTree1.bottomLeft=anotherNode;quadTree1.bottomRight=thirdNode;\n  return quadTree1;\n }\n}",
     "verdict": "61 / 61 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:35"
   },
@@ -27,7 +27,7 @@
     "title": "556. Next Greater Element III",
     "url": "https://leetcode.com/problems/next-greater-element-iii/submissions/2208963287/",
     "row": "17 hours ago\n556. Next Greater Element III\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int nextGreaterElement(int n) {\n  char[] digits=Integer.toString(n).toCharArray();\n  int pivot=digits.length-2;\n  while(pivot>=0 && digits[pivot]>=digits[pivot+1])pivot--;\n  if(pivot<0)return -1;\n  int next=digits.length-1;\n  while(digits[next]<=digits[pivot])next--;\n  char temp=digits[pivot];digits[pivot]=digits[next];digits[next]=temp;\n  for(int l=pivot+1,r=digits.length-1;l<r;l++,r--){\n   temp=digits[l];digits[l]=digits[r];digits[r]=temp;\n  }\n  long value=0;for(char digit:digits)value=value*10+digit-'0';\n  return value>Integer.MAX_VALUE?-1:(int)value;\n }\n}",
+    "code": "// Approach: next permutation of the digits. Find the rightmost digit that can be increased, swap it with the next larger digit on the right, then reverse the suffix.\n// Time: O(d), Space: O(d).\nclass Solution {\n public int nextGreaterElement(int number) {\n  char[] digits=Integer.toString(number).toCharArray();\n  // Rightmost digit that is smaller than its successor.\n  int pivot=digits.length-2;\n  while(pivot>=0 && digits[pivot]>=digits[pivot+1])pivot--;\n  if(pivot<0)return -1;\n  // Smallest digit on the right that is larger than the pivot.\n  int next=digits.length-1;\n  while(digits[next]<=digits[pivot])next--;\n  char temp=digits[pivot];digits[pivot]=digits[next];digits[next]=temp;\n  // Reverse the suffix to make it the smallest arrangement.\n  for(int leftIndex=pivot+1,rightIndex=digits.length-1;leftIndex<rightIndex;leftIndex++,rightIndex--){\n   temp=digits[leftIndex];digits[leftIndex]=digits[rightIndex];digits[rightIndex]=temp;\n  }\n  long value=0;for(char digit:digits)value=value*10+digit-'0';\n  return value>Integer.MAX_VALUE?-1:(int)value;\n }\n}",
     "verdict": "39 / 39 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:35"
   },
@@ -35,7 +35,7 @@
     "title": "554. Brick Wall",
     "url": "https://leetcode.com/problems/brick-wall/submissions/2208963148/",
     "row": "17 hours ago\n554. Brick Wall\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int leastBricks(List<List<Integer>> wall) {\n  Map<Long,Integer> edges=new HashMap<>();int most=0;\n  for(List<Integer> row:wall){\n   long position=0;int index=0;\n   for(int width:row){\n    position+=width;\n    if(++index==row.size())break;\n    int count=edges.getOrDefault(position,0)+1;\n    edges.put(position,count);most=Math.max(most,count);\n   }\n  }\n  return wall.size()-most;\n }\n}",
+    "code": "// Approach: count how often each vertical edge position (excluding the wall's right end) occurs; cut through the most common edge.\n// Time: O(total bricks), Space: O(edges).\nclass Solution {\n public int leastBricks(List<List<Integer>> wall) {\n  Map<Long,Integer> edges=new HashMap<>();int most=0;\n  for(List<Integer> row:wall){\n   long position=0;int index=0;\n   for(int width:row){\n    position+=width;\n    // The outer edge does not count.\n    if(++index==row.size())break;\n    int count=edges.getOrDefault(position,0)+1;\n    edges.put(position,count);most=Math.max(most,count);\n   }\n  }\n  return wall.size()-most;\n }\n}",
     "verdict": "89 / 89 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:34"
   },
@@ -43,7 +43,7 @@
     "title": "553. Optimal Division",
     "url": "https://leetcode.com/problems/optimal-division/submissions/2208963035/",
     "row": "17 hours ago\n553. Optimal Division\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public String optimalDivision(int[] nums) {\n  StringBuilder result=new StringBuilder().append(nums[0]);\n  if(nums.length==1)return result.toString();\n  result.append('/');\n  if(nums.length>2)result.append('(');\n  result.append(nums[1]);\n  for(int i=2;i<nums.length;i++)result.append('/').append(nums[i]);\n  if(nums.length>2)result.append(')');\n  return result.toString();\n }\n}",
+    "code": "// Approach: math. To maximise a/b/c/..., divide by the smallest possible value: a / (b / c / d ...), i.e. wrap everything after the first divisor in parentheses.\n// Time: O(n), Space: O(1).\nclass Solution {\n public String optimalDivision(int[] nums) {\n  StringBuilder result=new StringBuilder().append(nums[0]);\n  if(nums.length==1)return result.toString();\n  result.append('/');\n  if(nums.length>2)result.append('(');\n  result.append(nums[1]);\n  for(int numIndex=2;numIndex<nums.length;numIndex++)result.append('/').append(nums[numIndex]);\n  if(nums.length>2)result.append(')');\n  return result.toString();\n }\n}",
     "verdict": "93 / 93 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:34"
   },
@@ -51,7 +51,7 @@
     "title": "547. Number of Provinces",
     "url": "https://leetcode.com/problems/number-of-provinces/submissions/2208962924/",
     "row": "17 hours ago\n547. Number of Provinces\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int findCircleNum(int[][] isConnected) {\n  int n=isConnected.length,count=n;\n  int[] parent=new int[n];Arrays.fill(parent,-1);\n  for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){\n   if(isConnected[i][j]==0)continue;\n   int a=find(parent,i),b=find(parent,j);\n   if(a==b)continue;\n   if(parent[a]>parent[b]){int temp=a;a=b;b=temp;}\n   parent[a]+=parent[b];parent[b]=a;count--;\n   if(count==1)return 1;\n  }\n  return count;\n }\n private int find(int[] parent,int x){\n  int root=x;\n  while(parent[root]>=0)root=parent[root];\n  while(x!=root){int next=parent[x];parent[x]=root;x=next;}\n  return root;\n }\n}",
+    "code": "// Approach: union-find with union by size and path compression; the number of components is the number of provinces.\n// Time: O(n^2 alpha(n)), Space: O(n).\nclass Solution {\n public int findCircleNum(int[][] isConnected) {\n  int rowCount=isConnected.length,count=rowCount;\n  // parent[x] < 0 means x is a root (negative size).\n  int[] parent=new int[rowCount];Arrays.fill(parent,-1);\n  for(int rowIndex=0;rowIndex<rowCount;rowIndex++)for(int innerIndex=rowIndex+1;innerIndex<rowCount;innerIndex++){\n   if(isConnected[rowIndex][innerIndex]==0)continue;\n   int first=find(parent,rowIndex),second=find(parent,innerIndex);\n   if(first==second)continue;\n   // Union by size: attach the smaller tree under the larger one.\n   if(parent[first]>parent[second]){int temp=first;first=second;second=temp;}\n   parent[first]+=parent[second];parent[second]=first;count--;\n   // Everything is connected already.\n   if(count==1)return 1;\n  }\n  return count;\n }\n private int find(int[] parent,int city){\n  int root=city;\n  while(parent[root]>=0)root=parent[root];\n  while(city!=root){int next=parent[city];parent[city]=root;city=next;}\n  return root;\n }\n}",
     "verdict": "114 / 114 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:33"
   },
@@ -59,7 +59,7 @@
     "title": "542. 01 Matrix",
     "url": "https://leetcode.com/problems/01-matrix/submissions/2208962761/",
     "row": "17 hours ago\n542. 01 Matrix\nMed.\nAccepted\n1",
-    "code": "class Solution {\n public int[][] updateMatrix(int[][] mat) {\n  int m=mat.length,n=mat[0].length,inf=m+n;\n  for(int r=0;r<m;r++)for(int c=0;c<n;c++){\n   if(mat[r][c]==0)continue;\n   int top=r>0?mat[r-1][c]:inf,left=c>0?mat[r][c-1]:inf;\n   mat[r][c]=Math.min(top,left)+1;\n  }\n  for(int r=m-1;r>=0;r--)for(int c=n-1;c>=0;c--){\n   if(r+1<m)mat[r][c]=Math.min(mat[r][c],mat[r+1][c]+1);\n   if(c+1<n)mat[r][c]=Math.min(mat[r][c],mat[r][c+1]+1);\n  }\n  return mat;\n }\n}",
+    "code": "// Approach: two-pass DP. First pass uses the top and left neighbours, the second pass the bottom and right neighbours,\n// so each cell gets the distance to the nearest 0.\n// Time: O(m*n), Space: O(1) extra.\nclass Solution {\n public int[][] updateMatrix(int[][] mat) {\n  int rowCount=mat.length,columnCount=mat[0].length,inf=rowCount+columnCount;\n  // Pass 1: from the top-left, distance via the top or left neighbour.\n  for(int rowIndex=0;rowIndex<rowCount;rowIndex++)for(int columnIndex=0;columnIndex<columnCount;columnIndex++){\n   if(mat[rowIndex][columnIndex]==0)continue;\n   int top=rowIndex>0?mat[rowIndex-1][columnIndex]:inf,left=columnIndex>0?mat[rowIndex][columnIndex-1]:inf;\n   mat[rowIndex][columnIndex]=Math.min(top,left)+1;\n  }\n  // Pass 2: from the bottom-right, distance via the bottom or right neighbour.\n  for(int rowIndex=rowCount-1;rowIndex>=0;rowIndex--)for(int columnIndex=columnCount-1;columnIndex>=0;columnIndex--){\n   if(rowIndex+1<rowCount)mat[rowIndex][columnIndex]=Math.min(mat[rowIndex][columnIndex],mat[rowIndex+1][columnIndex]+1);\n   if(columnIndex+1<columnCount)mat[rowIndex][columnIndex]=Math.min(mat[rowIndex][columnIndex],mat[rowIndex][columnIndex+1]+1);\n  }\n  return mat;\n }\n}",
     "verdict": "50 / 50 testcases passed",
     "submitted": "submitted at Dec 04, 2026 00:33"
   }

@@ -1,11 +1,15 @@
+// Approach: count the 1s digit position by digit position.
+// For each place value, full cycles contribute 'place' ones each, plus a partial cycle.
+// Time: O(log n), Space: O(1).
 class Solution {
-    public int countDigitOne(int n) {
-        long count = 0;
-        for (long place = 1; place <= n; place *= 10) {
-            long cycles = n / (place * 10);
-            long remainder = n % (place * 10);
-            count += cycles * place + Math.min(place, Math.max(0, remainder - place + 1));
+    public int countDigitOne(int number) {
+        long total = 0;
+        for (long place = 1; place <= number; place *= 10) {
+            long cycles = number / (place * 10);
+            long remainder = number % (place * 10);
+            // Full cycles + the ones in the final partial cycle.
+            total += cycles * place + Math.min(place, Math.max(0, remainder - place + 1));
         }
-        return (int) count;
+        return (int) total;
     }
 }

@@ -1,32 +1,39 @@
+// Approach: for each half-length, a run of positions where s[i] == s[i+len] of length >= len marks an echo substring; collect their double-hashes in a set to count distinct ones.
+// Time: O(n^2), Space: O(n).
 import java.util.*;
 
 class Solution {
     public int distinctEchoSubstrings(String text) {
-        int n = text.length();
-        final long M1 = 1_000_000_007L, M2 = 998_244_353L, B = 131;
-        long[] h1 = new long[n + 1], h2 = new long[n + 1], p1 = new long[n + 1], p2 = new long[n + 1];
-        p1[0] = p2[0] = 1;
-        for (int i = 0; i < n; i++) {
-            int c = text.charAt(i) - 'a' + 1;
-            h1[i + 1] = (h1[i] * B + c) % M1;
-            h2[i + 1] = (h2[i] * B + c) % M2;
-            p1[i + 1] = p1[i] * B % M1;
-            p2[i + 1] = p2[i] * B % M2;
+        int textLength = text.length();
+        final long firstModulus = 1_000_000_007L, secondModulus = 998_244_353L, second = 131;
+        // Prefix hashes and powers under two moduli.
+        long[] firstHashes = new long[textLength + 1], secondHashes = new long[textLength + 1], firstPowers = new long[textLength + 1], secondPowers = new long[textLength + 1];
+        firstPowers[0] = secondPowers[0] = 1;
+        for (int textIndex = 0; textIndex < textLength; textIndex++) {
+            int count = text.charAt(textIndex) - 'a' + 1;
+            firstHashes[textIndex + 1] = (firstHashes[textIndex] * second + count) % firstModulus;
+            secondHashes[textIndex + 1] = (secondHashes[textIndex] * second + count) % secondModulus;
+            firstPowers[textIndex + 1] = firstPowers[textIndex] * second % firstModulus;
+            secondPowers[textIndex + 1] = secondPowers[textIndex] * second % secondModulus;
         }
         int ans = 0;
         HashSet<Long> seen = new HashSet<>();
-        for (int len = 1; len * 2 <= n; len++) {
+        // Try every half-length.
+        for (int len = 1; len * 2 <= textLength; len++) {
             seen.clear();
             int run = 0;
-            for (int i = 0; i + len < n; i++) {
-                if (text.charAt(i) == text.charAt(i + len)) run++;
+            for (int index = 0; index + len < textLength; index++) {
+                // run = length of the current streak where text[i] == text[i+len].
+                if (text.charAt(index) == text.charAt(index + len)) run++;
                 else run = 0;
+                // A streak of len means text[start..start+len) equals the next len characters.
                 if (run >= len) {
-                    int start = i - len + 1;
+                    int start = index - len + 1;
                     int end = start + len;
-                    long a = ((h1[end] - h1[start] * p1[len]) % M1 + M1) % M1;
-                    long b = ((h2[end] - h2[start] * p2[len]) % M2 + M2) % M2;
-                    seen.add(a * M2 + b);
+                    // Hash of the half (combined from two moduli) identifies it.
+                    long first = ((firstHashes[end] - firstHashes[start] * firstPowers[len]) % firstModulus + firstModulus) % firstModulus;
+                    long otherSecond = ((secondHashes[end] - secondHashes[start] * secondPowers[len]) % secondModulus + secondModulus) % secondModulus;
+                    seen.add(first * secondModulus + otherSecond);
                 }
             }
             ans += seen.size();

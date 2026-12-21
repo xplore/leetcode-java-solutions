@@ -1,9 +1,11 @@
+// Approach: N = k*a + k(k-1)/2 for k consecutive numbers starting at a >= 1; count the k for which a is a positive integer.
+// Time: O(sqrt n), Space: O(1).
 class Solution {
-    public int consecutiveNumbersSum(int n) {
-        int count = 0;
-        for (long k = 1; k * (k + 1) / 2 <= n; k++) {
-            if ((n - k * (k - 1) / 2) % k == 0) count++;
+    public int consecutiveNumbersSum(int total) {
+        int ways = 0;
+        for (long thirdIndex = 1; thirdIndex * (thirdIndex + 1) / 2 <= total; thirdIndex++) {
+            if ((total - thirdIndex * (thirdIndex - 1) / 2) % thirdIndex == 0) ways++;
         }
-        return count;
+        return ways;
     }
 }

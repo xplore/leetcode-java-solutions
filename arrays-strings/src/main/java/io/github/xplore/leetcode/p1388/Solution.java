@@ -3,24 +3,29 @@ package io.github.xplore.leetcode.p1388;
 import java.util.*;
 import java.math.*;
 
+// Approach: circular constraint: run a 'pick n/3 non-adjacent slices' DP twice, once excluding the first slice and once excluding the last, and take the larger.
+// Time: O(n * n/3), Space: O(n/3).
 public class Solution {
     public int maxSizeSlices(int[] slices) {
-        int n = slices.length, k = n / 3;
-        return Math.max(solve(slices, 0, n - 2, k), solve(slices, 1, n - 1, k));
+        int slicesLength = slices.length, count = slicesLength / 3;
+        // Cannot take both first and last: try without the last, then without the first.
+        return Math.max(solve(slices, 0, slicesLength - 2, count), solve(slices, 1, slicesLength - 1, count));
     }
 
-    private int solve(int[] a, int from, int to, int k) {
+    private int solve(int[] firstValues, int from, int lastIndex, int limit) {
         final int NEG = Integer.MIN_VALUE / 2;
-        int[] p2 = new int[k + 1], p1 = new int[k + 1], cur = new int[k + 1];
-        for (int j = 1; j <= k; j++) { p2[j] = NEG; p1[j] = NEG; }
-        for (int i = from; i <= to; i++) {
+        int[] twoBack = new int[limit + 1], oneBack = new int[limit + 1], cur = new int[limit + 1];
+        // Two rows back, one row back and the current row of the DP.
+        for (int innerIndex = 1; innerIndex <= limit; innerIndex++) { twoBack[innerIndex] = NEG; oneBack[innerIndex] = NEG; }
+        for (int index = from; index <= lastIndex; index++) {
             cur[0] = 0;
-            for (int j = 1; j <= k; j++) {
-                int take = p2[j - 1] + a[i];
-                cur[j] = Math.max(p1[j], take);
+            for (int innerIndex = 1; innerIndex <= limit; innerIndex++) {
+                // Take this slice (adds to the state two back) or skip it.
+                int take = twoBack[innerIndex - 1] + firstValues[index];
+                cur[innerIndex] = Math.max(oneBack[innerIndex], take);
             }
-            int[] t = p2; p2 = p1; p1 = cur; cur = t;
+            int[] values = twoBack; twoBack = oneBack; oneBack = cur; cur = values;
         }
-        return p1[k];
+        return oneBack[limit];
     }
 }

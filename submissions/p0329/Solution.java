@@ -1,32 +1,39 @@
+// Approach: topological layering. Cells with no larger neighbour are 'sinks' (out-degree 0); peel them off level by level in BFS order.
+// The number of levels is the length of the longest increasing path.
+// Time: O(m*n), Space: O(m*n).
 class Solution {
     public int longestIncreasingPath(int[][] matrix) {
         int rows = matrix.length, columns = matrix[0].length;
+        // degree[cell] = number of strictly larger neighbours.
         byte[] degree = new byte[rows * columns];
         int[] queue = new int[rows * columns];
         int[] directions = {-1, 0, 1, 0, -1};
         int head = 0, tail = 0;
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < columns; c++) {
-                int cell = r * columns + c;
-                for (int d = 0; d < 4; d++) {
-                    int nr = r + directions[d], nc = c + directions[d + 1];
-                    if (nr >= 0 && nr < rows && nc >= 0 && nc < columns
-                            && matrix[nr][nc] > matrix[r][c]) degree[cell]++;
+        // Count larger neighbours; cells with none start the queue.
+        for (int rowIndex = 0; rowIndex < rows; rowIndex++) {
+            for (int columnIndex = 0; columnIndex < columns; columnIndex++) {
+                int cell = rowIndex * columns + columnIndex;
+                for (int direction = 0; direction < 4; direction++) {
+                    int nextRow = rowIndex + directions[direction], nextColumn = columnIndex + directions[direction + 1];
+                    if (nextRow >= 0 && nextRow < rows && nextColumn >= 0 && nextColumn < columns
+                            && matrix[nextRow][nextColumn] > matrix[rowIndex][columnIndex]) degree[cell]++;
                 }
                 if (degree[cell] == 0) queue[tail++] = cell;
             }
         }
         int length = 0;
+        // Each outer iteration removes one layer and extends the path length by one.
         while (head < tail) {
             int levelEnd = tail;
             length++;
             while (head < levelEnd) {
-                int cell = queue[head++], r = cell / columns, c = cell % columns;
-                for (int d = 0; d < 4; d++) {
-                    int nr = r + directions[d], nc = c + directions[d + 1];
-                    if (nr >= 0 && nr < rows && nc >= 0 && nc < columns
-                            && matrix[nr][nc] < matrix[r][c] && --degree[nr * columns + nc] == 0) {
-                        queue[tail++] = nr * columns + nc;
+                int cell = queue[head++], row = cell / columns, column = cell % columns;
+                for (int direction = 0; direction < 4; direction++) {
+                    // A smaller neighbour loses one dependency; when it hits zero it joins the next layer.
+                    int nextRow = row + directions[direction], nextColumn = column + directions[direction + 1];
+                    if (nextRow >= 0 && nextRow < rows && nextColumn >= 0 && nextColumn < columns
+                            && matrix[nextRow][nextColumn] < matrix[row][column] && --degree[nextRow * columns + nextColumn] == 0) {
+                        queue[tail++] = nextRow * columns + nextColumn;
                     }
                 }
             }

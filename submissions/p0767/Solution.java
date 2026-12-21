@@ -1,18 +1,24 @@
+// Approach: greedy placement. Place the most frequent letter in even positions, then fill the remaining letters (wrapping to odd positions).
+// Impossible if the most frequent letter exceeds half rounded up.
+// Time: O(n), Space: O(n).
 class Solution {
-    public String reorganizeString(String s) {
+    public String reorganizeString(String text) {
         int[] count=new int[26];
-        for (int i=0;i<s.length();i++) count[s.charAt(i)-'a']++;
+        for (int charIndex=0;charIndex<text.length();charIndex++) count[text.charAt(charIndex)-'a']++;
         int most=0;
-        for (int i=1;i<26;i++) if(count[i]>count[most]) most=i;
-        if(count[most]>(s.length()+1)/2) return "";
-        char[] result=new char[s.length()];
-        int p=0;
+        for (int index=1;index<26;index++) if(count[index]>count[most]) most=index;
+        // Too frequent: cannot be separated.
+        if(count[most]>(text.length()+1)/2) return "";
+        char[] result=new char[text.length()];
+        int position=0;
+        // Most frequent letter at positions 0, 2, 4, ...
         while(count[most]>0) {
-            result[p]=(char)('a'+most); p+=2; count[most]--;
+            result[position]=(char)('a'+most); position+=2; count[most]--;
         }
-        for(int c=0;c<26;c++) while(count[c]>0) {
-            if(p>=result.length) p=1;
-            result[p]=(char)('a'+c); p+=2; count[c]--;
+        // Remaining letters continue on even positions, then wrap to odd ones.
+        for(int columnIndex=0;columnIndex<26;columnIndex++) while(count[columnIndex]>0) {
+            if(position>=result.length) position=1;
+            result[position]=(char)('a'+columnIndex); position+=2; count[columnIndex]--;
         }
         return new String(result);
     }

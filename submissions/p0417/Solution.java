@@ -1,32 +1,38 @@
+// Approach: multi-source BFS from each ocean's border cells moving to equal-or-higher neighbours.
+// Bit 1 = reaches Pacific, bit 2 = reaches Atlantic; cells with both bits (3) are answers.
+// Time: O(m*n), Space: O(m*n).
 class Solution {
  public List<List<Integer>> pacificAtlantic(int[][] heights) {
-  int m=heights.length,n=heights[0].length;
-  byte[] seen=new byte[m*n];int[] queue=new int[m*n];
+  int heightCount=heights.length,columnCount=heights[0].length;
+  byte[] seen=new byte[heightCount*columnCount];int[] queue=new int[heightCount*columnCount];
+  // ocean 1 = Pacific (top and left edges), ocean 2 = Atlantic (bottom and right edges).
   for(int ocean=1;ocean<=2;ocean++){
    int tail=0;
-   for(int r=0;r<m;r++){
-    int id=r*n+(ocean==1?0:n-1);
-    if((seen[id]&ocean)==0){seen[id]|=ocean;queue[tail++]=id;}
+   for(int heightIndex=0;heightIndex<heightCount;heightIndex++){
+    int identifier=heightIndex*columnCount+(ocean==1?0:columnCount-1);
+    if((seen[identifier]&ocean)==0){seen[identifier]|=ocean;queue[tail++]=identifier;}
    }
-   for(int c=0;c<n;c++){
-    int id=(ocean==1?0:m-1)*n+c;
-    if((seen[id]&ocean)==0){seen[id]|=ocean;queue[tail++]=id;}
+   for(int columnIndex=0;columnIndex<columnCount;columnIndex++){
+    int identifier=(ocean==1?0:heightCount-1)*columnCount+columnIndex;
+    if((seen[identifier]&ocean)==0){seen[identifier]|=ocean;queue[tail++]=identifier;}
    }
-   int[] dr={-1,1,0,0},dc={0,0,-1,1};
+   int[] rowOffsets={-1,1,0,0},columnOffsets={0,0,-1,1};
+   // BFS uphill from the border.
    for(int head=0;head<tail;head++){
-    int id=queue[head],r=id/n,c=id%n;
-    for(int d=0;d<4;d++){
-     int nr=r+dr[d],nc=c+dc[d];
-     if(nr<0 || nr>=m || nc<0 || nc>=n)continue;
-     int next=nr*n+nc;
-     if((seen[next]&ocean)==0 && heights[nr][nc]>=heights[r][c]){
+    int identifier=queue[head],row=identifier/columnCount,column=identifier%columnCount;
+    for(int direction=0;direction<4;direction++){
+     int nextRow=row+rowOffsets[direction],nextColumn=column+columnOffsets[direction];
+     if(nextRow<0 || nextRow>=heightCount || nextColumn<0 || nextColumn>=columnCount)continue;
+     int next=nextRow*columnCount+nextColumn;
+     if((seen[next]&ocean)==0 && heights[nextRow][nextColumn]>=heights[row][column]){
       seen[next]|=ocean;queue[tail++]=next;
      }
     }
    }
   }
   List<List<Integer>> result=new ArrayList<>();
-  for(int id=0;id<m*n;id++)if(seen[id]==3)result.add(Arrays.asList(id/n,id%n));
+  // Cells reachable from both oceans.
+  for(int identifier=0;identifier<heightCount*columnCount;identifier++)if(seen[identifier]==3)result.add(Arrays.asList(identifier/columnCount,identifier%columnCount));
   return result;
  }
 }

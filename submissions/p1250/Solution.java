@@ -1,19 +1,24 @@
+// Approach: by Bezout's identity, the array is good iff the gcd of all numbers is 1.
+// Time: O(n log m), Space: O(1).
 class Solution {
     public boolean isGoodArray(int[] nums) {
-        int g = 0;
-        for (int x : nums) {
-            int a = g;
-            int b = x;
-            while (b != 0) {
-                int t = a % b;
-                a = b;
-                b = t;
+        int group = 0;
+        // Running gcd of the numbers seen so far.
+        for (int num : nums) {
+            int first = group;
+            int second = num;
+            // Euclid's algorithm.
+            while (second != 0) {
+                int target = first % second;
+                first = second;
+                second = target;
             }
-            g = a;
-            if (g == 1) {
+            group = first;
+            // gcd 1 can never grow again: done.
+            if (group == 1) {
                 return true;
             }
         }
-        return g == 1;
+        return group == 1;
     }
 }

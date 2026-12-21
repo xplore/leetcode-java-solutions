@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p0980;
 import java.util.*;
 import java.math.*;
 
+// Approach: backtracking DFS visiting every non-obstacle cell exactly once; count paths ending at the target after all cells are visited.
+// Time: O(3^(m*n)), Space: O(m*n).
 public class Solution {
     private int[][] g;
     private int rows, cols, total, result;
@@ -11,33 +13,36 @@ public class Solution {
         g = grid;
         rows = grid.length;
         cols = grid[0].length;
-        int sr = 0, sc = 0;
+        int startRow = 0, startColumn = 0;
         total = 0;
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                if (g[i][j] == 1) {
-                    sr = i;
-                    sc = j;
+        for (int index = 0; index < rows; index++) {
+            for (int innerIndex = 0; innerIndex < cols; innerIndex++) {
+                if (g[index][innerIndex] == 1) {
+                    startRow = index;
+                    startColumn = innerIndex;
                 }
-                if (g[i][j] != -1) total++;
+                // Count the walkable cells (including start and end).
+                if (g[index][innerIndex] != -1) total++;
             }
         }
         result = 0;
-        dfs(sr, sc, 1);
+        dfs(startRow, startColumn, 1);
         return result;
     }
 
-    private void dfs(int r, int c, int visited) {
-        if (g[r][c] == 2) {
+    private void dfs(int row, int column, int visited) {
+        // Reached the end: valid only if every cell was visited.
+        if (g[row][column] == 2) {
             if (visited == total) result++;
             return;
         }
-        int old = g[r][c];
-        g[r][c] = -1;
-        if (r > 0 && g[r - 1][c] != -1) dfs(r - 1, c, visited + 1);
-        if (r + 1 < rows && g[r + 1][c] != -1) dfs(r + 1, c, visited + 1);
-        if (c > 0 && g[r][c - 1] != -1) dfs(r, c - 1, visited + 1);
-        if (c + 1 < cols && g[r][c + 1] != -1) dfs(r, c + 1, visited + 1);
-        g[r][c] = old;
+        int old = g[row][column];
+        // Mark visited, try four directions, then restore.
+        g[row][column] = -1;
+        if (row > 0 && g[row - 1][column] != -1) dfs(row - 1, column, visited + 1);
+        if (row + 1 < rows && g[row + 1][column] != -1) dfs(row + 1, column, visited + 1);
+        if (column > 0 && g[row][column - 1] != -1) dfs(row, column - 1, visited + 1);
+        if (column + 1 < cols && g[row][column + 1] != -1) dfs(row, column + 1, visited + 1);
+        g[row][column] = old;
     }
 }

@@ -3,20 +3,25 @@ package io.github.xplore.leetcode.p0529;
 import java.util.*;
 import java.math.*;
 
+// Approach: BFS from the click; reveal a cell with its mine count, and only expand to neighbours when the count is zero.
+// Time: O(m*n), Space: O(m*n).
 public class Solution {
  public char[][] updateBoard(char[][] board,int[] click) {
-  int m=board.length,n=board[0].length;
+  int rowCount=board.length,columnCount=board[0].length;
+  // Clicking a mine ends the game.
   if(board[click[0]][click[1]]=='M'){board[click[0]][click[1]]='X';return board;}
-  int[] queue=new int[m*n];int head=0,tail=1;
-  queue[0]=click[0]*n+click[1];board[click[0]][click[1]]='B';
+  int[] queue=new int[rowCount*columnCount];int head=0,tail=1;
+  queue[0]=click[0]*columnCount+click[1];board[click[0]][click[1]]='B';
   while(head<tail){
-   int id=queue[head++],row=id/n,col=id%n,mines=0;
-   int r0=Math.max(0,row-1),r1=Math.min(m-1,row+1);
-   int c0=Math.max(0,col-1),c1=Math.min(n-1,col+1);
-   for(int r=r0;r<=r1;r++)for(int c=c0;c<=c1;c++)if(board[r][c]=='M')mines++;
+   int identifier=queue[head++],row=identifier/columnCount,col=identifier%columnCount,mines=0;
+   int rowStart=Math.max(0,row-1),rowEnd=Math.min(rowCount-1,row+1);
+   int columnStart=Math.max(0,col-1),columnEnd=Math.min(columnCount-1,col+1);
+   for(int rowIndex=rowStart;rowIndex<=rowEnd;rowIndex++)for(int columnIndex=columnStart;columnIndex<=columnEnd;columnIndex++)if(board[rowIndex][columnIndex]=='M')mines++;
+   // Cell touches mines: show the number and stop expanding.
    if(mines>0){board[row][col]=(char)('0'+mines);continue;}
-   for(int r=r0;r<=r1;r++)for(int c=c0;c<=c1;c++)
-    if(board[r][c]=='E'){board[r][c]='B';queue[tail++]=r*n+c;}
+   // Empty cell: reveal and queue all unrevealed neighbours.
+   for(int rowIndex=rowStart;rowIndex<=rowEnd;rowIndex++)for(int columnIndex=columnStart;columnIndex<=columnEnd;columnIndex++)
+    if(board[rowIndex][columnIndex]=='E'){board[rowIndex][columnIndex]='B';queue[tail++]=rowIndex*columnCount+columnIndex;}
   }
   return board;
  }

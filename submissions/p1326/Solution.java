@@ -1,23 +1,29 @@
+// Approach: greedy interval cover. reach[i] = furthest right end of any tap whose range starts at i; sweep left to right, opening a new tap only when the current coverage ends.
+// Time: O(n), Space: O(n).
 class Solution {
-    public int minTaps(int n, int[] ranges) {
-        int[] reach = new int[n + 1];
-        for (int i = 0; i <= n; i++) {
-            int l = Math.max(0, i - ranges[i]);
-            int r = Math.min(n, i + ranges[i]);
-            if (r > reach[l]) reach[l] = r;
+    public int minTaps(int count, int[] ranges) {
+        // reach[left] = furthest point covered by a tap whose range starts at left.
+        int[] reach = new int[count + 1];
+        for (int index = 0; index <= count; index++) {
+            int left = Math.max(0, index - ranges[index]);
+            int right = Math.min(count, index + ranges[index]);
+            if (right > reach[left]) reach[left] = right;
         }
         int taps = 0, curEnd = 0, far = 0;
-        for (int i = 0; i <= n; i++) {
-            if (i > far) return -1;
-            if (i > curEnd) {
+        for (int index = 0; index <= count; index++) {
+            // A gap at this position: it cannot be watered.
+            if (index > far) return -1;
+            // Current coverage ended: open the tap that reaches furthest so far.
+            if (index > curEnd) {
                 taps++;
                 curEnd = far;
             }
-            if (reach[i] > far) far = reach[i];
-            if (curEnd >= n) break;
+            if (reach[index] > far) far = reach[index];
+            if (curEnd >= count) break;
         }
-        if (curEnd < n) {
-            if (far >= n) {
+        // Final tap needed if coverage still falls short but the best reach is enough.
+        if (curEnd < count) {
+            if (far >= count) {
                 taps++;
             } else {
                 return -1;

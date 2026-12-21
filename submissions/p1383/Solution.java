@@ -1,42 +1,50 @@
+// Approach: sort engineers by efficiency (descending) and sweep, keeping the k fastest speeds in a min-heap; performance = speed sum * current (minimum) efficiency.
+// Time: O(n log n), Space: O(k).
 import java.util.*;
 
 class Solution {
-    public int maxPerformance(int n, int[] speed, int[] efficiency, int k) {
-        long[] a = new long[n];
-        for (int i = 0; i < n; i++) a[i] = ((long) efficiency[i] << 17) | speed[i];
-        Arrays.sort(a);
-        int[] heap = new int[k + 1];
+    public int maxPerformance(int count, int[] speed, int[] efficiency, int limit) {
+        long[] firstValues = new long[count];
+        // Pack efficiency and speed together for sorting.
+        for (int index = 0; index < count; index++) firstValues[index] = ((long) efficiency[index] << 17) | speed[index];
+        Arrays.sort(firstValues);
+        int[] heap = new int[limit + 1];
         int size = 0;
         long sum = 0, best = 0;
-        for (int i = n - 1; i >= 0; i--) {
-            int sp = (int) (a[i] & 131071L);
-            long eff = a[i] >> 17;
-            if (size == k) {
-                if (heap[0] >= sp) {
+        // Go from the highest efficiency to the lowest.
+        for (int index = count - 1; index >= 0; index--) {
+            int currentSpeed = (int) (firstValues[index] & 131071L);
+            long eff = firstValues[index] >> 17;
+            // Heap full: replace the slowest member only if this one is faster.
+            if (size == limit) {
+                if (heap[0] >= currentSpeed) {
                     continue;
                 }
                 sum -= heap[0];
-                heap[0] = sp;
-                int p = 0;
+                heap[0] = currentSpeed;
+                // Sift down to restore the heap.
+                int position = 0;
                 while (true) {
-                    int l = 2 * p + 1, r = l + 1, s = p;
-                    if (l < size && heap[l] < heap[s]) s = l;
-                    if (r < size && heap[r] < heap[s]) s = r;
-                    if (s == p) break;
-                    int t = heap[p]; heap[p] = heap[s]; heap[s] = t;
-                    p = s;
+                    int left = 2 * position + 1, right = left + 1, otherSum = position;
+                    if (left < size && heap[left] < heap[otherSum]) otherSum = left;
+                    if (right < size && heap[right] < heap[otherSum]) otherSum = right;
+                    if (otherSum == position) break;
+                    int target = heap[position]; heap[position] = heap[otherSum]; heap[otherSum] = target;
+                    position = otherSum;
                 }
+            // Heap has room: add and sift up.
             } else {
-                int c = size++;
-                heap[c] = sp;
-                while (c > 0) {
-                    int p = (c - 1) >> 1;
-                    if (heap[p] <= heap[c]) break;
-                    int t = heap[p]; heap[p] = heap[c]; heap[c] = t;
-                    c = p;
+                int column = size++;
+                heap[column] = currentSpeed;
+                while (column > 0) {
+                    int position = (column - 1) >> 1;
+                    if (heap[position] <= heap[column]) break;
+                    int target = heap[position]; heap[position] = heap[column]; heap[column] = target;
+                    column = position;
                 }
             }
-            sum += sp;
+            sum += currentSpeed;
+            // Performance with the current efficiency as the minimum.
             long perf = sum * eff;
             if (Long.compareUnsigned(perf, best) > 0) best = perf;
         }

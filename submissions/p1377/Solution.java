@@ -1,30 +1,36 @@
+// Approach: DFS from node 1 on the tree: at each step the frog picks one unvisited child uniformly, so the probability divides by the number of children. It stops early if time runs out or it is at a leaf.
+// Time: O(n), Space: O(n).
 class Solution {
     private int[] head, nxt, to;
     private int target;
 
-    public double frogPosition(int n, int[][] edges, int t, int target) {
+    public double frogPosition(int count, int[][] edges, int otherTarget, int target) {
         this.target = target;
-        head = new int[n + 1];
+        // Adjacency list in arrays (head / next / to).
+        head = new int[count + 1];
         java.util.Arrays.fill(head, -1);
         nxt = new int[2 * edges.length];
         to = new int[2 * edges.length];
-        int k = 0;
-        for (int[] e : edges) {
-            to[k] = e[1]; nxt[k] = head[e[0]]; head[e[0]] = k++;
-            to[k] = e[0]; nxt[k] = head[e[1]]; head[e[1]] = k++;
+        int otherCount = 0;
+        for (int[] edge : edges) {
+            to[otherCount] = edge[1]; nxt[otherCount] = head[edge[0]]; head[edge[0]] = otherCount++;
+            to[otherCount] = edge[0]; nxt[otherCount] = head[edge[1]]; head[edge[1]] = otherCount++;
         }
-        return dfs(1, 0, t);
+        return dfs(1, 0, otherTarget);
     }
 
-    private double dfs(int u, int parent, int t) {
+    private double dfs(int fromNode, int parent, int otherTarget) {
+        // Count unvisited children.
         int children = 0;
-        for (int e = head[u]; e != -1; e = nxt[e]) if (to[e] != parent) children++;
-        if (t == 0 || children == 0) return u == target ? 1.0 : 0.0;
-        for (int e = head[u]; e != -1; e = nxt[e]) {
-            int v = to[e];
-            if (v == parent) continue;
-            double r = dfs(v, u, t - 1);
-            if (r > 0) return r / children;
+        for (int element = head[fromNode]; element != -1; element = nxt[element]) if (to[element] != parent) children++;
+        // Time is up or no more moves: the frog is here only if this is the target.
+        if (otherTarget == 0 || children == 0) return fromNode == target ? 1.0 : 0.0;
+        for (int element = head[fromNode]; element != -1; element = nxt[element]) {
+            int toNode = to[element];
+            if (toNode == parent) continue;
+            double ratio = dfs(toNode, fromNode, otherTarget - 1);
+            // Probability of reaching the target through this child, split among the children.
+            if (ratio > 0) return ratio / children;
         }
         return 0.0;
     }

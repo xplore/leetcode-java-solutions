@@ -1,20 +1,24 @@
+// Approach: work backwards from the target; the larger coordinate must have been produced by adding the smaller one, so reduce it with modulo (Euclid-like).
+// Time: O(log max), Space: O(1).
 class Solution {
-    public boolean reachingPoints(int sx, int sy, int tx, int ty) {
-        while (tx > sx && ty > sy && tx != ty) {
-            if (tx > ty) {
-                tx %= ty;
+    public boolean reachingPoints(int startX, int startY, int targetX, int targetY) {
+        // Reverse the process: subtract the smaller from the larger (done in bulk with %).
+        while (targetX > startX && targetY > startY && targetX != targetY) {
+            if (targetX > targetY) {
+                targetX %= targetY;
             } else {
-                ty %= tx;
+                targetY %= targetX;
             }
         }
-        if (tx == sx && ty == sy) {
+        // Check the remaining cases once one coordinate matches the start.
+        if (targetX == startX && targetY == startY) {
             return true;
         }
-        if (tx == sx) {
-            return ty > sy && (ty - sy) % tx == 0;
+        if (targetX == startX) {
+            return targetY > startY && (targetY - startY) % targetX == 0;
         }
-        if (ty == sy) {
-            return tx > sx && (tx - sx) % ty == 0;
+        if (targetY == startY) {
+            return targetX > startX && (targetX - startX) % targetY == 0;
         }
         return false;
     }

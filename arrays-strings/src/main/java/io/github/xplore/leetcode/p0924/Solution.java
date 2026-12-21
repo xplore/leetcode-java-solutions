@@ -3,43 +3,49 @@ package io.github.xplore.leetcode.p0924;
 import java.util.*;
 import java.math.*;
 
+// Approach: union-find to build components, then count infected nodes per component.
+// Removing an initially infected node helps only if it is the only infected node in its component; choose the largest component, smallest index on ties.
+// Time: O(n^2 alpha), Space: O(n).
 public class Solution {
     private int[] parent, size;
 
-    private int find(int x) {
-        while (parent[x] != x) {
-            parent[x] = parent[parent[x]];
-            x = parent[x];
+    private int find(int node) {
+        while (parent[node] != node) {
+            parent[node] = parent[parent[node]];
+            node = parent[node];
         }
-        return x;
+        return node;
     }
 
     public int minMalwareSpread(int[][] graph, int[] initial) {
-        int n = graph.length;
-        parent = new int[n];
-        size = new int[n];
-        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                if (graph[i][j] == 1) {
-                    int a = find(i), b = find(j);
-                    if (a != b) {
-                        if (size[a] < size[b]) { int t = a; a = b; b = t; }
-                        parent[b] = a;
-                        size[a] += size[b];
+        int rowCount = graph.length;
+        parent = new int[rowCount];
+        size = new int[rowCount];
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) { parent[rowIndex] = rowIndex; size[rowIndex] = 1; }
+        for (int rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            for (int innerIndex = rowIndex + 1; innerIndex < rowCount; innerIndex++) {
+                if (graph[rowIndex][innerIndex] == 1) {
+                    // Union connected nodes (by size).
+                    int first = find(rowIndex), second = find(innerIndex);
+                    if (first != second) {
+                        if (size[first] < size[second]) { int target = first; first = second; second = target; }
+                        parent[second] = first;
+                        size[first] += size[second];
                     }
                 }
             }
         }
-        int[] infected = new int[n];
-        for (int v : initial) infected[find(v)]++;
+        int[] infected = new int[rowCount];
+        // Count how many initial nodes lie in each component.
+        for (int toNode : initial) infected[find(toNode)]++;
         int best = Integer.MAX_VALUE, bestSave = -1;
-        for (int v : initial) {
-            int r = find(v);
-            int save = infected[r] == 1 ? size[r] : 0;
-            if (save > bestSave || (save == bestSave && v < best)) {
+        for (int toNode : initial) {
+            int right = find(toNode);
+            // Saved nodes = component size if this is its only infected node.
+            int save = infected[right] == 1 ? size[right] : 0;
+            if (save > bestSave || (save == bestSave && toNode < best)) {
                 bestSave = save;
-                best = v;
+                best = toNode;
             }
         }
         return best;

@@ -3,6 +3,8 @@ package io.github.xplore.leetcode.p0676;
 import java.util.*;
 import java.math.*;
 
+// Approach: bucket words by length; a search word matches if exactly one character differs from a same-length word.
+// Time: O(total words * L) per search, Space: O(total characters).
 public class MagicDictionary {
  private final Map<Integer,List<String>> words=new HashMap<>();
  public MagicDictionary() {}
@@ -15,8 +17,9 @@ public class MagicDictionary {
   if(candidates==null)return false;
   for(String candidate:candidates){
    int differences=0;
-   for(int i=0;i<searchWord.length() && differences<=1;i++)
-    if(candidate.charAt(i)!=searchWord.charAt(i))differences++;
+   // Count differing characters (stop after 2).
+   for(int index=0;index<searchWord.length() && differences<=1;index++)
+    if(candidate.charAt(index)!=searchWord.charAt(index))differences++;
    if(differences==1)return true;
   }
   return false;

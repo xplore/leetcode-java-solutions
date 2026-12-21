@@ -1,3 +1,5 @@
+// Approach: recursive descent. Read one character: 't'/'f' are leaves; otherwise it is an operator followed by '(' operands ')'.
+// Time: O(n), Space: O(depth).
 class Solution {
     private String s;
     private int i;
@@ -9,28 +11,34 @@ class Solution {
     }
 
     private boolean parse() {
-        char c = s.charAt(i++);
-        if (c == 't') {
+        char character = s.charAt(i++);
+        // Leaf values.
+        if (character == 't') {
             return true;
         }
-        if (c == 'f') {
+        if (character == 'f') {
             return false;
         }
+        // Skip the opening parenthesis.
         i++;
         boolean res;
-        if (c == '!') {
+        // NOT has exactly one operand.
+        if (character == '!') {
             res = !parse();
         } else {
-            res = c == '&';
+            // AND starts true, OR starts false (res = operator is '&').
+            res = character == '&';
             while (s.charAt(i) != ')') {
+                // Skip separators between operands.
                 if (s.charAt(i) == ',') {
                     i++;
                     continue;
                 }
-                boolean v = parse();
-                res = c == '&' ? (res && v) : (res || v);
+                boolean flag = parse();
+                res = character == '&' ? (res && flag) : (res || flag);
             }
         }
+        // Skip the closing parenthesis.
         i++;
         return res;
     }

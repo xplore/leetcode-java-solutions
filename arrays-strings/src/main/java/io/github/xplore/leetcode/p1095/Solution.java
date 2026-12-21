@@ -3,45 +3,50 @@ package io.github.xplore.leetcode.p1095;
 import java.util.*;
 import java.math.*;
 
+// Approach: three binary searches: find the peak, then search the increasing side, then the decreasing side. Each search uses few get() calls.
+// Time: O(log n), Space: O(1).
 public class Solution {
     public int findInMountainArray(int target, MountainArray mountainArr) {
-        int n = mountainArr.length();
-        int lo = 0, hi = n - 1;
-        while (lo < hi) {
-            int mid = (lo + hi) >>> 1;
+        int mountainArrLength = mountainArr.length();
+        int low = 0, high = mountainArrLength - 1;
+        // Find the peak: go right while values are still rising.
+        while (low < high) {
+            int mid = (low + high) >>> 1;
             if (mountainArr.get(mid) < mountainArr.get(mid + 1)) {
-                lo = mid + 1;
+                low = mid + 1;
             } else {
-                hi = mid;
+                high = mid;
             }
         }
-        int peak = lo;
-        lo = 0;
-        hi = peak;
-        while (lo < hi) {
-            int mid = (lo + hi) >>> 1;
+        int peak = low;
+        // Search the ascending part for the target (lowest index wins).
+        low = 0;
+        high = peak;
+        while (low < high) {
+            int mid = (low + high) >>> 1;
             if (mountainArr.get(mid) < target) {
-                lo = mid + 1;
+                low = mid + 1;
             } else {
-                hi = mid;
+                high = mid;
             }
         }
-        if (mountainArr.get(lo) == target) {
-            return lo;
+        if (mountainArr.get(low) == target) {
+            return low;
         }
-        lo = peak + 1;
-        hi = n - 1;
-        if (lo > hi) {
+        // Not found on the left: search the descending part.
+        low = peak + 1;
+        high = mountainArrLength - 1;
+        if (low > high) {
             return -1;
         }
-        while (lo < hi) {
-            int mid = (lo + hi) >>> 1;
+        while (low < high) {
+            int mid = (low + high) >>> 1;
             if (mountainArr.get(mid) > target) {
-                lo = mid + 1;
+                low = mid + 1;
             } else {
-                hi = mid;
+                high = mid;
             }
         }
-        return mountainArr.get(lo) == target ? lo : -1;
+        return mountainArr.get(low) == target ? low : -1;
     }
 }

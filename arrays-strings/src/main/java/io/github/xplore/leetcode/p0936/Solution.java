@@ -3,38 +3,45 @@ package io.github.xplore.leetcode.p0936;
 import java.util.*;
 import java.math.*;
 
+// Approach: work backwards. Repeatedly find a window in the target matching the stamp (with '?' wildcards for already stamped letters) and replace it with '?';
+// the reversed list of window positions is the stamping order.
+// Time: O(n * (n - m) * m) worst case, Space: O(n).
 import java.util.*;
 
 public class Solution {
     public int[] movesToStamp(String stamp, String target) {
-        int m = stamp.length(), n = target.length();
-        char[] s = stamp.toCharArray(), t = target.toCharArray();
-        boolean[] done = new boolean[n - m + 1];
-        int[] order = new int[n];
+        int stampLength = stamp.length(), targetLength = target.length();
+        char[] chars = stamp.toCharArray(), otherChars = target.toCharArray();
+        boolean[] done = new boolean[targetLength - stampLength + 1];
+        int[] order = new int[targetLength];
         int cnt = 0, replaced = 0;
         boolean progress = true;
-        while (progress && replaced < n) {
+        while (progress && replaced < targetLength) {
             progress = false;
-            for (int i = 0; i <= n - m; i++) {
-                if (done[i]) continue;
+            // Try every window that was not stamped yet.
+            for (int index = 0; index <= targetLength - stampLength; index++) {
+                if (done[index]) continue;
                 int real = 0;
-                boolean ok = true;
-                for (int j = 0; j < m; j++) {
-                    if (t[i + j] == '?') continue;
-                    if (t[i + j] != s[j]) { ok = false; break; }
+                boolean isValid = true;
+                // Window must match the stamp except at already-wildcard positions, and have at least one real letter.
+                for (int stampIndex = 0; stampIndex < stampLength; stampIndex++) {
+                    if (otherChars[index + stampIndex] == '?') continue;
+                    if (otherChars[index + stampIndex] != chars[stampIndex]) { isValid = false; break; }
                     real++;
                 }
-                if (!ok || real == 0) continue;
-                for (int j = 0; j < m; j++) t[i + j] = '?';
-                done[i] = true;
-                order[cnt++] = i;
+                if (!isValid || real == 0) continue;
+                // Replace the window with wildcards.
+                for (int stampIndex = 0; stampIndex < stampLength; stampIndex++) otherChars[index + stampIndex] = '?';
+                done[index] = true;
+                order[cnt++] = index;
                 replaced += real;
                 progress = true;
             }
         }
-        if (replaced < n) return new int[0];
+        if (replaced < targetLength) return new int[0];
         int[] res = new int[cnt];
-        for (int i = 0; i < cnt; i++) res[i] = order[cnt - 1 - i];
+        // Stamping order is the reverse of the removal order.
+        for (int index = 0; index < cnt; index++) res[index] = order[cnt - 1 - index];
         return res;
     }
 }

@@ -1,3 +1,5 @@
+// Approach: DFS collecting (column, row, value) for every node, then sort by column, row, value and group by column.
+// Time: O(n log n), Space: O(n).
 import java.util.*;
 
 class Solution {
@@ -7,13 +9,15 @@ class Solution {
     public List<List<Integer>> verticalTraversal(TreeNode root) {
         cnt = 0;
         dfs(root, 0, 0);
-        Arrays.sort(nodes, 0, cnt, (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : a[1] != b[1] ? Integer.compare(a[1], b[1]) : Integer.compare(a[2], b[2]));
+        // Sort by column, then row, then value.
+        Arrays.sort(nodes, 0, cnt, (first, second) -> first[0] != second[0] ? Integer.compare(first[0], second[0]) : first[1] != second[1] ? Integer.compare(first[1], second[1]) : Integer.compare(first[2], second[2]));
         List<List<Integer>> res = new ArrayList<>();
-        for (int i = 0; i < cnt; i++) {
-            if (i == 0 || nodes[i][0] != nodes[i - 1][0]) {
+        for (int index = 0; index < cnt; index++) {
+            // New column starts a new list.
+            if (index == 0 || nodes[index][0] != nodes[index - 1][0]) {
                 res.add(new ArrayList<>());
             }
-            res.get(res.size() - 1).add(nodes[i][2]);
+            res.get(res.size() - 1).add(nodes[index][2]);
         }
         return res;
     }
@@ -22,6 +26,7 @@ class Solution {
         if (node == null) {
             return;
         }
+        // Grow the node array when full.
         if (cnt == nodes.length) {
             nodes = Arrays.copyOf(nodes, cnt * 2);
         }

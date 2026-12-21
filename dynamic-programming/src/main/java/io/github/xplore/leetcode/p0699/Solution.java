@@ -3,4 +3,7 @@ package io.github.xplore.leetcode.p0699;
 import java.util.*;
 import java.math.*;
 
-import java.util.*;class Solution{public List<Integer> fallingSquares(int[][] p){int n=p.length,mx=0;int[] h=new int[n];List<Integer> res=new ArrayList<>(n);for(int i=0;i<n;i++){int l=p[i][0],e=l+p[i][1],b=0;for(int j=0;j<i;j++)if(p[j][0]<e&&p[j][0]+p[j][1]>l&&h[j]>b)b=h[j];h[i]=b+p[i][1];if(h[i]>mx)mx=h[i];res.add(mx);}return res;}}
+// Approach: for each square, find the tallest earlier square it overlaps in x; its height is that plus its side; track the running maximum.
+// Note: written in a compact style on one line.
+// Time: O(n^2), Space: O(n).
+import java.util.*;class Solution{public List<Integer> fallingSquares(int[][] table){int rowCount=table.length,maximum=0;int[] values=new int[rowCount];List<Integer> res=new ArrayList<>(rowCount);for(int rowIndex=0;rowIndex<rowCount;rowIndex++){int left=table[rowIndex][0],element=left+table[rowIndex][1],second=0;for(int innerIndex=0;innerIndex<rowIndex;innerIndex++)if(table[innerIndex][0]<element&&table[innerIndex][0]+table[innerIndex][1]>left&&values[innerIndex]>second)second=values[innerIndex];values[rowIndex]=second+table[rowIndex][1];if(values[rowIndex]>maximum)maximum=values[rowIndex];res.add(maximum);}return res;}}
