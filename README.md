@@ -1,6 +1,6 @@
 # LeetCode Java Solutions
 
-**568 accepted solutions: 321 Medium, 243 Hard, and 4 Easy.**
+**578 accepted solutions: 321 Medium, 253 Hard, and 4 Easy.**
 
 Accepted Java submissions from my LeetCode practice, organized as a Java 17 Maven project.
 

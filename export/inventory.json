@@ -2838,5 +2838,55 @@
     "title": "1494. Parallel Courses II",
     "problemUrl": "https://leetcode.com/problems/parallel-courses-ii/",
     "difficulty": "Hard"
+  },
+  {
+    "title": "1499. Max Value of Equation",
+    "problemUrl": "https://leetcode.com/problems/max-value-of-equation/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits",
+    "problemUrl": "https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1510. Stone Game IV",
+    "problemUrl": "https://leetcode.com/problems/stone-game-iv/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1515. Best Position for a Service Centre",
+    "problemUrl": "https://leetcode.com/problems/best-position-for-a-service-centre/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1520. Maximum Number of Non-Overlapping Substrings",
+    "problemUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1521. Find a Value of a Mysterious Function Closest to Target",
+    "problemUrl": "https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1526. Minimum Number of Increments on Subarrays to Form a Target Array",
+    "problemUrl": "https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1531. String Compression II",
+    "problemUrl": "https://leetcode.com/problems/string-compression-ii/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1537. Get the Maximum Score",
+    "problemUrl": "https://leetcode.com/problems/get-the-maximum-score/",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "1542. Find Longest Awesome Substring",
+    "problemUrl": "https://leetcode.com/problems/find-longest-awesome-substring/",
+    "difficulty": "Hard"
   }
 ]
