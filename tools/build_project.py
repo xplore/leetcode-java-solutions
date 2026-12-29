@@ -53,9 +53,20 @@ NESTED = '''public class NestedInteger {
 }
 '''
 
+MOUNTAIN = '''public interface MountainArray {
+    int get(int index);
+    int length();
+}
+'''
+
+MASTER = '''public interface Master {
+    int guess(String word);
+}
+'''
+
 def helpers(pid, code):
     result = {}
-    for name, body in [('TreeNode', TREE), ('ListNode', LIST), ('NestedInteger', NESTED)]:
+    for name, body in [('TreeNode', TREE), ('ListNode', LIST), ('NestedInteger', NESTED), ('MountainArray', MOUNTAIN), ('Master', MASTER)]:
         if re.search(r'\b'+name+r'\b',code) and not re.search(r'\b(?:class|interface)\s+'+name+r'\b',code): result[name]=body
     if 'Employee' in code and not re.search(r'class\s+Employee\b',code):
         result['Employee']='public class Employee { public int id; public int importance; public java.util.List<Integer> subordinates; }\n'
